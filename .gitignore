@@ -38,6 +38,7 @@ data/*.docx
 data/*.txt
 data/*.csv
 data/*.json
+data/*.sqlite3
 !data/.gitkeep
 
 # 课程提供资料 —— 本地保留，不入库（体积大 + 非本人成果）
@@ -52,13 +53,24 @@ data/extracted/_annot/
 data/extracted/_probe/
 data/extracted/_dbg/
 
-# Vector store
+# Vector store（Chroma 二进制本地构建，不入库）
 vectorstore/
+vectorstores/
 *.faiss
 *.pkl
 
-# 本地模型权重（体积大，按 README 说明下载）
-models/
+# 本地模型权重（体积大不入库，但 Ollama Modelfile 要入库以便复现）
+models/*
+!models/Modelfile.*
+
+# 前端依赖与本地测试产物
+node_modules/
+web/test-output/
+
+# 本地运行状态、页面缓存与报告中间产物（不入库）
+var/
+data/pages_cache/
+output/
 
 # Logs
 logs/
@@ -69,3 +81,15 @@ logs/
 
 # 本地工作记忆（非项目代码）
 .workbuddy-ai/
+.workbuddy/
+
+# 本地依赖与安装缓存（不进版本控制）
+.deps/
+.pipcache/
+.tmp/
+
+# 备份与合并冲突残留：版本一律用 git，不再就地堆 .bak
+*.bak-*/
+*.bak
+*.orig
+*.rej

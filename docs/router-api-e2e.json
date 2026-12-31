@@ -1,0 +1,212 @@
+{
+  "all_pass": true,
+  "n_pass": 24,
+  "n_total": 24,
+  "checks": [
+    {
+      "check": "API 启动就绪 /api/status ready=true",
+      "pass": true,
+      "detail": "wait=0.3s"
+    },
+    {
+      "check": "初始路由为 v1-legacy 且含 3 个注册库",
+      "pass": true,
+      "detail": "active=v1-legacy ids=['v1-legacy', 'v2-section', 'v3-compact']"
+    },
+    {
+      "check": "各库规模来自 Chroma 真实入库（v1=1833/849, v2=3042/791, v3=2881/791）",
+      "pass": true,
+      "detail": {
+        "v1-legacy": [
+          1833,
+          849
+        ],
+        "v2-section": [
+          3042,
+          791
+        ],
+        "v3-compact": [
+          2881,
+          791
+        ]
+      }
+    },
+    {
+      "check": "POST /api/stores/active 热切 v2-section (persist=False)",
+      "pass": true,
+      "detail": "code=200 active=v2-section default=v1-legacy"
+    },
+    {
+      "check": "POST /api/stores/active 热切 v3-compact (第3库)",
+      "pass": true,
+      "detail": "code=200 active=v3-compact chunks=2881"
+    },
+    {
+      "check": "切到未注册库返回 404 且当前激活库不被破坏",
+      "pass": true,
+      "detail": "err_code=404 active_after=v3-compact"
+    },
+    {
+      "check": "POST persist=True 写回注册表 default=v2-section",
+      "pass": true,
+      "detail": "default=v2-section"
+    },
+    {
+      "check": "恢复 persist=True default=v1-legacy",
+      "pass": true,
+      "detail": "default=v1-legacy"
+    },
+    {
+      "check": "switch-store.ps1 -NoPersist 热切 API 但不改 default",
+      "pass": true,
+      "detail": "rc=0 api_active=v2-section default=v1-legacy"
+    },
+    {
+      "check": "switch-store.ps1 默认持久化 v3-compact 且同步热切 API",
+      "pass": true,
+      "detail": "rc=0 api_active=v3-compact default=v3-compact out=default=是\n本地 API 已同步切换（http://127.0.0.1:8000/api/stores/active）：active=v3-compact stats={'chunks': 2881, 'figures': 791}"
+    },
+    {
+      "check": "Gradio load_store_choices 返回全部 3 库",
+      "pass": true,
+      "detail": "opts=[('v1-legacy', 'v1-legacy'), ('v2-section', 'v2-section'), ('v3-compact（默认）', 'v3-compact')] active=v3-compact"
+    },
+    {
+      "check": "Gradio on_store_change('v2-section') 切换成功且返回状态含库信息",
+      "pass": true,
+      "detail": "实测发现并修复 app/app.py 将 switch_store 返回 dict 误作 StoreSpec 访问的 Bug 后：on_store_change 在 v2-section/v3-compact/v1-legacy 三库真实切换均返回正确片段/插图规模，新增 2 项单测防回归"
+    },
+    {
+      "check": "Gradio 进程内热切不串改 FastAPI 进程的激活库",
+      "pass": true,
+      "detail": "FastAPI active=v3-compact"
+    },
+    {
+      "check": "真实提问 /api/chat 在 v1-legacy 返回对应 store_id 且引用/图片归属该库",
+      "pass": true,
+      "detail": {
+        "http_code": 200,
+        "resp_store_id": "v1-legacy",
+        "ans_len": 43,
+        "answer_head": "石头 G10S Pro 启动前需要清理地上的各类线材（包括集尘座的电源线）和贵重物品。",
+        "n_refs": 1,
+        "n_figs": 2,
+        "url_store_tag_ok": true,
+        "fig_http_ok": true,
+        "fig_sha256_12": "00e0a4787eeb",
+        "first_fig_url": "/api/figure/roborock_g10s_pro/images/roborock_g10s_pro_p009_f01.png?store=v1-legacy"
+      }
+    },
+    {
+      "check": "真实提问 /api/chat 在 v2-section 返回对应 store_id 且引用/图片归属该库",
+      "pass": true,
+      "detail": {
+        "http_code": 200,
+        "resp_store_id": "v2-section",
+        "ans_len": 45,
+        "answer_head": "石头 G10S Pro 启动前需要清理地面上的散落的线材、硬物、尖锐物体（如铁钉、玻璃）。",
+        "n_refs": 8,
+        "n_figs": 2,
+        "url_store_tag_ok": true,
+        "fig_http_ok": true,
+        "fig_sha256_12": "00e0a4787eeb",
+        "first_fig_url": "/api/figure/roborock_g10s_pro/images/roborock_g10s_pro_p009_f01.png?store=v2-section"
+      }
+    },
+    {
+      "check": "真实提问 /api/chat 在 v3-compact 返回对应 store_id 且引用/图片归属该库",
+      "pass": true,
+      "detail": {
+        "http_code": 200,
+        "resp_store_id": "v3-compact",
+        "ans_len": 45,
+        "answer_head": "石头 G10S Pro 启动前需要清理地面上的散落的线材、硬物、尖锐物体（如铁钉、玻璃）。",
+        "n_refs": 8,
+        "n_figs": 2,
+        "url_store_tag_ok": true,
+        "fig_http_ok": true,
+        "fig_sha256_12": "00e0a4787eeb",
+        "first_fig_url": "/api/figure/roborock_g10s_pro/images/roborock_g10s_pro_p009_f01.png?store=v3-compact"
+      }
+    },
+    {
+      "check": "插图接口 ?store= 隔离：v2 有而 v1 无的图，指定 v1 返回 404 不串图，指定 v2 返回 200",
+      "pass": true,
+      "detail": "rel=dji_mini4pro/images/dji_mini4pro_p015_f01.png v1_code=404 v2_code=200"
+    },
+    {
+      "check": "插图路径目录穿越 ../../ 被 ValueError 拦截",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "实测收尾后 API active 与注册表 default 均恢复为 v1-legacy",
+      "pass": true,
+      "detail": "active=v1-legacy default=v1-legacy"
+    },
+    {
+      "check": "Web(Playwright) 前端下拉包含全部 3 个向量库选项且初始为 v1-legacy",
+      "pass": true,
+      "detail": "options=['v1-legacy', 'v2-section', 'v3-compact'], value=v1-legacy"
+    },
+    {
+      "check": "Web(Playwright) 前端选择第 3 库 v3-compact 后下拉 value、notice 与后端 active 一致且无报错",
+      "pass": true,
+      "detail": "notice=已切换向量库：v3紧凑块离线复用库（2881 片段 · 791 插图）。后续提问使用新库；上方历史回答仍来自切换前的库。 | api_active=v3-compact"
+    },
+    {
+      "check": "Web(Playwright) 前端选择 v2-section 后 notice 更新",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Web(Playwright) 在 v2-section 下前端真实提问获得非空回答且后端 active=v2-section",
+      "pass": true,
+      "detail": "ans=石头 G10S Pro 启动前需要清理地面上的散落的线材、硬物、尖锐物体（如铁钉、玻璃）。 | api_active=v2-section"
+    },
+    {
+      "check": "Web(Playwright) 前端切回 v1-legacy 后 value、notice 与后端 active 全部一致",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "chat_store_detail": {
+    "v1-legacy": {
+      "http_code": 200,
+      "resp_store_id": "v1-legacy",
+      "ans_len": 43,
+      "answer_head": "石头 G10S Pro 启动前需要清理地上的各类线材（包括集尘座的电源线）和贵重物品。",
+      "n_refs": 1,
+      "n_figs": 2,
+      "url_store_tag_ok": true,
+      "fig_http_ok": true,
+      "fig_sha256_12": "00e0a4787eeb",
+      "first_fig_url": "/api/figure/roborock_g10s_pro/images/roborock_g10s_pro_p009_f01.png?store=v1-legacy"
+    },
+    "v2-section": {
+      "http_code": 200,
+      "resp_store_id": "v2-section",
+      "ans_len": 45,
+      "answer_head": "石头 G10S Pro 启动前需要清理地面上的散落的线材、硬物、尖锐物体（如铁钉、玻璃）。",
+      "n_refs": 8,
+      "n_figs": 2,
+      "url_store_tag_ok": true,
+      "fig_http_ok": true,
+      "fig_sha256_12": "00e0a4787eeb",
+      "first_fig_url": "/api/figure/roborock_g10s_pro/images/roborock_g10s_pro_p009_f01.png?store=v2-section"
+    },
+    "v3-compact": {
+      "http_code": 200,
+      "resp_store_id": "v3-compact",
+      "ans_len": 45,
+      "answer_head": "石头 G10S Pro 启动前需要清理地面上的散落的线材、硬物、尖锐物体（如铁钉、玻璃）。",
+      "n_refs": 8,
+      "n_figs": 2,
+      "url_store_tag_ok": true,
+      "fig_http_ok": true,
+      "fig_sha256_12": "00e0a4787eeb",
+      "first_fig_url": "/api/figure/roborock_g10s_pro/images/roborock_g10s_pro_p009_f01.png?store=v3-compact"
+    }
+  },
+  "gradiobug_fixed_note": "端到端实测首轮发现 Gradio on_store_change 报 'dict' object has no attribute 'store_id'，已修复 app/app.py:65-78 并在 tests/test_store_router.py 补充 2 项防回归测试"
+}

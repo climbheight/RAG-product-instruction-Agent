@@ -1,0 +1,32 @@
+# 衍生自 qwen3:4b：去掉默认开启的思考块（原版模板末轮无条件拼 <think>，
+# 且 ollama 0.40.12 对 think:false 不生效），适配 RAG 直答场景。
+# 重建命令：ollama create qwen3-4b-nothink -f models/Modelfile.qwen3-nothink
+
+FROM qwen3:4b
+
+SYSTEM """你是产品手册问答助手。依据给定资料直接作答：先给结论，再补必要说明；不要复述问题，不要写思考过程，不要编造资料之外的内容。"""
+
+# 纯 ChatML：system / user / assistant；末轮预置一个已闭合的空思考块
+# （<think>\n</think>\n\n），模型只能在闭标签之后续写答案，等价于 spy-void
+# llama.cpp completion 里预填空 think 的写法，强制走非思考路径。
+TEMPLATE """{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 -}}
+{{- if eq .Role "system" }}<|im_start|>system
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+{{ if .Content }}{{ .Content }}{{ end }}{{ if not $last }}<|im_end|>{{ end }}
+{{- end }}
+{{- if and (ne .Role "assistant") $last }}<|im_start|>assistant
+<think>
+</think>
+
+{{ end }}
+{{- end }}"""
+
+PARAMETER temperature 0.0
+PARAMETER repeat_penalty 1.05
+PARAMETER num_ctx 8192
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"

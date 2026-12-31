@@ -1,0 +1,2289 @@
+{
+  "version": "expanded-1.0",
+  "created": "2026-12-28",
+  "method": "scripts/gen_calib_set.py：从 16 份手册操作类 chunk 等距抽样，qwen3-4b-rag 生成问题+原文逐字依据；依据必须在原文去空白后逐字命中；过滤照抄原文(最长公共子串≥14)、重复、超过42字。负例为人工编写的无关题/库外品牌题，歧义题为无产品限定的泛问句。",
+  "reject_stats": {
+    "invalid": 26,
+    "meta": 1,
+    "copy": 1,
+    "dup": 5
+  },
+  "cases": [
+    {
+      "id": "P001",
+      "category": "操作步骤",
+      "question": "如何获取车辆使用信息？",
+      "doc_filter": [
+        "aito_m9_adas"
+      ],
+      "expected_doc_id": "aito_m9_adas",
+      "source_chunk": "aito_m9_adas_c0001",
+      "source_section": "前言",
+      "page": 2,
+      "evidence": "您可以通过以下方式获取完整的车辆使用信息：",
+      "must_contain": [
+        "您可以通过以下方式获取完整的车辆使用信息："
+      ]
+    },
+    {
+      "id": "P002",
+      "category": "操作步骤",
+      "question": "如何开启自动驻车功能？",
+      "doc_filter": [
+        "aito_m9_adas"
+      ],
+      "expected_doc_id": "aito_m9_adas",
+      "source_chunk": "aito_m9_adas_c0048",
+      "source_section": "驻车",
+      "page": 36,
+      "evidence": "中控屏进入设置 ＞ 驾驶＞踏板控制，点击自动驻车开启或关闭自动驻车功能。",
+      "must_contain": [
+        "中控屏进入设置 ＞ 驾驶＞踏板控制，点击自动驻车开启或关闭自动驻车功能。"
+      ]
+    },
+    {
+      "id": "P003",
+      "category": "操作步骤",
+      "question": "语音留言时需要记录车辆信息吗？",
+      "doc_filter": [
+        "aito_m9_adas"
+      ],
+      "expected_doc_id": "aito_m9_adas",
+      "source_chunk": "aito_m9_adas_c0092",
+      "source_section": "ADS 使用向导",
+      "page": 55,
+      "evidence": "ADS 会记录车辆识别代码（VIN码）",
+      "must_contain": [
+        "ADS 会记录车辆识别代码（VIN码）"
+      ]
+    },
+    {
+      "id": "P004",
+      "category": "操作步骤",
+      "question": "如何调节目标车速？",
+      "doc_filter": [
+        "aito_m9_adas"
+      ],
+      "expected_doc_id": "aito_m9_adas",
+      "source_chunk": "aito_m9_adas_c0136",
+      "source_section": "领航辅助（NCA）",
+      "page": 69,
+      "evidence": "向上慢滚一次方向盘左滚轮，目标车速增加5 km/h。",
+      "must_contain": [
+        "向上慢滚一次方向盘左滚轮，目标车速增加5 km/h。"
+      ]
+    },
+    {
+      "id": "P005",
+      "category": "操作步骤",
+      "question": "如何切换车头或车尾泊入？",
+      "doc_filter": [
+        "aito_m9_adas"
+      ],
+      "expected_doc_id": "aito_m9_adas",
+      "source_chunk": "aito_m9_adas_c0274",
+      "source_section": "泊车辅助（APA）",
+      "page": 117,
+      "evidence": "则驾驶员可点击该图标切换车头或车尾泊入。",
+      "must_contain": [
+        "则驾驶员可点击该图标切换车头或车尾泊入。"
+      ]
+    },
+    {
+      "id": "P006",
+      "category": "操作步骤",
+      "question": "FCW系统预警时如何提示驾驶员？",
+      "doc_filter": [
+        "aito_m9_adas"
+      ],
+      "expected_doc_id": "aito_m9_adas",
+      "source_chunk": "aito_m9_adas_c0318",
+      "source_section": "前向安全",
+      "page": 135,
+      "evidence": "仪表显示屏上会通过黄色或红色元素向驾驶员提示风险，红色元素时的碰撞风险更高。",
+      "must_contain": [
+        "仪表显示屏上会通过黄色或红色元素向驾驶员提示风险，红色元素时的碰撞风险更高。"
+      ]
+    },
+    {
+      "id": "P007",
+      "category": "操作步骤",
+      "question": "遥控钥匙失效怎么办？",
+      "doc_filter": [
+        "aito_m9_cockpit"
+      ],
+      "expected_doc_id": "aito_m9_cockpit",
+      "source_chunk": "aito_m9_cockpit_c0034",
+      "source_section": "钥匙",
+      "page": 24,
+      "evidence": "遥控钥匙不起作用时，可以使用机械钥匙( 71 页) 打开车门。",
+      "must_contain": [
+        "遥控钥匙不起作用时，可以使用机械钥匙( 71 页) 打开车门。"
+      ]
+    },
+    {
+      "id": "P008",
+      "category": "操作步骤",
+      "question": "如何通过中控屏设置开启离车上锁自动关闭遮阳帘？",
+      "doc_filter": [
+        "aito_m9_cockpit"
+      ],
+      "expected_doc_id": "aito_m9_cockpit",
+      "source_chunk": "aito_m9_cockpit_c0068",
+      "source_section": "车窗",
+      "page": 45,
+      "evidence": "在中控屏进入设置 ＞ 车辆控制 ＞ 车锁，点击离车上锁自动关闭遮阳帘开启或关闭离车上锁自动关闭遮阳帘功能。",
+      "must_contain": [
+        "在中控屏进入设置 ＞ 车辆控制 ＞ 车锁，点击离车上锁自动关闭遮阳帘开启或关闭离车上锁自动关闭遮阳帘功能。"
+      ]
+    },
+    {
+      "id": "P009",
+      "category": "操作步骤",
+      "question": "如何通过手表远程开启空调制热/制冷？",
+      "doc_filter": [
+        "aito_m9_cockpit"
+      ],
+      "expected_doc_id": "aito_m9_cockpit",
+      "source_chunk": "aito_m9_cockpit_c0101",
+      "source_section": "空调",
+      "page": 68,
+      "evidence": "在手表 AITO ＞ 车辆控制页面，点击打开空调，输入安全码，设置温度后可远程开启空调制热/制冷。",
+      "must_contain": [
+        "在手表 AITO ＞ 车辆控制页面，点击打开空调，输入安全码，设置温度后可远程开启空调制热/制冷。"
+      ]
+    },
+    {
+      "id": "P010",
+      "category": "操作步骤",
+      "question": "如何打开后隔断储物盒？",
+      "doc_filter": [
+        "aito_m9_cockpit"
+      ],
+      "expected_doc_id": "aito_m9_cockpit",
+      "source_chunk": "aito_m9_cockpit_c0135",
+      "source_section": "储物空间",
+      "page": 92,
+      "evidence": "打开中央扶手，拉动打开手柄，打开后隔断储物盒。",
+      "must_contain": [
+        "打开中央扶手，拉动打开手柄，打开后隔断储物盒。"
+      ]
+    },
+    {
+      "id": "P011",
+      "category": "操作步骤",
+      "question": "如何开启减速缓行功能？",
+      "doc_filter": [
+        "aito_m9_cockpit"
+      ],
+      "expected_doc_id": "aito_m9_cockpit",
+      "source_chunk": "aito_m9_cockpit_c0168",
+      "source_section": "驾驶设置",
+      "page": 113,
+      "evidence": "中控屏进入设置 ＞ 驾驶 ＞ 踏板控制，点击减速缓行开启或关闭减速缓行功能。",
+      "must_contain": [
+        "中控屏进入设置 ＞ 驾驶 ＞ 踏板控制，点击减速缓行开启或关闭减速缓行功能。"
+      ]
+    },
+    {
+      "id": "P012",
+      "category": "操作步骤",
+      "question": "如何关闭常去地点推荐功能？",
+      "doc_filter": [
+        "aito_m9_cockpit"
+      ],
+      "expected_doc_id": "aito_m9_cockpit",
+      "source_chunk": "aito_m9_cockpit_c0202",
+      "source_section": "地图与导航",
+      "page": 129,
+      "evidence": "可以在＞ 导航模式 ＞ 导航设置 ＞ 常去地点推荐将常去地点推荐开关关闭。",
+      "must_contain": [
+        "可以在＞ 导航模式 ＞ 导航设置 ＞ 常去地点推荐将常去地点推荐开关关闭。"
+      ]
+    },
+    {
+      "id": "P013",
+      "category": "操作步骤",
+      "question": "如何临时关闭低速提示音？",
+      "doc_filter": [
+        "aito_m9_cockpit"
+      ],
+      "expected_doc_id": "aito_m9_cockpit",
+      "source_chunk": "aito_m9_cockpit_c0235",
+      "source_section": "音效",
+      "page": 145,
+      "evidence": "低速提示音支持临时关闭，在车辆重新上电后，默认开启低速提示音。",
+      "must_contain": [
+        "低速提示音支持临时关闭，在车辆重新上电后，默认开启低速提示音。"
+      ]
+    },
+    {
+      "id": "P014",
+      "category": "操作步骤",
+      "question": "如何断开超级桌面连接？",
+      "doc_filter": [
+        "aito_m9_cockpit"
+      ],
+      "expected_doc_id": "aito_m9_cockpit",
+      "source_chunk": "aito_m9_cockpit_c0302",
+      "source_section": "多设备互联",
+      "page": 177,
+      "evidence": "方法您可通过以下方式断开超级桌面连接：",
+      "must_contain": [
+        "方法您可通过以下方式断开超级桌面连接："
+      ]
+    },
+    {
+      "id": "P015",
+      "category": "操作步骤",
+      "question": "如何升级设备固件？",
+      "doc_filter": [
+        "creality_ender3_v3se"
+      ],
+      "expected_doc_id": "creality_ender3_v3se",
+      "source_chunk": "creality_ender3_v3se_c0001",
+      "source_section": "尊敬的用户：",
+      "page": 2,
+      "evidence": "请您登录官网https://www.creality.cn，点击服务中心→固件/软件下载→下载所需固件，安装完成后即可使用。",
+      "must_contain": [
+        "请您登录官网https://www.creality.cn，点击服务中心→固件/软件下载→下载所需固件，安装完成后即可使用。"
+      ]
+    },
+    {
+      "id": "P016",
+      "category": "操作步骤",
+      "question": "如何正确安装龙门架？",
+      "doc_filter": [
+        "creality_ender3_v3se"
+      ],
+      "expected_doc_id": "creality_ender3_v3se",
+      "source_chunk": "creality_ender3_v3se_c0010",
+      "source_section": "1.设备简介",
+      "page": 5,
+      "evidence": "将龙门架放置于底座卡槽处，先使用M3*14螺丝从底部对准孔位锁紧，再使用M3*8螺丝从龙门架后端",
+      "must_contain": [
+        "将龙门架放置于底座卡槽处，先使用M3*14螺丝从底部对准孔位锁紧，再使用M3*8螺丝从龙门架后端"
+      ]
+    },
+    {
+      "id": "P017",
+      "category": "操作步骤",
+      "question": "显示屏如何固定和连接？",
+      "doc_filter": [
+        "creality_ender3_v3se"
+      ],
+      "expected_doc_id": "creality_ender3_v3se",
+      "source_chunk": "creality_ender3_v3se_c0011",
+      "source_section": "3.组装步骤",
+      "page": 7,
+      "evidence": "将显示屏放置于底部组件右侧，对准螺丝孔位，使用M4*10螺丝拧紧固定，然后连接显示屏接线；",
+      "must_contain": [
+        "将显示屏放置于底部组件右侧，对准螺丝孔位，使用M4*10螺丝拧紧固定，然后连接显示屏接线；"
+      ]
+    },
+    {
+      "id": "P018",
+      "category": "操作步骤",
+      "question": "如何设置喷嘴直径？",
+      "doc_filter": [
+        "creality_ender3_v3se"
+      ],
+      "expected_doc_id": "creality_ender3_v3se",
+      "source_chunk": "creality_ender3_v3se_c0013",
+      "source_section": "5.操作使用",
+      "page": 15,
+      "evidence": "③ 确定喷嘴直径",
+      "must_contain": [
+        "③ 确定喷嘴直径"
+      ]
+    },
+    {
+      "id": "P019",
+      "category": "操作步骤",
+      "question": "如何正确保存打印文件到存储卡？",
+      "doc_filter": [
+        "creality_ender3_v3se"
+      ],
+      "expected_doc_id": "creality_ender3_v3se",
+      "source_chunk": "creality_ender3_v3se_c0014",
+      "source_section": "5. 操作使用",
+      "page": 18,
+      "evidence": "保存的文件只能拷贝到存储卡根目录下，不能放在子文件夹里。",
+      "must_contain": [
+        "保存的文件只能拷贝到存储卡根目录下，不能放在子文件夹里。"
+      ]
+    },
+    {
+      "id": "P020",
+      "category": "操作步骤",
+      "question": "热床不加热怎么办？",
+      "doc_filter": [
+        "creality_ender3_v3se"
+      ],
+      "expected_doc_id": "creality_ender3_v3se",
+      "source_chunk": "creality_ender3_v3se_c0016",
+      "source_section": "6.设备维护",
+      "page": 23,
+      "evidence": "检查热床加热线是否有破损或接口松动的情况，重新加固或更换新的接线",
+      "must_contain": [
+        "检查热床加热线是否有破损或接口松动的情况，重新加固或更换新的接线"
+      ]
+    },
+    {
+      "id": "P021",
+      "category": "操作步骤",
+      "question": "热床温度异常怎么处理？",
+      "doc_filter": [
+        "creality_ender3_v3se"
+      ],
+      "expected_doc_id": "creality_ender3_v3se",
+      "source_chunk": "creality_ender3_v3se_c0017",
+      "source_section": "6.设备维护",
+      "page": 24,
+      "evidence": "检查热床NTC线是否开路(温度过低)/短路(温度过高）",
+      "must_contain": [
+        "检查热床NTC线是否开路(温度过低)/短路(温度过高）"
+      ]
+    },
+    {
+      "id": "P022",
+      "category": "操作步骤",
+      "question": "如何在PDF中搜索关键词？",
+      "doc_filter": [
+        "dji_mic2"
+      ],
+      "expected_doc_id": "dji_mic2",
+      "source_chunk": "dji_mic2_c0001",
+      "source_section": "正文",
+      "page": 2,
+      "evidence": "PDF 电子文档可以使用查找功能搜索关键词。",
+      "must_contain": [
+        "PDF 电子文档可以使用查找功能搜索关键词。"
+      ]
+    },
+    {
+      "id": "P023",
+      "category": "操作步骤",
+      "question": "如何切换蓝牙配对模式？",
+      "doc_filter": [
+        "dji_mic2"
+      ],
+      "expected_doc_id": "dji_mic2",
+      "source_chunk": "dji_mic2_c0004",
+      "source_section": "部件介绍",
+      "page": 5,
+      "evidence": "长按3 秒可切换蓝牙配对模式与DJI Mic 2 接收器配对模式。",
+      "must_contain": [
+        "长按3 秒可切换蓝牙配对模式与DJI Mic 2 接收器配对模式。"
+      ]
+    },
+    {
+      "id": "P024",
+      "category": "操作步骤",
+      "question": "如何进入设置页面？",
+      "doc_filter": [
+        "dji_mic2"
+      ],
+      "expected_doc_id": "dji_mic2",
+      "source_chunk": "dji_mic2_c0006",
+      "source_section": "DJI Mic 2 接收器",
+      "page": 8,
+      "evidence": "在屏幕上、下滑动可进入设置页面。",
+      "must_contain": [
+        "在屏幕上、下滑动可进入设置页面。"
+      ]
+    },
+    {
+      "id": "P025",
+      "category": "操作步骤",
+      "question": "如何让发射器切换到配对模式？",
+      "doc_filter": [
+        "dji_mic2"
+      ],
+      "expected_doc_id": "dji_mic2",
+      "source_chunk": "dji_mic2_c0008",
+      "source_section": "C",
+      "page": 11,
+      "evidence": "通过长按发射器的录音按键三秒，可使发射器在与接收器配对模式和蓝牙配对模式之间切换。",
+      "must_contain": [
+        "通过长按发射器的录音按键三秒，可使发射器在与接收器配对模式和蓝牙配对模式之间切换。"
+      ]
+    },
+    {
+      "id": "P026",
+      "category": "操作步骤",
+      "question": "如何设置接收器的声道为立体声？",
+      "doc_filter": [
+        "dji_mic2"
+      ],
+      "expected_doc_id": "dji_mic2",
+      "source_chunk": "dji_mic2_c0010",
+      "source_section": "搭配电脑使用",
+      "page": 15,
+      "evidence": "S显示声道信息。可在接收器设置菜单中点击选择设置声道为立体声、单声道或安全音轨。",
+      "must_contain": [
+        "S显示声道信息。可在接收器设置菜单中点击选择设置声道为立体声、单声道或安全音轨。"
+      ]
+    },
+    {
+      "id": "P027",
+      "category": "操作步骤",
+      "question": "如何调节接收器的输出增益？",
+      "doc_filter": [
+        "dji_mic2"
+      ],
+      "expected_doc_id": "dji_mic2",
+      "source_chunk": "dji_mic2_c0012",
+      "source_section": "+12L+12R",
+      "page": 18,
+      "evidence": "点击打开RX 增益滑块，滑动调节接收器输出增益。",
+      "must_contain": [
+        "点击打开RX 增益滑块，滑动调节接收器输出增益。"
+      ]
+    },
+    {
+      "id": "P028",
+      "category": "操作步骤",
+      "question": "如何关闭发射器的录音状态指示灯？",
+      "doc_filter": [
+        "dji_mic2"
+      ],
+      "expected_doc_id": "dji_mic2",
+      "source_chunk": "dji_mic2_c0014",
+      "source_section": "REC按键停录保护",
+      "page": 19,
+      "evidence": "选择关闭时，发射器的录音状态指示灯和系统指示灯均会熄灭。",
+      "must_contain": [
+        "选择关闭时，发射器的录音状态指示灯和系统指示灯均会熄灭。"
+      ]
+    },
+    {
+      "id": "P029",
+      "category": "操作步骤",
+      "question": "如何配对发射器和手机？",
+      "doc_filter": [
+        "dji_mic2"
+      ],
+      "expected_doc_id": "dji_mic2",
+      "source_chunk": "dji_mic2_c0016",
+      "source_section": "发射器连接蓝牙设备",
+      "page": 22,
+      "evidence": "开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。",
+      "must_contain": [
+        "开启手机蓝牙功能，在搜索到的蓝牙设备中选择 DJI-MIC2-XXXXXX 进行配对。"
+      ]
+    },
+    {
+      "id": "P030",
+      "category": "操作步骤",
+      "question": "如何给DJI Mic 2的发射器和接收器充电？",
+      "doc_filter": [
+        "dji_mic2"
+      ],
+      "expected_doc_id": "dji_mic2",
+      "source_chunk": "dji_mic2_c0018",
+      "source_section": "对发射器和接收器充电",
+      "page": 24,
+      "evidence": "推荐使用5V/1A 规格的充电器通过DJI Mic USB-C 双头充电线给发射器和接收器充电。",
+      "must_contain": [
+        "推荐使用5V/1A 规格的充电器通过DJI Mic USB-C 双头充电线给发射器和接收器充电。"
+      ]
+    },
+    {
+      "id": "P031",
+      "category": "操作步骤",
+      "question": "如何让领夹麦更隐形？",
+      "doc_filter": [
+        "dji_mic2"
+      ],
+      "expected_doc_id": "dji_mic2",
+      "source_chunk": "dji_mic2_c0020",
+      "source_section": "DJI 领夹麦",
+      "page": 26,
+      "evidence": "领夹麦的毛套可以取下，以达到更加隐形的效果。",
+      "must_contain": [
+        "领夹麦的毛套可以取下，以达到更加隐形的效果。"
+      ]
+    },
+    {
+      "id": "P032",
+      "category": "操作步骤",
+      "question": "如何退出焦点跟随模式？",
+      "doc_filter": [
+        "dji_mini4pro"
+      ],
+      "expected_doc_id": "dji_mini4pro",
+      "source_chunk": "dji_mini4pro_c0032",
+      "source_section": "焦点跟随",
+      "page": 31,
+      "evidence": "聚焦模式下，短按遥控器急停按键可退出焦点跟随。",
+      "must_contain": [
+        "聚焦模式下，短按遥控器急停按键可退出焦点跟随。"
+      ]
+    },
+    {
+      "id": "P033",
+      "category": "操作步骤",
+      "question": "复飞时如何确保飞行精度？",
+      "doc_filter": [
+        "dji_mini4pro"
+      ],
+      "expected_doc_id": "dji_mini4pro",
+      "source_chunk": "dji_mini4pro_c0046",
+      "source_section": "航点飞行",
+      "page": 41,
+      "evidence": "复飞时确保在相同起飞点高度起飞以获得更高的飞行精度。",
+      "must_contain": [
+        "复飞时确保在相同起飞点高度起飞以获得更高的飞行精度。"
+      ]
+    },
+    {
+      "id": "P034",
+      "category": "操作步骤",
+      "question": "返航时距离5米内会直接降落吗？",
+      "doc_filter": [
+        "dji_mini4pro"
+      ],
+      "expected_doc_id": "dji_mini4pro",
+      "source_chunk": "dji_mini4pro_c0060",
+      "source_section": "高级智能返航",
+      "page": 50,
+      "evidence": "当返航距离≤5 m 时，飞行器将直接降落。",
+      "must_contain": [
+        "当返航距离≤5 m 时，飞行器将直接降落。"
+      ]
+    },
+    {
+      "id": "P035",
+      "category": "操作步骤",
+      "question": "云台受碰撞后如何处理？",
+      "doc_filter": [
+        "dji_mini4pro"
+      ],
+      "expected_doc_id": "dji_mini4pro",
+      "source_chunk": "dji_mini4pro_c0089",
+      "source_section": "云台跟随模式",
+      "page": 65,
+      "evidence": "请爱护相机云台免受物理损伤。",
+      "must_contain": [
+        "请爱护相机云台免受物理损伤。"
+      ]
+    },
+    {
+      "id": "P036",
+      "category": "操作步骤",
+      "question": "如何校准遥控器指南针？",
+      "doc_filter": [
+        "dji_mini4pro"
+      ],
+      "expected_doc_id": "dji_mini4pro",
+      "source_chunk": "dji_mini4pro_c0103",
+      "source_section": "触摸屏操作",
+      "page": 78,
+      "evidence": "在强干扰或磁场区域使用遥控器，可能出现遥控器指南针需要校准的情况。请按照系统提示进行校准，其他情况可按照以下步骤进行指南针校准：",
+      "must_contain": [
+        "在强干扰或磁场区域使用遥控器，可能出现遥控器指南针需要校准的情况。请按照系统提示进行校准，其他情况可按照以下步骤进行指南针校准："
+      ]
+    },
+    {
+      "id": "P037",
+      "category": "操作步骤",
+      "question": "如何设置空中紧急停桨的触发条件？",
+      "doc_filter": [
+        "dji_mini4pro"
+      ],
+      "expected_doc_id": "dji_mini4pro",
+      "source_chunk": "dji_mini4pro_c0117",
+      "source_section": "安全",
+      "page": 92,
+      "evidence": "空中紧急停桨设置为“仅故障时”表示仅当飞行器在空中检测到严重故障（如：空中受到撞击、飞行器不受控制急速上升或下降、飞行器姿态不受控制连续翻滚、电机堵转等）时，执行掰杆动作2 秒才可以停止电机；“任意时刻”表示任何时候执行掰杆动作均可以停止电机。",
+      "must_contain": [
+        "空中紧急停桨设置为“仅故障时”表示仅当飞行器在空中检测到严重故障（如：空中受到撞击、飞行器不受控制急速上升或下降、飞行器姿态不受控制连续翻滚、电机堵转等）时，执行掰杆动作2 秒才可以停止电机；“任意时刻”表示任何时候执行掰杆动作均可以停止电机。"
+      ]
+    },
+    {
+      "id": "P038",
+      "category": "操作步骤",
+      "question": "Micro-USB接口需要额外购买转接线吗？",
+      "doc_filter": [
+        "dji_mini4pro"
+      ],
+      "expected_doc_id": "dji_mini4pro",
+      "source_chunk": "dji_mini4pro_c0135",
+      "source_section": "规格参数",
+      "page": 101,
+      "evidence": "* 使用Micro-USB 接口的移动设备时，需另外购买DJI RC-N1 遥控器转接线（标准Micro-USB 接头）。",
+      "must_contain": [
+        "* 使用Micro-USB 接口的移动设备时，需另外购买DJI RC-N1 遥控器转接线（标准Micro-USB 接头）。"
+      ]
+    },
+    {
+      "id": "P039",
+      "category": "操作步骤",
+      "question": "如何给设备安装电池？",
+      "doc_filter": [
+        "dji_osmo_action5pro"
+      ],
+      "expected_doc_id": "dji_osmo_action5pro",
+      "source_chunk": "dji_osmo_action5pro_c0003",
+      "source_section": "下载DJI Mimo App",
+      "page": 5,
+      "evidence": "2.1安装电池13",
+      "must_contain": [
+        "2.1安装电池13"
+      ]
+    },
+    {
+      "id": "P040",
+      "category": "操作步骤",
+      "question": "如何给电池充电？",
+      "doc_filter": [
+        "dji_osmo_action5pro"
+      ],
+      "expected_doc_id": "dji_osmo_action5pro",
+      "source_chunk": "dji_osmo_action5pro_c0006",
+      "source_section": "Osmo Action 横竖拍保护框",
+      "page": 10,
+      "evidence": "给电池充电时，电池收纳盒将按照电池的电量从高至低的顺序依次进行充电。",
+      "must_contain": [
+        "给电池充电时，电池收纳盒将按照电池的电量从高至低的顺序依次进行充电。"
+      ]
+    },
+    {
+      "id": "P041",
+      "category": "操作步骤",
+      "question": "如何重置相机的无线连接？",
+      "doc_filter": [
+        "dji_osmo_action5pro"
+      ],
+      "expected_doc_id": "dji_osmo_action5pro",
+      "source_chunk": "dji_osmo_action5pro_c0008",
+      "source_section": "2.4激活",
+      "page": 15,
+      "evidence": "从触摸屏主页顶部下滑，进入系统设置界面，选择无线连接 > 重置连接，相机将重置所有连接及Wi-Fi 密码。",
+      "must_contain": [
+        "从触摸屏主页顶部下滑，进入系统设置界面，选择无线连接 > 重置连接，相机将重置所有连接及Wi-Fi 密码。"
+      ]
+    },
+    {
+      "id": "P042",
+      "category": "操作步骤",
+      "question": "如何关闭增稳模式？",
+      "doc_filter": [
+        "dji_osmo_action5pro"
+      ],
+      "expected_doc_id": "dji_osmo_action5pro",
+      "source_chunk": "dji_osmo_action5pro_c0011",
+      "source_section": "4.1设置拍摄参数",
+      "page": 20,
+      "evidence": "选择关闭时，画面的FOV 最大。",
+      "must_contain": [
+        "选择关闭时，画面的FOV 最大。"
+      ]
+    },
+    {
+      "id": "P043",
+      "category": "操作步骤",
+      "question": "外接麦克风时降风噪功能会失效吗？",
+      "doc_filter": [
+        "dji_osmo_action5pro"
+      ],
+      "expected_doc_id": "dji_osmo_action5pro",
+      "source_chunk": "dji_osmo_action5pro_c0013",
+      "source_section": "4.2设置画面参数",
+      "page": 21,
+      "evidence": "注意，当使用外接麦克风时，降风噪功能不再生效。",
+      "must_contain": [
+        "注意，当使用外接麦克风时，降风噪功能不再生效。"
+      ]
+    },
+    {
+      "id": "P044",
+      "category": "操作步骤",
+      "question": "如何退出网络摄像头功能？",
+      "doc_filter": [
+        "dji_osmo_action5pro"
+      ],
+      "expected_doc_id": "dji_osmo_action5pro",
+      "source_chunk": "dji_osmo_action5pro_c0018",
+      "source_section": "4.10 网络摄像头模式",
+      "page": 24,
+      "evidence": "退出网络摄像头功能后可查看录制的视频。",
+      "must_contain": [
+        "退出网络摄像头功能后可查看录制的视频。"
+      ]
+    },
+    {
+      "id": "P045",
+      "category": "操作步骤",
+      "question": "出水后如何正确清洁相机表面？",
+      "doc_filter": [
+        "dji_osmo_action5pro"
+      ],
+      "expected_doc_id": "dji_osmo_action5pro",
+      "source_chunk": "dji_osmo_action5pro_c0020",
+      "source_section": "5.2入水使用注意事项",
+      "page": 26,
+      "evidence": "出水后请使用淡水冲洗设备，去除设备表面的异物。",
+      "must_contain": [
+        "出水后请使用淡水冲洗设备，去除设备表面的异物。"
+      ]
+    },
+    {
+      "id": "P046",
+      "category": "操作步骤",
+      "question": "拆装镜头保护盖太频繁会进灰影响拍摄吗？",
+      "doc_filter": [
+        "dji_osmo_action5pro"
+      ],
+      "expected_doc_id": "dji_osmo_action5pro",
+      "source_chunk": "dji_osmo_action5pro_c0022",
+      "source_section": "5.3清洁注意事项",
+      "page": 27,
+      "evidence": "请勿频繁拆装镜头保护盖，以免拆装过程中灰尘进入镜头盖内部，从而影响拍摄质量。",
+      "must_contain": [
+        "请勿频繁拆装镜头保护盖，以免拆装过程中灰尘进入镜头盖内部，从而影响拍摄质量。"
+      ]
+    },
+    {
+      "id": "P047",
+      "category": "操作步骤",
+      "question": "如何查看续航手柄的电量？",
+      "doc_filter": [
+        "dji_osmo_pocket3"
+      ],
+      "expected_doc_id": "dji_osmo_pocket3",
+      "source_chunk": "dji_osmo_pocket3_c0006",
+      "source_section": "Osmo Pocket 3 1/4\" 螺纹手柄",
+      "page": 6,
+      "evidence": "取下时，按住解锁按键同时向下拔出。",
+      "must_contain": [
+        "取下时，按住解锁按键同时向下拔出。"
+      ]
+    },
+    {
+      "id": "P048",
+      "category": "操作步骤",
+      "question": "如何关闭Osmo Pocket 3的旋转屏幕？",
+      "doc_filter": [
+        "dji_osmo_pocket3"
+      ],
+      "expected_doc_id": "dji_osmo_pocket3",
+      "source_chunk": "dji_osmo_pocket3_c0010",
+      "source_section": "开机",
+      "page": 10,
+      "evidence": "长按拍摄按键1 秒或逆时针旋转相机的触摸屏可关闭Osmo Pocket 3。",
+      "must_contain": [
+        "长按拍摄按键1 秒或逆时针旋转相机的触摸屏可关闭Osmo Pocket 3。"
+      ]
+    },
+    {
+      "id": "P049",
+      "category": "操作步骤",
+      "question": "如何切换云台相机的前后朝向？",
+      "doc_filter": [
+        "dji_osmo_pocket3"
+      ],
+      "expected_doc_id": "dji_osmo_pocket3",
+      "source_chunk": "dji_osmo_pocket3_c0014",
+      "source_section": "相机主页",
+      "page": 14,
+      "evidence": "点击图标切换云台相机前后朝向。",
+      "must_contain": [
+        "点击图标切换云台相机前后朝向。"
+      ]
+    },
+    {
+      "id": "P050",
+      "category": "操作步骤",
+      "question": "如何设置视频压缩格式？",
+      "doc_filter": [
+        "dji_osmo_pocket3"
+      ],
+      "expected_doc_id": "dji_osmo_pocket3",
+      "source_chunk": "dji_osmo_pocket3_c0018",
+      "source_section": "相机主页",
+      "page": 16,
+      "evidence": "视频压缩点击进入切换视频编码格式。",
+      "must_contain": [
+        "视频压缩点击进入切换视频编码格式。"
+      ]
+    },
+    {
+      "id": "P051",
+      "category": "操作步骤",
+      "question": "如何在拍摄模式下调整图像的锐度和去噪？",
+      "doc_filter": [
+        "dji_osmo_pocket3"
+      ],
+      "expected_doc_id": "dji_osmo_pocket3",
+      "source_chunk": "dji_osmo_pocket3_c0023",
+      "source_section": "轨迹延时√√√",
+      "page": 19,
+      "evidence": "图像调节在视频、慢动作、运动延时拍摄模式下，可根据实际拍摄需求对图像的锐度和去噪进行调节，从而提升拍摄素材的清晰度。",
+      "must_contain": [
+        "图像调节在视频、慢动作、运动延时拍摄模式下，可根据实际拍摄需求对图像的锐度和去噪进行调节，从而提升拍摄素材的清晰度。"
+      ]
+    },
+    {
+      "id": "P052",
+      "category": "操作步骤",
+      "question": "怎么结束智能跟随？",
+      "doc_filter": [
+        "dji_osmo_pocket3"
+      ],
+      "expected_doc_id": "dji_osmo_pocket3",
+      "source_chunk": "dji_osmo_pocket3_c0027",
+      "source_section": "选择云台模式",
+      "page": 22,
+      "evidence": "单击五维摇杆或点击屏幕可结束当前跟随。",
+      "must_contain": [
+        "单击五维摇杆或点击屏幕可结束当前跟随。"
+      ]
+    },
+    {
+      "id": "P053",
+      "category": "操作步骤",
+      "question": "如何停止发射器的独立录音？",
+      "doc_filter": [
+        "dji_osmo_pocket3"
+      ],
+      "expected_doc_id": "dji_osmo_pocket3",
+      "source_chunk": "dji_osmo_pocket3_c0031",
+      "source_section": "连接DJI Mic 2",
+      "page": 26,
+      "evidence": "再次短按停止录音。",
+      "must_contain": [
+        "再次短按停止录音。"
+      ]
+    },
+    {
+      "id": "P054",
+      "category": "操作步骤",
+      "question": "如何格式化TX1/TX2？",
+      "doc_filter": [
+        "dji_osmo_pocket3"
+      ],
+      "expected_doc_id": "dji_osmo_pocket3",
+      "source_chunk": "dji_osmo_pocket3_c0035",
+      "source_section": "连接DJI Mic 2",
+      "page": 29,
+      "evidence": "点击后将格式化TX1/TX2内部存储音频文件。",
+      "must_contain": [
+        "点击后将格式化TX1/TX2内部存储音频文件。"
+      ]
+    },
+    {
+      "id": "P055",
+      "category": "操作步骤",
+      "question": "如何切换相机的前后朝向？",
+      "doc_filter": [
+        "dji_osmo_pocket3"
+      ],
+      "expected_doc_id": "dji_osmo_pocket3",
+      "source_chunk": "dji_osmo_pocket3_c0039",
+      "source_section": "相机界面",
+      "page": 33,
+      "evidence": "点击切换相机的前后朝向",
+      "must_contain": [
+        "点击切换相机的前后朝向"
+      ]
+    },
+    {
+      "id": "P056",
+      "category": "操作步骤",
+      "question": "如何在通话时查看实况窗信息？",
+      "doc_filter": [
+        "huawei_pura70_ultra"
+      ],
+      "expected_doc_id": "huawei_pura70_ultra",
+      "source_chunk": "huawei_pura70_ultra_c0001",
+      "source_section": "正文",
+      "page": 3,
+      "evidence": "在通话时，手机即使切换到其他应用，您也可通过实况窗了解通话时长、联系人等信息；",
+      "must_contain": [
+        "在通话时，手机即使切换到其他应用，您也可通过实况窗了解通话时长、联系人等信息；"
+      ]
+    },
+    {
+      "id": "P057",
+      "category": "操作步骤",
+      "question": "如何设置锁屏通知的样式？",
+      "doc_filter": [
+        "huawei_pura70_ultra"
+      ],
+      "expected_doc_id": "huawei_pura70_ultra",
+      "source_chunk": "huawei_pura70_ultra_c0020",
+      "source_section": "通知中心",
+      "page": 24,
+      "evidence": "锁屏通知样式：根据界面展示效果，您可选择喜欢的锁屏通知样式，方便您查看。",
+      "must_contain": [
+        "锁屏通知样式：根据界面展示效果，您可选择喜欢的锁屏通知样式，方便您查看。"
+      ]
+    },
+    {
+      "id": "P058",
+      "category": "操作步骤",
+      "question": "如何设置加密分享只给指定人员查看？",
+      "doc_filter": [
+        "huawei_pura70_ultra"
+      ],
+      "expected_doc_id": "huawei_pura70_ultra",
+      "source_chunk": "huawei_pura70_ultra_c0058",
+      "source_section": "华为分享",
+      "page": 53,
+      "evidence": "有重要文件只想给指定人员查看时，您可使用加密分享，为文件设置权限，只有获得授权的人才能打开。",
+      "must_contain": [
+        "有重要文件只想给指定人员查看时，您可使用加密分享，为文件设置权限，只有获得授权的人才能打开。"
+      ]
+    },
+    {
+      "id": "P059",
+      "category": "操作步骤",
+      "question": "如何开启运动防抖功能？",
+      "doc_filter": [
+        "huawei_pura70_ultra"
+      ],
+      "expected_doc_id": "huawei_pura70_ultra",
+      "source_chunk": "huawei_pura70_ultra_c0078",
+      "source_section": "录制视频",
+      "page": 68,
+      "evidence": "在快门下方点击，或在快门按键附近上滑，调出百宝箱，点击，开启运动防抖。",
+      "must_contain": [
+        "在快门下方点击，或在快门按键附近上滑，调出百宝箱，点击，开启运动防抖。"
+      ]
+    },
+    {
+      "id": "P060",
+      "category": "操作步骤",
+      "question": "如何调整扩图范围？",
+      "doc_filter": [
+        "huawei_pura70_ultra"
+      ],
+      "expected_doc_id": "huawei_pura70_ultra",
+      "source_chunk": "huawei_pura70_ultra_c0097",
+      "source_section": "编辑图片与视频",
+      "page": 79,
+      "evidence": "您也可双指开合缩放图片，修改扩图范围。",
+      "must_contain": [
+        "您也可双指开合缩放图片，修改扩图范围。"
+      ]
+    },
+    {
+      "id": "P061",
+      "category": "操作步骤",
+      "question": "如何将待办事项设置为指定位置提醒？",
+      "doc_filter": [
+        "huawei_pura70_ultra"
+      ],
+      "expected_doc_id": "huawei_pura70_ultra",
+      "source_chunk": "huawei_pura70_ultra_c0136",
+      "source_section": "备忘录",
+      "page": 107,
+      "evidence": "点击位置提醒，输入地址或在地图上长按选择位置，选择有效期、指定位置范围后点击。",
+      "must_contain": [
+        "点击位置提醒，输入地址或在地图上长按选择位置，选择有效期、指定位置范围后点击。"
+      ]
+    },
+    {
+      "id": "P062",
+      "category": "操作步骤",
+      "question": "如何在两台设备间复制粘贴素材？",
+      "doc_filter": [
+        "huawei_pura70_ultra"
+      ],
+      "expected_doc_id": "huawei_pura70_ultra",
+      "source_chunk": "huawei_pura70_ultra_c0155",
+      "source_section": "多设备协同",
+      "page": 119,
+      "evidence": "1 在两台设备上同时打开蓝牙、WLAN 开关，并登录同一华为账号。",
+      "must_contain": [
+        "1 在两台设备上同时打开蓝牙、WLAN 开关，并登录同一华为账号。"
+      ]
+    },
+    {
+      "id": "P063",
+      "category": "操作步骤",
+      "question": "如何进入Updater模式？",
+      "doc_filter": [
+        "huawei_pura70_ultra"
+      ],
+      "expected_doc_id": "huawei_pura70_ultra",
+      "source_chunk": "huawei_pura70_ultra_c0174",
+      "source_section": "系统",
+      "page": 134,
+      "evidence": "手机关机后，同时长按音量上键 + 电源键，直至进入Updater模式。",
+      "must_contain": [
+        "手机关机后，同时长按音量上键 + 电源键，直至进入Updater模式。"
+      ]
+    },
+    {
+      "id": "P064",
+      "category": "操作步骤",
+      "question": "如何与iOS手机配对连接？",
+      "doc_filter": [
+        "huawei_watch_gt4"
+      ],
+      "expected_doc_id": "huawei_watch_gt4",
+      "source_chunk": "huawei_watch_gt4_c0001",
+      "source_section": "目 录",
+      "page": 1,
+      "evidence": "与 iOS 手机配对连接4",
+      "must_contain": [
+        "与 iOS 手机配对连接4"
+      ]
+    },
+    {
+      "id": "P065",
+      "category": "操作步骤",
+      "question": "如何从负一屏退出？",
+      "doc_filter": [
+        "huawei_watch_gt4"
+      ],
+      "expected_doc_id": "huawei_watch_gt4",
+      "source_chunk": "huawei_watch_gt4_c0011",
+      "source_section": "负一屏",
+      "page": 9,
+      "evidence": "向左滑动屏幕，退出负一屏。",
+      "must_contain": [
+        "向左滑动屏幕，退出负一屏。"
+      ]
+    },
+    {
+      "id": "P066",
+      "category": "操作步骤",
+      "question": "如何通过华为运动健康应用找手机？",
+      "doc_filter": [
+        "huawei_watch_gt4"
+      ],
+      "expected_doc_id": "huawei_watch_gt4",
+      "source_chunk": "huawei_watch_gt4_c0021",
+      "source_section": "找手机",
+      "page": 14,
+      "evidence": "进入华为运动健康的设备详情页，点击找设备，点击响铃。",
+      "must_contain": [
+        "进入华为运动健康的设备详情页，点击找设备，点击响铃。"
+      ]
+    },
+    {
+      "id": "P067",
+      "category": "操作步骤",
+      "question": "如何重设减脂目标？",
+      "doc_filter": [
+        "huawei_watch_gt4"
+      ],
+      "expected_doc_id": "huawei_watch_gt4",
+      "source_chunk": "huawei_watch_gt4_c0031",
+      "source_section": "减脂塑形",
+      "page": 20,
+      "evidence": "点击重设目标，设置您的体重、目标类型、期望减重速率、目标体重后，生成科学减重方案或保持体重方案。",
+      "must_contain": [
+        "点击重设目标，设置您的体重、目标类型、期望减重速率、目标体重后，生成科学减重方案或保持体重方案。"
+      ]
+    },
+    {
+      "id": "P068",
+      "category": "操作步骤",
+      "question": "如何退出睡眠呼吸暂停研究项目？",
+      "doc_filter": [
+        "huawei_watch_gt4"
+      ],
+      "expected_doc_id": "huawei_watch_gt4",
+      "source_chunk": "huawei_watch_gt4_c0041",
+      "source_section": "睡眠呼吸暂停研究",
+      "page": 26,
+      "evidence": "进入华为创新研究应用首页，点击睡眠呼吸暂停，点击右上角> 退出研究，可退出睡眠呼吸暂停研究项目。",
+      "must_contain": [
+        "进入华为创新研究应用首页，点击睡眠呼吸暂停，点击右上角> 退出研究，可退出睡眠呼吸暂停研究项目。"
+      ]
+    },
+    {
+      "id": "P069",
+      "category": "操作步骤",
+      "question": "摘下设备后心率还会持续监测吗？",
+      "doc_filter": [
+        "huawei_watch_gt4"
+      ],
+      "expected_doc_id": "huawei_watch_gt4",
+      "source_chunk": "huawei_watch_gt4_c0051",
+      "source_section": "测量心率",
+      "page": 31,
+      "evidence": "单次运动过程中，如果摘下设备，则不会显示心率值，但还会持续监测一段时间；当再次佩戴时，会继续测量。",
+      "must_contain": [
+        "单次运动过程中，如果摘下设备，则不会显示心率值，但还会持续监测一段时间；当再次佩戴时，会继续测量。"
+      ]
+    },
+    {
+      "id": "P070",
+      "category": "操作步骤",
+      "question": "如何消除使用后残留水渍对产品的影响？",
+      "doc_filter": [
+        "huawei_watch_gt4"
+      ],
+      "expected_doc_id": "huawei_watch_gt4",
+      "source_chunk": "huawei_watch_gt4_c0081",
+      "source_section": "穿戴设备防水防尘等级定义和使用场景说明",
+      "page": 47,
+      "evidence": "及各孔位置水渍，并使用产品自带的排水功能，以消除残留水渍对产品性能的影响。",
+      "must_contain": [
+        "及各孔位置水渍，并使用产品自带的排水功能，以消除残留水渍对产品性能的影响。"
+      ]
+    },
+    {
+      "id": "P071",
+      "category": "操作步骤",
+      "question": "使用前需要阅读哪些重要文档？",
+      "doc_filter": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "source_chunk": "lenovo_thinkpad_x1c_g12_c0001",
+      "source_section": "正文",
+      "page": 4,
+      "evidence": "在参考此资料使用相关产品之前，请务必阅读并了解以下信息：",
+      "must_contain": [
+        "在参考此资料使用相关产品之前，请务必阅读并了解以下信息："
+      ]
+    },
+    {
+      "id": "P072",
+      "category": "操作步骤",
+      "question": "如何用指纹登录计算机？",
+      "doc_filter": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "source_chunk": "lenovo_thinkpad_x1c_g12_c0043",
+      "source_section": "第4 章保护计算机和信息安全",
+      "page": 51,
+      "evidence": "您可以使用指纹登录计算机。",
+      "must_contain": [
+        "您可以使用指纹登录计算机。"
+      ]
+    },
+    {
+      "id": "P073",
+      "category": "操作步骤",
+      "question": "如何安全擦除计算机上的所有数据？",
+      "doc_filter": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "source_chunk": "lenovo_thinkpad_x1c_g12_c0064",
+      "source_section": "ThinkShield 安全擦除",
+      "page": 62,
+      "evidence": "此功能可安全擦除计算机上的所有数据。",
+      "must_contain": [
+        "此功能可安全擦除计算机上的所有数据。"
+      ]
+    },
+    {
+      "id": "P074",
+      "category": "操作步骤",
+      "question": "显示亮度一直很低怎么处理？",
+      "doc_filter": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "source_chunk": "lenovo_thinkpad_x1c_g12_c0085",
+      "source_section": "显示亮度始终很低",
+      "page": 70,
+      "evidence": "如果显示亮度始终很低，请逐一尝试以下解决方案来诊断和解决问题：",
+      "must_contain": [
+        "如果显示亮度始终很低，请逐一尝试以下解决方案来诊断和解决问题："
+      ]
+    },
+    {
+      "id": "P075",
+      "category": "操作步骤",
+      "question": "铰链问题怎么处理？",
+      "doc_filter": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "source_chunk": "lenovo_thinkpad_x1c_g12_c0106",
+      "source_section": "HDMI 端口无法正常工作",
+      "page": 78,
+      "evidence": "如果计算机铰链发生扭矩损失，请执行以下步骤：",
+      "must_contain": [
+        "如果计算机铰链发生扭矩损失，请执行以下步骤："
+      ]
+    },
+    {
+      "id": "P076",
+      "category": "操作步骤",
+      "question": "电源按钮不起作用怎么办？",
+      "doc_filter": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "source_chunk": "lenovo_thinkpad_x1c_g12_c0127",
+      "source_section": "计算机在睡眠模式或休眠模式下无法唤醒",
+      "page": 86,
+      "evidence": "如果问题仍然存在，请随时致电Lenovo 客户中心。",
+      "must_contain": [
+        "如果问题仍然存在，请随时致电Lenovo 客户中心。"
+      ]
+    },
+    {
+      "id": "P077",
+      "category": "操作步骤",
+      "question": "如何打开启动优先级顺序菜单？",
+      "doc_filter": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "source_chunk": "lenovo_thinkpad_x1c_g12_c0148",
+      "source_section": "安装Windows 操作系统",
+      "page": 94,
+      "evidence": "选择Startup ➙Boot 以打开Boot Priority Order 子菜单。",
+      "must_contain": [
+        "选择Startup ➙Boot 以打开Boot Priority Order 子菜单。"
+      ]
+    },
+    {
+      "id": "P078",
+      "category": "操作步骤",
+      "question": "如何卸载外部存储设备？",
+      "doc_filter": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "source_chunk": "lenovo_thinkpad_x1c_g12_c0169",
+      "source_section": "无法识别外部存储设备",
+      "page": 101,
+      "evidence": "右键单击外部存储设备，然后单击卸载设备。",
+      "must_contain": [
+        "右键单击外部存储设备，然后单击卸载设备。"
+      ]
+    },
+    {
+      "id": "P079",
+      "category": "操作步骤",
+      "question": "如何运行内存修复工具？",
+      "doc_filter": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "source_chunk": "lenovo_thinkpad_x1c_g12_c0190",
+      "source_section": "Lenovo Memory Self Repair（仅适用于Intel 型号）",
+      "page": 112,
+      "evidence": "仔细阅读所显示的窗口中的重要信息，然后单击Yes 运行该工具。",
+      "must_contain": [
+        "仔细阅读所显示的窗口中的重要信息，然后单击Yes 运行该工具。"
+      ]
+    },
+    {
+      "id": "P080",
+      "category": "操作步骤",
+      "question": "如何正确量米才能煮出2碗米饭？",
+      "doc_filter": [
+        "midea_mb_fb40e551"
+      ],
+      "expected_doc_id": "midea_mb_fb40e551",
+      "source_chunk": "midea_mb_fb40e551_c0001",
+      "source_section": "正文",
+      "page": 1,
+      "evidence": "1量杯米能烹饪2碗米饭，碗的口径大约11.5cm。",
+      "must_contain": [
+        "1量杯米能烹饪2碗米饭，碗的口径大约11.5cm。"
+      ]
+    },
+    {
+      "id": "P081",
+      "category": "操作步骤",
+      "question": "如何设置热水快速饭功能的烹饪时间？",
+      "doc_filter": [
+        "midea_mb_fb40e551"
+      ],
+      "expected_doc_id": "midea_mb_fb40e551",
+      "source_chunk": "midea_mb_fb40e551_c0003",
+      "source_section": "正文",
+      "page": 4,
+      "evidence": "若需使用“热水快速饭”功能，适用于2杯米，米淘洗后添加70℃以上的热水至2杯米刻度线，按下快捷键“热水快速饭\" 饭煲进入加速烹饪模式；",
+      "must_contain": [
+        "若需使用“热水快速饭”功能，适用于2杯米，米淘洗后添加70℃以上的热水至2杯米刻度线，按下快捷键“热水快速饭\" 饭煲进入加速烹饪模式；"
+      ]
+    },
+    {
+      "id": "P082",
+      "category": "操作步骤",
+      "question": "如何在煮饭结束前加入食材？",
+      "doc_filter": [
+        "midea_mb_fb40e551"
+      ],
+      "expected_doc_id": "midea_mb_fb40e551",
+      "source_chunk": "midea_mb_fb40e551_c0005",
+      "source_section": "正文",
+      "page": 5,
+      "evidence": "此时将备好的食材加入内锅，合上盖，等待烹 饪结束，并将食材搅拌均匀。",
+      "must_contain": [
+        "此时将备好的食材加入内锅，合上盖，等待烹 饪结束，并将食材搅拌均匀。"
+      ]
+    },
+    {
+      "id": "P083",
+      "category": "操作步骤",
+      "question": "如何给鸡蛋加入清水？",
+      "doc_filter": [
+        "midea_mb_fb40e551"
+      ],
+      "expected_doc_id": "midea_mb_fb40e551",
+      "source_chunk": "midea_mb_fb40e551_c0007",
+      "source_section": "正文",
+      "page": 7,
+      "evidence": "水要漫过鸡蛋，水位线不能超过最高水位线。",
+      "must_contain": [
+        "水要漫过鸡蛋，水位线不能超过最高水位线。"
+      ]
+    },
+    {
+      "id": "P084",
+      "category": "操作步骤",
+      "question": "如何选择煮饭的水位线？",
+      "doc_filter": [
+        "midea_mb_fb40e551"
+      ],
+      "expected_doc_id": "midea_mb_fb40e551",
+      "source_chunk": "midea_mb_fb40e551_c0009",
+      "source_section": "正文",
+      "page": 8,
+      "evidence": "煮饭：加水时，依据米种选择相应的水位线",
+      "must_contain": [
+        "煮饭：加水时，依据米种选择相应的水位线"
+      ]
+    },
+    {
+      "id": "P085",
+      "category": "操作步骤",
+      "question": "产品有异响怎么办？",
+      "doc_filter": [
+        "midea_mb_fb40e551"
+      ],
+      "expected_doc_id": "midea_mb_fb40e551",
+      "source_chunk": "midea_mb_fb40e551_c0017",
+      "source_section": "正文",
+      "page": 13,
+      "evidence": "工作中继电器通断声音·正常现象",
+      "must_contain": [
+        "工作中继电器通断声音·正常现象"
+      ]
+    },
+    {
+      "id": "P086",
+      "category": "操作步骤",
+      "question": "产品接触酸性食物有哪些限制？",
+      "doc_filter": [
+        "midea_mb_fb40e551"
+      ],
+      "expected_doc_id": "midea_mb_fb40e551",
+      "source_chunk": "midea_mb_fb40e551_c0019",
+      "source_section": "正文",
+      "page": 13,
+      "evidence": "不得接触酸性食物",
+      "must_contain": [
+        "不得接触酸性食物"
+      ]
+    },
+    {
+      "id": "P087",
+      "category": "操作步骤",
+      "question": "新手机字体太小声音不够响怎么办？",
+      "doc_filter": [
+        "oppo_coloros_guide"
+      ],
+      "expected_doc_id": "oppo_coloros_guide",
+      "source_chunk": "oppo_coloros_guide_c0001",
+      "source_section": "正文",
+      "page": 3,
+      "evidence": "l100 新手机拿到手里，字太小看不清、声音也不够响怎么办？",
+      "must_contain": [
+        "l100 新手机拿到手里，字太小看不清、声音也不够响怎么办？"
+      ]
+    },
+    {
+      "id": "P088",
+      "category": "操作步骤",
+      "question": "如何进入简易模式？",
+      "doc_filter": [
+        "oppo_coloros_guide"
+      ],
+      "expected_doc_id": "oppo_coloros_guide",
+      "source_chunk": "oppo_coloros_guide_c0002",
+      "source_section": "正文",
+      "page": 3,
+      "evidence": "看到这个「简易模式」了吗？",
+      "must_contain": [
+        "看到这个「简易模式」了吗？"
+      ]
+    },
+    {
+      "id": "P089",
+      "category": "操作步骤",
+      "question": "怎么把拍好的视频保存到相册？",
+      "doc_filter": [
+        "oppo_coloros_guide"
+      ],
+      "expected_doc_id": "oppo_coloros_guide",
+      "source_chunk": "oppo_coloros_guide_c0004",
+      "source_section": "打开广告拦截",
+      "page": 8,
+      "evidence": "拍完再点一下方块， 视频就录制完成， 自动保存进相册了。",
+      "must_contain": [
+        "拍完再点一下方块， 视频就录制完成， 自动保存进相册了。"
+      ]
+    },
+    {
+      "id": "P090",
+      "category": "操作步骤",
+      "question": "怎么消除照片中的路人？",
+      "doc_filter": [
+        "oppo_coloros_guide"
+      ],
+      "expected_doc_id": "oppo_coloros_guide",
+      "source_chunk": "oppo_coloros_guide_c0005",
+      "source_section": "AI 路人消除及 AI 超清像素",
+      "page": 10,
+      "evidence": "点击【AI 消除】，一键消除路人，还原景区之美。",
+      "must_contain": [
+        "点击【AI 消除】，一键消除路人，还原景区之美。"
+      ]
+    },
+    {
+      "id": "P091",
+      "category": "操作步骤",
+      "question": "如何用微信支付水费？",
+      "doc_filter": [
+        "oppo_coloros_guide"
+      ],
+      "expected_doc_id": "oppo_coloros_guide",
+      "source_chunk": "oppo_coloros_guide_c0007",
+      "source_section": "AI 路人消除及 AI 超清像素",
+      "page": 13,
+      "evidence": "用微信支付水、电、燃气费",
+      "must_contain": [
+        "用微信支付水、电、燃气费"
+      ]
+    },
+    {
+      "id": "P092",
+      "category": "操作步骤",
+      "question": "如何在微信中选择电费缴费单位？",
+      "doc_filter": [
+        "oppo_coloros_guide"
+      ],
+      "expected_doc_id": "oppo_coloros_guide",
+      "source_chunk": "oppo_coloros_guide_c0008",
+      "source_section": "AI 路人消除及 AI 超清像素",
+      "page": 14,
+      "evidence": "点这里选择缴费单位。",
+      "must_contain": [
+        "点这里选择缴费单位。"
+      ]
+    },
+    {
+      "id": "P093",
+      "category": "操作步骤",
+      "question": "如何在OPPO手机上查看收藏的视频？",
+      "doc_filter": [
+        "oppo_coloros_guide"
+      ],
+      "expected_doc_id": "oppo_coloros_guide",
+      "source_chunk": "oppo_coloros_guide_c0010",
+      "source_section": "AI 路人消除及 AI 超清像素",
+      "page": 15,
+      "evidence": "在「『我』界面中 可以看到「收藏」或「喜欢』， 点击对应文字 就可以在列表里找到视频啦。",
+      "must_contain": [
+        "在「『我』界面中 可以看到「收藏」或「喜欢』， 点击对应文字 就可以在列表里找到视频啦。"
+      ]
+    },
+    {
+      "id": "P094",
+      "category": "操作步骤",
+      "question": "如何给视频添加音乐？",
+      "doc_filter": [
+        "oppo_coloros_guide"
+      ],
+      "expected_doc_id": "oppo_coloros_guide",
+      "source_chunk": "oppo_coloros_guide_c0011",
+      "source_section": "AI 路人消除及 AI 超清像素",
+      "page": 16,
+      "evidence": "给视频换一段更应景的配乐，可以点「选择音乐」。",
+      "must_contain": [
+        "给视频换一段更应景的配乐，可以点「选择音乐」。"
+      ]
+    },
+    {
+      "id": "P095",
+      "category": "操作步骤",
+      "question": "怎么在紧急情况下快速求助？",
+      "doc_filter": [
+        "oppo_coloros_guide"
+      ],
+      "expected_doc_id": "oppo_coloros_guide",
+      "source_chunk": "oppo_coloros_guide_c0013",
+      "source_section": "AI 路人消除及 AI 超清像素",
+      "page": 19,
+      "evidence": "设置完成后，遇到紧急情况只需要连按电源键5次就能快速求助了！",
+      "must_contain": [
+        "设置完成后，遇到紧急情况只需要连按电源键5次就能快速求助了！"
+      ]
+    },
+    {
+      "id": "P096",
+      "category": "操作步骤",
+      "question": "怎么让老年用户更容易理解操作步骤？",
+      "doc_filter": [
+        "oppo_coloros_guide"
+      ],
+      "expected_doc_id": "oppo_coloros_guide",
+      "source_chunk": "oppo_coloros_guide_c0014",
+      "source_section": "AI 路人消除及 AI 超清像素",
+      "page": 20,
+      "evidence": "需要把老年用户当小孩，一步一步地教、细细地讲解，多一分耐心、再多一分耐心！",
+      "must_contain": [
+        "需要把老年用户当小孩，一步一步地教、细细地讲解，多一分耐心、再多一分耐心！"
+      ]
+    },
+    {
+      "id": "P097",
+      "category": "操作步骤",
+      "question": "如何获取更多信息？",
+      "doc_filter": [
+        "pantum_p3300"
+      ],
+      "expected_doc_id": "pantum_p3300",
+      "source_chunk": "pantum_p3300_c0001",
+      "source_section": "前言",
+      "page": 2,
+      "evidence": "更多信息可登录奔图官网（www.pantum.com）获取。",
+      "must_contain": [
+        "更多信息可登录奔图官网（www.pantum.com）获取。"
+      ]
+    },
+    {
+      "id": "P098",
+      "category": "操作步骤",
+      "question": "如何关闭打印机电源？",
+      "doc_filter": [
+        "pantum_p3300"
+      ],
+      "expected_doc_id": "pantum_p3300",
+      "source_chunk": "pantum_p3300_c0011",
+      "source_section": "1.3. 产品视图",
+      "page": 15,
+      "evidence": "按住此按钮超过2 秒钟，关闭打印机电源。",
+      "must_contain": [
+        "按住此按钮超过2 秒钟，关闭打印机电源。"
+      ]
+    },
+    {
+      "id": "P099",
+      "category": "操作步骤",
+      "question": "如何判断打印机是否连接到网络？",
+      "doc_filter": [
+        "pantum_p3300"
+      ],
+      "expected_doc_id": "pantum_p3300",
+      "source_chunk": "pantum_p3300_c0022",
+      "source_section": "2.5. 纸张使用原则",
+      "page": 27,
+      "evidence": "如何判断打印机是否已连接网络，您可以通过打印",
+      "must_contain": [
+        "如何判断打印机是否已连接网络，您可以通过打印"
+      ]
+    },
+    {
+      "id": "P100",
+      "category": "操作步骤",
+      "question": "如何安装DVD RW驱动器？",
+      "doc_filter": [
+        "pantum_p3300"
+      ],
+      "expected_doc_id": "pantum_p3300",
+      "source_chunk": "pantum_p3300_c0033",
+      "source_section": "3.1.1. 一键安装（适用于Windows 系统和macOS 系统）",
+      "page": 36,
+      "evidence": "找到“DVD RW 驱动器”，双击“DVD RW 驱动器”，运行安装程序。",
+      "must_contain": [
+        "找到“DVD RW 驱动器”，双击“DVD RW 驱动器”，运行安装程序。"
+      ]
+    },
+    {
+      "id": "P101",
+      "category": "操作步骤",
+      "question": "如何在Windows 10上运行安装程序？",
+      "doc_filter": [
+        "pantum_p3300"
+      ],
+      "expected_doc_id": "pantum_p3300",
+      "source_chunk": "pantum_p3300_c0044",
+      "source_section": "3.1.2. 更多安装方式",
+      "page": 45,
+      "evidence": "Windows 10/11系统：计算机桌面右下角弹出“DVD RW 驱动器”窗口，鼠标点击此弹窗任意位置，然后点击“Setup.exe”，运行安装程序。",
+      "must_contain": [
+        "Windows 10/11系统：计算机桌面右下角弹出“DVD RW 驱动器”窗口，鼠标点击此弹窗任意位置，然后点击“Setup.exe”，运行安装程序。"
+      ]
+    },
+    {
+      "id": "P102",
+      "category": "操作步骤",
+      "question": "如何将无线网络打印机添加到计算机？",
+      "doc_filter": [
+        "pantum_p3300"
+      ],
+      "expected_doc_id": "pantum_p3300",
+      "source_chunk": "pantum_p3300_c0055",
+      "source_section": "3.1.2. 更多安装方式",
+      "page": 54,
+      "evidence": "进入计算机的“系统偏好设置”－“打印机与扫描仪”。",
+      "must_contain": [
+        "进入计算机的“系统偏好设置”－“打印机与扫描仪”。"
+      ]
+    },
+    {
+      "id": "P103",
+      "category": "操作步骤",
+      "question": "如何用支持直连的手机连接打印机？",
+      "doc_filter": [
+        "pantum_p3300"
+      ],
+      "expected_doc_id": "pantum_p3300",
+      "source_chunk": "pantum_p3300_c0065",
+      "source_section": "5.2.2. Wi-Fi 直连连接",
+      "page": 63,
+      "evidence": "您必须使用支持Wi-Fi 直连功能的移动设备才能进行Wi-Fi 直连连接。",
+      "must_contain": [
+        "您必须使用支持Wi-Fi 直连功能的移动设备才能进行Wi-Fi 直连连接。"
+      ]
+    },
+    {
+      "id": "P104",
+      "category": "操作步骤",
+      "question": "如何恢复打印机出厂设置？",
+      "doc_filter": [
+        "pantum_p3300"
+      ],
+      "expected_doc_id": "pantum_p3300",
+      "source_chunk": "pantum_p3300_c0076",
+      "source_section": "6.2.4. 机器设置",
+      "page": 70,
+      "evidence": "点击“用户管理”选项，再点击“恢复出厂设置”，恢复出厂设置完成后打印机自动重启。",
+      "must_contain": [
+        "点击“用户管理”选项，再点击“恢复出厂设置”，恢复出厂设置完成后打印机自动重启。"
+      ]
+    },
+    {
+      "id": "P105",
+      "category": "操作步骤",
+      "question": "如何将Android设备连接到Pantum打印机？",
+      "doc_filter": [
+        "pantum_p3300"
+      ],
+      "expected_doc_id": "pantum_p3300",
+      "source_chunk": "pantum_p3300_c0087",
+      "source_section": "8.2.4. 如何使用Mopria 移动打印",
+      "page": 85,
+      "evidence": "确保Android 移动设备与无线网络打印机已建立连接（如何连接，参阅第5 章）。",
+      "must_contain": [
+        "确保Android 移动设备与无线网络打印机已建立连接（如何连接，参阅第5 章）。"
+      ]
+    },
+    {
+      "id": "P106",
+      "category": "操作步骤",
+      "question": "如何正确更换粉盒？",
+      "doc_filter": [
+        "pantum_p3300"
+      ],
+      "expected_doc_id": "pantum_p3300",
+      "source_chunk": "pantum_p3300_c0098",
+      "source_section": "10.2.2. 更换粉盒和鼓组件",
+      "page": 98,
+      "evidence": "用左手按下鼓组件左侧蓝色按钮，同时用右手提起粉盒把手，取出粉盒。",
+      "must_contain": [
+        "用左手按下鼓组件左侧蓝色按钮，同时用右手提起粉盒把手，取出粉盒。"
+      ]
+    },
+    {
+      "id": "P107",
+      "category": "操作步骤",
+      "question": "如何联系石头技术支持？",
+      "doc_filter": [
+        "roborock_g10s_pro"
+      ],
+      "expected_doc_id": "roborock_g10s_pro",
+      "source_chunk": "roborock_g10s_pro_c0001",
+      "source_section": "正文",
+      "page": 2,
+      "evidence": "您在使用过程中如有任何问题，请拨打服务热线或联系微信官方服务号，石头技术支持专家将为您解答。",
+      "must_contain": [
+        "您在使用过程中如有任何问题，请拨打服务热线或联系微信官方服务号，石头技术支持专家将为您解答。"
+      ]
+    },
+    {
+      "id": "P108",
+      "category": "操作步骤",
+      "question": "如何开启或关闭童锁功能？",
+      "doc_filter": [
+        "roborock_g10s_pro"
+      ],
+      "expected_doc_id": "roborock_g10s_pro",
+      "source_chunk": "roborock_g10s_pro_c0006",
+      "source_section": "配件清单",
+      "page": 4,
+      "evidence": "短按启动局部清扫 • 长按3S 开启/ 关闭童锁功能",
+      "must_contain": [
+        "短按启动局部清扫 • 长按3S 开启/ 关闭童锁功能"
+      ]
+    },
+    {
+      "id": "P109",
+      "category": "操作步骤",
+      "question": "如何正确组装基座底板和主体？",
+      "doc_filter": [
+        "roborock_g10s_pro"
+      ],
+      "expected_doc_id": "roborock_g10s_pro",
+      "source_chunk": "roborock_g10s_pro_c0009",
+      "source_section": "放置基座",
+      "page": 10,
+      "evidence": "将基座底板与基座主体按图示方式组装，并用力下压基座底板两侧，再下压中间连接处，在听到“咔哒”声后，表示基座底板和基座主体连接到位。",
+      "must_contain": [
+        "将基座底板与基座主体按图示方式组装，并用力下压基座底板两侧，再下压中间连接处，在听到“咔哒”声后，表示基座底板和基座主体连接到位。"
+      ]
+    },
+    {
+      "id": "P110",
+      "category": "操作步骤",
+      "question": "机器人扫拖时如何判断是否需要回洗拖布？",
+      "doc_filter": [
+        "roborock_g10s_pro"
+      ],
+      "expected_doc_id": "roborock_g10s_pro",
+      "source_chunk": "roborock_g10s_pro_c0012",
+      "source_section": "水箱加水",
+      "page": 11,
+      "evidence": "清洁过程中，机器人会自动判断需要回洗拖布及水箱补水的时机，主动回洗拖布及补水，确保良好的拖地效果。",
+      "must_contain": [
+        "清洁过程中，机器人会自动判断需要回洗拖布及水箱补水的时机，主动回洗拖布及补水，确保良好的拖地效果。"
+      ]
+    },
+    {
+      "id": "P111",
+      "category": "操作步骤",
+      "question": "如何重置系统让机器人重启？",
+      "doc_filter": [
+        "roborock_g10s_pro"
+      ],
+      "expected_doc_id": "roborock_g10s_pro",
+      "source_chunk": "roborock_g10s_pro_c0015",
+      "source_section": "重置系统",
+      "page": 12,
+      "evidence": "当按键无响应或无法关机时，请尝试重置系统，机器人将自动重启。",
+      "must_contain": [
+        "当按键无响应或无法关机时，请尝试重置系统，机器人将自动重启。"
+      ]
+    },
+    {
+      "id": "P112",
+      "category": "操作步骤",
+      "question": "如何正确安装集尘桶以确保密封？",
+      "doc_filter": [
+        "roborock_g10s_pro"
+      ],
+      "expected_doc_id": "roborock_g10s_pro",
+      "source_chunk": "roborock_g10s_pro_c0021",
+      "source_section": "清理风道",
+      "page": 18,
+      "evidence": "将集尘桶安装到位，以确保完全密封。",
+      "must_contain": [
+        "将集尘桶安装到位，以确保完全密封。"
+      ]
+    },
+    {
+      "id": "P113",
+      "category": "操作步骤",
+      "question": "如何剪下三包卡？",
+      "doc_filter": [
+        "roborock_g10s_pro"
+      ],
+      "expected_doc_id": "roborock_g10s_pro",
+      "source_chunk": "roborock_g10s_pro_c0027",
+      "source_section": "常见问题",
+      "page": 23,
+      "evidence": "三包卡可沿此剪下",
+      "must_contain": [
+        "三包卡可沿此剪下"
+      ]
+    },
+    {
+      "id": "P114",
+      "category": "操作步骤",
+      "question": "如何联系技术支持？",
+      "doc_filter": [
+        "tplink_wifi6_router"
+      ],
+      "expected_doc_id": "tplink_wifi6_router",
+      "source_chunk": "tplink_wifi6_router_c0001",
+      "source_section": "声明",
+      "page": 2,
+      "evidence": "技术支持热线：400-8863-400",
+      "must_contain": [
+        "技术支持热线：400-8863-400"
+      ]
+    },
+    {
+      "id": "P115",
+      "category": "操作步骤",
+      "question": "如何创建TP-LINK ID？",
+      "doc_filter": [
+        "tplink_wifi6_router"
+      ],
+      "expected_doc_id": "tplink_wifi6_router",
+      "source_chunk": "tplink_wifi6_router_c0015",
+      "source_section": "使用网络管理页面进行配置：",
+      "page": 25,
+      "evidence": "打开浏览器，输入tplogin.cn，输入密码进入路由器管理页面。",
+      "must_contain": [
+        "打开浏览器，输入tplogin.cn，输入密码进入路由器管理页面。"
+      ]
+    },
+    {
+      "id": "P116",
+      "category": "操作步骤",
+      "question": "如何开启TWT功能优化设备资源？",
+      "doc_filter": [
+        "tplink_wifi6_router"
+      ],
+      "expected_doc_id": "tplink_wifi6_router",
+      "source_chunk": "tplink_wifi6_router_c0022",
+      "source_section": "开启多频合一",
+      "page": 32,
+      "evidence": "开启后路由器将自动优化设备间的资源调度，协商唤醒，减少无序竞争，增加设备休眠时间，提高电池寿命。",
+      "must_contain": [
+        "开启后路由器将自动优化设备间的资源调度，协商唤醒，减少无序竞争，增加设备休眠时间，提高电池寿命。"
+      ]
+    },
+    {
+      "id": "P117",
+      "category": "操作步骤",
+      "question": "如何添加无线设备到允许接入列表？",
+      "doc_filter": [
+        "tplink_wifi6_router"
+      ],
+      "expected_doc_id": "tplink_wifi6_router",
+      "source_chunk": "tplink_wifi6_router_c0029",
+      "source_section": "5.1 控制无线设备接入",
+      "page": 46,
+      "evidence": "点击应用管理 > 已安装应用 > 无线设备接入控制，打开无线设备接入控制设置页面。",
+      "must_contain": [
+        "点击应用管理 > 已安装应用 > 无线设备接入控制，打开无线设备接入控制设置页面。"
+      ]
+    },
+    {
+      "id": "P118",
+      "category": "操作步骤",
+      "question": "如何在只有一条网线的情况下设置IPTV？",
+      "doc_filter": [
+        "tplink_wifi6_router"
+      ],
+      "expected_doc_id": "tplink_wifi6_router",
+      "source_chunk": "tplink_wifi6_router_c0043",
+      "source_section": "6.2.2 IPTV",
+      "page": 58,
+      "evidence": "如果家中弱电箱到电视柜只预留了1条网线，可以选择单线复用模式。",
+      "must_contain": [
+        "如果家中弱电箱到电视柜只预留了1条网线，可以选择单线复用模式。"
+      ]
+    },
+    {
+      "id": "P119",
+      "category": "操作步骤",
+      "question": "如何设置路由器的WAN口MAC地址？",
+      "doc_filter": [
+        "tplink_wifi6_router"
+      ],
+      "expected_doc_id": "tplink_wifi6_router",
+      "source_chunk": "tplink_wifi6_router_c0050",
+      "source_section": "6.4.2 固定IP",
+      "page": 68,
+      "evidence": "设置路由器对广域网的MAC地址，默认直接使用路由器的MAC地址，一般情况下无需更改。",
+      "must_contain": [
+        "设置路由器对广域网的MAC地址，默认直接使用路由器的MAC地址，一般情况下无需更改。"
+      ]
+    },
+    {
+      "id": "P120",
+      "category": "操作步骤",
+      "question": "如何修改路由器管理页面的登录密码？",
+      "doc_filter": [
+        "tplink_wifi6_router"
+      ],
+      "expected_doc_id": "tplink_wifi6_router",
+      "source_chunk": "tplink_wifi6_router_c0057",
+      "source_section": "6.7 升级软件",
+      "page": 76,
+      "evidence": "打开浏览器，输入tplogin.cn，输入密码进入路由器管理页面。",
+      "must_contain": [
+        "打开浏览器，输入tplogin.cn，输入密码进入路由器管理页面。"
+      ]
+    },
+    {
+      "id": "P121",
+      "category": "操作步骤",
+      "question": "用户能否对机器人进行危险性改造？",
+      "doc_filter": [
+        "unitree_g1"
+      ],
+      "expected_doc_id": "unitree_g1",
+      "source_chunk": "unitree_g1_c0001",
+      "source_section": "正文",
+      "page": 1,
+      "evidence": "请各位用户不要危险性改造和使用机器人。",
+      "must_contain": [
+        "请各位用户不要危险性改造和使用机器人。"
+      ]
+    },
+    {
+      "id": "P122",
+      "category": "操作步骤",
+      "question": "维保服务可以随时终止吗？",
+      "doc_filter": [
+        "unitree_g1"
+      ],
+      "expected_doc_id": "unitree_g1",
+      "source_chunk": "unitree_g1_c0003",
+      "source_section": "正文",
+      "page": 3,
+      "evidence": "客户可以选择是否购买相关的服务并选择何时终止。",
+      "must_contain": [
+        "客户可以选择是否购买相关的服务并选择何时终止。"
+      ]
+    },
+    {
+      "id": "P123",
+      "category": "操作步骤",
+      "question": "如何取下G1安装孔上的标贴？",
+      "doc_filter": [
+        "unitree_g1"
+      ],
+      "expected_doc_id": "unitree_g1",
+      "source_chunk": "unitree_g1_c0007",
+      "source_section": "正文",
+      "page": 6,
+      "evidence": "如果需要使用G1安装孔，请先取下孔位上的标贴。",
+      "must_contain": [
+        "如果需要使用G1安装孔，请先取下孔位上的标贴。"
+      ]
+    },
+    {
+      "id": "P124",
+      "category": "操作步骤",
+      "question": "充电时遥控器指示灯怎么显示电量？",
+      "doc_filter": [
+        "unitree_g1"
+      ],
+      "expected_doc_id": "unitree_g1",
+      "source_chunk": "unitree_g1_c0009",
+      "source_section": "正文",
+      "page": 10,
+      "evidence": "电量指示灯全部常亮时表示电池包已经充满，请取下充电器，完成充电。",
+      "must_contain": [
+        "电量指示灯全部常亮时表示电池包已经充满，请取下充电器，完成充电。"
+      ]
+    },
+    {
+      "id": "P125",
+      "category": "操作步骤",
+      "question": "如何让G1进入调试模式？",
+      "doc_filter": [
+        "unitree_g1"
+      ],
+      "expected_doc_id": "unitree_g1",
+      "source_chunk": "unitree_g1_c0016",
+      "source_section": "正文",
+      "page": 20,
+      "evidence": "同时按下遥控器L2+R2组合键，G1进入调试模式。",
+      "must_contain": [
+        "同时按下遥控器L2+R2组合键，G1进入调试模式。"
+      ]
+    },
+    {
+      "id": "P126",
+      "category": "操作步骤",
+      "question": "关机后如何正确摆放机器人避免损坏？",
+      "doc_filter": [
+        "unitree_g1"
+      ],
+      "expected_doc_id": "unitree_g1",
+      "source_chunk": "unitree_g1_c0018",
+      "source_section": "正文",
+      "page": 22,
+      "evidence": "请按照机身摆放要求，摆放好机器人手臂关节限位和脚掌关节限位，为下次开机做准备。",
+      "must_contain": [
+        "请按照机身摆放要求，摆放好机器人手臂关节限位和脚掌关节限位，为下次开机做准备。"
+      ]
+    },
+    {
+      "id": "P127",
+      "category": "操作步骤",
+      "question": "如何强制关机机器人？",
+      "doc_filter": [
+        "unitree_g1"
+      ],
+      "expected_doc_id": "unitree_g1",
+      "source_chunk": "unitree_g1_c0020",
+      "source_section": "正文",
+      "page": 24,
+      "evidence": "先短按电池电源开关键，再长按2秒以上来关闭电源。",
+      "must_contain": [
+        "先短按电池电源开关键，再长按2秒以上来关闭电源。"
+      ]
+    }
+  ],
+  "negatives": [
+    {
+      "id": "N001",
+      "category": "无关问题",
+      "question": "如何做番茄炒蛋？",
+      "doc_filter": []
+    },
+    {
+      "id": "N002",
+      "category": "无关问题",
+      "question": "明天北京天气怎么样？",
+      "doc_filter": []
+    },
+    {
+      "id": "N003",
+      "category": "无关问题",
+      "question": "怎么写快速排序？",
+      "doc_filter": []
+    },
+    {
+      "id": "N004",
+      "category": "无关问题",
+      "question": "感冒发烧吃什么药好？",
+      "doc_filter": []
+    },
+    {
+      "id": "N005",
+      "category": "无关问题",
+      "question": "火车票怎么改签？",
+      "doc_filter": []
+    },
+    {
+      "id": "N006",
+      "category": "无关问题",
+      "question": "世界杯冠军是谁？",
+      "doc_filter": []
+    },
+    {
+      "id": "N007",
+      "category": "无关问题",
+      "question": "基金定投怎么选？",
+      "doc_filter": []
+    },
+    {
+      "id": "N008",
+      "category": "无关问题",
+      "question": "汽车轮胎多久换一次？",
+      "doc_filter": []
+    },
+    {
+      "id": "N009",
+      "category": "无关问题",
+      "question": "如何提高英语听力？",
+      "doc_filter": []
+    },
+    {
+      "id": "N010",
+      "category": "无关问题",
+      "question": "租房合同要注意什么？",
+      "doc_filter": []
+    },
+    {
+      "id": "N011",
+      "category": "无关问题",
+      "question": "爬山需要准备什么装备？",
+      "doc_filter": []
+    },
+    {
+      "id": "N012",
+      "category": "无关问题",
+      "question": "猫咪不吃饭怎么办？",
+      "doc_filter": []
+    },
+    {
+      "id": "N013",
+      "category": "无关问题",
+      "question": "如何学习吉他？",
+      "doc_filter": []
+    },
+    {
+      "id": "N014",
+      "category": "无关问题",
+      "question": "红烧排骨怎么做？",
+      "doc_filter": []
+    },
+    {
+      "id": "N015",
+      "category": "无关问题",
+      "question": "高血压吃什么食物好？",
+      "doc_filter": []
+    },
+    {
+      "id": "N016",
+      "category": "库外产品",
+      "question": "格力空调怎么清洗滤网？",
+      "doc_filter": []
+    },
+    {
+      "id": "N017",
+      "category": "库外产品",
+      "question": "小米14怎么截屏？",
+      "doc_filter": []
+    },
+    {
+      "id": "N018",
+      "category": "库外产品",
+      "question": "iPhone 15 怎么截屏？",
+      "doc_filter": []
+    },
+    {
+      "id": "N019",
+      "category": "库外产品",
+      "question": "海尔洗衣机怎么拆卸清洗？",
+      "doc_filter": []
+    },
+    {
+      "id": "N020",
+      "category": "库外产品",
+      "question": "松下微波炉如何解冻？",
+      "doc_filter": []
+    },
+    {
+      "id": "N021",
+      "category": "库外产品",
+      "question": "苏泊尔电饭煲怎么预约煮饭？",
+      "doc_filter": []
+    },
+    {
+      "id": "N022",
+      "category": "库外产品",
+      "question": "戴森吸尘器滤网怎么清洗？",
+      "doc_filter": []
+    },
+    {
+      "id": "N023",
+      "category": "库外产品",
+      "question": "小米扫地机器人怎么建图？",
+      "doc_filter": []
+    },
+    {
+      "id": "N024",
+      "category": "库外产品",
+      "question": "大疆Mavic 3怎么升级固件？",
+      "doc_filter": []
+    },
+    {
+      "id": "N025",
+      "category": "库外产品",
+      "question": "佳能打印机怎么换墨盒？",
+      "doc_filter": []
+    },
+    {
+      "id": "N026",
+      "category": "库外产品",
+      "question": "惠普笔记本怎么开启WiFi？",
+      "doc_filter": []
+    },
+    {
+      "id": "N027",
+      "category": "库外产品",
+      "question": "荣耀手机怎么恢复出厂设置？",
+      "doc_filter": []
+    },
+    {
+      "id": "N028",
+      "category": "库外产品",
+      "question": "小天鹅洗衣机怎么清洗？",
+      "doc_filter": []
+    },
+    {
+      "id": "N029",
+      "category": "库外产品",
+      "question": "云鲸扫地机器人怎么换水？",
+      "doc_filter": []
+    },
+    {
+      "id": "N030",
+      "category": "库外产品",
+      "question": "索尼耳机怎么配对？",
+      "doc_filter": []
+    }
+  ],
+  "ambiguous": [
+    {
+      "id": "A01",
+      "category": "跨产品歧义",
+      "question": "怎么开机？",
+      "doc_filter": []
+    },
+    {
+      "id": "A02",
+      "category": "跨产品歧义",
+      "question": "如何充电？",
+      "doc_filter": []
+    },
+    {
+      "id": "A03",
+      "category": "跨产品歧义",
+      "question": "怎么连接WiFi？",
+      "doc_filter": []
+    },
+    {
+      "id": "A04",
+      "category": "跨产品歧义",
+      "question": "如何恢复出厂设置？",
+      "doc_filter": []
+    },
+    {
+      "id": "A05",
+      "category": "跨产品歧义",
+      "question": "怎么关闭电源？",
+      "doc_filter": []
+    },
+    {
+      "id": "A06",
+      "category": "跨产品歧义",
+      "question": "如何更换滤网？",
+      "doc_filter": []
+    },
+    {
+      "id": "A07",
+      "category": "跨产品歧义",
+      "question": "怎么升级固件？",
+      "doc_filter": []
+    },
+    {
+      "id": "A08",
+      "category": "跨产品歧义",
+      "question": "如何重置设备？",
+      "doc_filter": []
+    },
+    {
+      "id": "A09",
+      "category": "跨产品歧义",
+      "question": "怎么调节音量？",
+      "doc_filter": []
+    },
+    {
+      "id": "A10",
+      "category": "跨产品歧义",
+      "question": "如何连接手机APP？",
+      "doc_filter": []
+    }
+  ]
+}

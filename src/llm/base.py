@@ -4,50 +4,78 @@
 给一段 prompt，返回生成的文本。所以这里定义统一接口，具体实现可替换。
 
 【重要】MockLLM 只用于验证链路结构（节点、状态流转、条件边、兜底分支），
-**不能用来评估回答质量**。真实回答必须接 MiniMind 等本地模型。
+**不能用来评估回答质量**。真实回答必须接本地模型。
+
+【提示词与清洗的分工】
+- 强格式约束/重复清洗是 MiniMind2(104M) 这类小模型的补丁；
+- Qwen3-0.6B 指令遵循好得多，不做小模型式清洗，避免误删合法重复步骤。
+- 唯一定义在 src/agent/config.py，这里只 re-export 保持兼容。
 """
 from __future__ import annotations
 
 import os
 import re
+import warnings
 
-# 系统提示：强约束，不许编造。这是课程评分的重点（幻觉）。
-SYSTEM_PROMPT = """你是产品使用手册助手。请严格依据下面提供的【资料】回答问题。
+from ..agent.config import (EMPTY_REPLY, FAILURE_REPLY, NO_RESULT_REPLY,
+                            SYSTEM_PROMPT_MINIMIND, SYSTEM_PROMPT_QWEN3,
+                            STRICT_SUFFIX)
 
-规则：
-1. 只使用【资料】中的信息，不得补充资料以外的内容。
-2. 如果【资料】不足以回答，直接说"手册中没有找到相关说明"，不要猜测。
-3. 回答要具体，涉及按键、菜单路径、参数数值时照抄资料原文。
-4. 回答末尾不要重复资料原文，不要写"根据资料"这类套话。"""
-
-NO_RESULT_REPLY = (
-    "抱歉，在已入库的 16 份产品手册中没有检索到与该问题相关的内容。\n\n"
-    "建议：\n"
-    "- 换一种说法描述问题（例如把「连不上」改成「如何连接 Wi-Fi」）\n"
-    "- 确认问题所属的产品是否在支持范围内\n"
-    "- 如果问题涉及具体型号，请在问题中说明型号"
-)
-
-FAILURE_REPLY = (
-    "检索过程出现异常，暂时无法给出可靠回答。\n\n"
-    "为避免给出错误信息，本次不作答。请稍后重试，或换一种说法提问。"
-)
-
-EMPTY_REPLY = "请先输入问题。例如：石头扫地机启动前需要清理地面上的什么？"
+# 兼容 re-export：外部仍可从 llm.base 导入这些符号
+SYSTEM_PROMPT = SYSTEM_PROMPT_MINIMIND
 
 
-def build_prompt(question: str, context_blocks: list[str]) -> str:
-    """拼 RAG prompt。资料带编号和来源标注，便于模型引用。"""
+def clean_answer(text: str, enabled: bool = True) -> str:
+    """去掉小模型常见的重复退化（MiniMind2 专用；Qwen3 默认关闭）。
+
+    【为什么改相邻去重】原实现用全局 seen 集合，会误删"不同步骤但文字相同"
+    的合法内容（如连续两步都写「按下确认键」）。MiniMind2 的退化特征是
+    "抄完最后一步再抄一遍"——相邻去重足够捕捉，且不会误伤非相邻内容。
+    """
+    if not text or not enabled:
+        return text
+    out: list[str] = []
+    prev_key: str | None = None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            if out and out[-1] != "":
+                out.append("")
+            continue
+        # 只剩编号的残行（"3." / "3、" / "3"）
+        if re.fullmatch(r"\d+\s*[.、)）]?", line):
+            continue
+        key = re.sub(r"^\d+\s*[.、)）]?\s*", "", line)
+        # 只和上一条有效行比较，不用全局集合
+        if key and key == prev_key:
+            continue
+        prev_key = key
+        out.append(line)
+    while out and out[-1] == "":
+        out.pop()
+    return "\n".join(out)
+
+
+def build_prompt(question: str, context_blocks: list[str], *,
+                 style: str = "minimind", strict: bool = False,
+                 system_prompt: str | None = None,
+                 context_text: str = "") -> str:
+    """拼 RAG prompt。资料带编号和来源标注，便于模型引用。
+
+    style: "minimind" 用强约束；"qwen3" 用轻量约束。
+    strict=True 时追加逐字引用后缀（用于 medium 档召回）。
+    """
     if context_blocks:
         ctx = "\n\n".join(context_blocks)
     else:
         ctx = "（无可用资料）"
-    return (
-        f"{SYSTEM_PROMPT}\n\n"
-        f"【资料】\n{ctx}\n\n"
-        f"【问题】{question}\n\n"
-        f"【回答】"
-    )
+    sys = system_prompt or (SYSTEM_PROMPT_QWEN3 if style == "qwen3"
+                            else SYSTEM_PROMPT_MINIMIND)
+    if strict:
+        sys = sys + STRICT_SUFFIX
+    extra = (f"【补充上下文（仅用于理解指代，不作为事实依据）】\n{context_text.strip()}\n\n"
+             if context_text and context_text.strip() else "")
+    return f"{sys}\n\n{extra}【资料】\n{ctx}\n\n【问题】{question}\n\n【回答】"
 
 
 class LLMBase:
@@ -60,6 +88,11 @@ class LLMBase:
     def available(self) -> bool:
         return True
 
+    @property
+    def prompt_style(self) -> str:
+        """返回该模型适用的提示词风格：minimind / qwen3 / mock。"""
+        return "minimind"
+
 
 class MockLLM(LLMBase):
     """占位实现：不做真实推理，只把资料摘要出来。
@@ -69,35 +102,59 @@ class MockLLM(LLMBase):
     """
     name = "mock"
 
+    @property
+    def prompt_style(self) -> str:
+        return "mock"
+
     def generate(self, prompt: str, max_new_tokens: int = 512) -> str:
         m = re.search(r"【资料】\n(.*?)\n\n【问题】", prompt, re.S)
         ctx = m.group(1).strip() if m else ""
         if not ctx or ctx == "（无可用资料）":
             return NO_RESULT_REPLY
-        # 取前两条资料的前 120 字，拼成"看起来像回答"的文本
         blocks = [b.strip() for b in ctx.split("\n\n") if b.strip()][:2]
         picked = []
         for b in blocks:
+            # 直接照抄资料正文（去掉 [i] 编号），不改写、不加前缀套话。
+            # 这样 MockLLM 的输出能通过 verify_citation 的词面守卫，
+            # 便于验证完整链路；它依然不能评估回答质量。
             body = re.sub(r"^\[\d+\]\s*", "", b)
-            picked.append(body[:120].replace("\n", " "))
-        return "（占位模型输出，仅用于链路验证）\n" + "\n".join(picked)
+            picked.append(body.strip())
+        return "\n".join(picked)
+
+
+class ModelConfigError(RuntimeError):
+    """模型配置不满足要求（如缺少 chat template）。"""
 
 
 class HFLocalLLM(LLMBase):
-    """transformers 本地推理。适配 MiniMind / Qwen3-0.6B / MiniCPM-1B。
-
-    用法：
-        llm = HFLocalLLM("models/MiniMind-768.pth")   # 权重目录或 HF 仓库名
-    """
+    """transformers 本地推理。适配 MiniMind / Qwen3-0.6B / MiniCPM-1B。"""
 
     def __init__(self, model_path: str, device: str | None = None,
-                 torch_dtype: str = "auto"):
+                 torch_dtype: str = "auto", chat_mode: str = "auto",
+                 enable_thinking: bool = False,
+                 max_new_tokens: int = 256,
+                 do_sample: bool = False,
+                 repetition_penalty: float = 1.05):
         self.model_path = model_path
         self._device = device
         self._dtype = torch_dtype
+        self._chat_mode = chat_mode
+        self._enable_thinking = enable_thinking
+        self._max_new_tokens = max_new_tokens
+        self._do_sample = do_sample
+        self._rep_penalty = repetition_penalty
         self._model = None
         self._tok = None
         self.name = "hf:" + os.path.basename(model_path.rstrip("/\\"))
+        low = self.name.lower()
+        self._style = "qwen3" if "qwen" in low else "minimind"
+
+    @property
+    def prompt_style(self) -> str:
+        return self._style
+
+    def _has_chat_template(self) -> bool:
+        return bool(getattr(self._tok, "chat_template", None))
 
     def _ensure(self):
         if self._model is not None:
@@ -107,40 +164,86 @@ class HFLocalLLM(LLMBase):
 
         self._tok = AutoTokenizer.from_pretrained(
             self.model_path, trust_remote_code=True)
-        kwargs = {"trust_remote_code": True}
-        if self._dtype != "auto":
-            kwargs["torch_dtype"] = getattr(torch, self._dtype)
-        else:
-            kwargs["torch_dtype"] = "auto"
-        self._model = AutoModelForCausalLM.from_pretrained(self.model_path, **kwargs)
-        if self._device:
-            self._model = self._model.to(self._device)
-        else:
-            self._model = self._model.to(
-                "cuda" if torch.cuda.is_available() else "cpu")
-        self._model.eval()
 
-    def generate(self, prompt: str, max_new_tokens: int = 512) -> str:
+        # ---- chat template 检查：不得静默降级 ----
+        if self._chat_mode == "template" and not self._has_chat_template():
+            raise ModelConfigError(
+                "模型 %s 没有 chat_template，但调用方要求 chat_mode='template'。"
+                "请换用带模板的模型或显式传 chat_mode='raw'。" % self.model_path)
+        if self._chat_mode == "auto" and not self._has_chat_template():
+            warnings.warn(
+                "模型 %s 没有 chat_template，退回原始 prompt 模式。"
+                "建议确认这是预期行为。" % self.model_path, RuntimeWarning)
+
+        # ---- dtype：CPU 强制 fp32（修复显式 fp16/bf16 的坑）----
+        on_cuda = torch.cuda.is_available()
+        if not on_cuda:
+            dtype = torch.float32
+            if self._dtype != "auto":
+                requested = getattr(torch, self._dtype, None)
+                if requested in (torch.float16, torch.bfloat16):
+                    warnings.warn(
+                        "CPU 上不支持 %s 的稳定推理，已强制使用 float32。" % self._dtype,
+                        RuntimeWarning)
+        else:
+            if self._dtype == "auto":
+                dtype = torch.bfloat16 if self._style == "qwen3" else torch.float16
+            else:
+                dtype = getattr(torch, self._dtype, torch.float16)
+
+        # 【修复死代码】原实现 try: kwargs["dtype"]=dtype except ... 永不抛异常。
+        # 正确做法是把 from_pretrained 调用包在 try 里，按 TypeError 回退参数名。
+        kwargs = {"trust_remote_code": True, "dtype": dtype}
+        try:
+            self._model = AutoModelForCausalLM.from_pretrained(self.model_path, **kwargs)
+        except TypeError:
+            kwargs.pop("dtype", None)
+            kwargs["torch_dtype"] = dtype
+            self._model = AutoModelForCausalLM.from_pretrained(self.model_path, **kwargs)
+
+        self._model = self._model.to(self._device or ("cuda" if on_cuda else "cpu"))
+        self._model.eval()
+        self.device = str(self._model.device)
+
+    def _render_prompt(self, prompt: str) -> str:
+        """用 chat template 渲染；Qwen3 关闭 thinking。"""
+        if self._chat_mode == "raw" or not self._has_chat_template():
+            return prompt
+        messages = [{"role": "user", "content": prompt}]
+        if self._style == "qwen3" and not self._enable_thinking:
+            try:
+                return self._tok.apply_chat_template(
+                    messages, tokenize=False, add_generation_prompt=True,
+                    enable_thinking=False)
+            except TypeError:
+                pass
+        return self._tok.apply_chat_template(
+            messages, tokenize=False, add_generation_prompt=True)
+
+    def _strip_thinking(self, text: str) -> str:
+        """兜底剥离残留的 <think>...</think>。"""
+        if self._style == "qwen3" and not self._enable_thinking:
+            text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+        return text.strip()
+
+    def generate(self, prompt: str, max_new_tokens: int | None = None) -> str:
         self._ensure()
         import torch
 
-        messages = [{"role": "user", "content": prompt}]
-        try:
-            text = self._tok.apply_chat_template(
-                messages, tokenize=False, add_generation_prompt=True)
-        except Exception:
-            text = prompt
+        text = self._render_prompt(prompt)
         inputs = self._tok(text, return_tensors="pt").to(self._model.device)
+        n = max_new_tokens if max_new_tokens is not None else self._max_new_tokens
         with torch.no_grad():
             out = self._model.generate(
                 **inputs,
-                max_new_tokens=max_new_tokens,
-                do_sample=False,          # 手册问答要稳定，不采样
-                repetition_penalty=1.05,
+                max_new_tokens=n,
+                do_sample=self._do_sample,
+                repetition_penalty=self._rep_penalty,
                 pad_token_id=self._tok.pad_token_id or self._tok.eos_token_id,
             )
         gen = out[0][inputs["input_ids"].shape[1]:]
-        return self._tok.decode(gen, skip_special_tokens=True).strip()
+        decoded = self._tok.decode(gen, skip_special_tokens=True)
+        return self._strip_thinking(decoded)
 
     @property
     def available(self) -> bool:
@@ -151,27 +254,46 @@ class HFLocalLLM(LLMBase):
             return False
 
 
-def load_llm(model_path: str | None = None, allow_mock: bool = True) -> LLMBase:
-    """按优先级加载：显式路径 → 项目 models/ 下的本地模型 → Mock。"""
-    if model_path:
-        return HFLocalLLM(model_path)
+def load_llm(model_path: str | None = None, allow_mock: bool = True,
+             model_name: str | None = None) -> LLMBase:
+    """按配置加载本地模型。
 
-    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    models_dir = os.path.join(root, "models")
-    if os.path.isdir(models_dir):
-        for name in sorted(os.listdir(models_dir)):
-            d = os.path.join(models_dir, name)
-            if not os.path.isdir(d) or "bge" in name.lower():
-                continue
-            if os.path.exists(os.path.join(d, "config.json")):
-                return HFLocalLLM(d)
+    优先级：显式路径 > 环境变量 AGENT_MODEL > configs/agent.json 的 model.default
+            > MockLLM。
+    【修复】原实现按字母序扫描会误选 MiniMind2（M<Q），与用户选定 Qwen3 冲突。
+    """
+    from ..agent.config import load_config
+    cfg = load_config()
+
+    if model_path:
+        return HFLocalLLM(model_path, enable_thinking=cfg.model.enable_thinking,
+                          max_new_tokens=cfg.model.max_new_tokens,
+                          do_sample=cfg.model.do_sample,
+                          repetition_penalty=cfg.model.repetition_penalty)
+
+    name = model_name or os.environ.get("AGENT_MODEL") or cfg.model.default
+    if name and name != "mock":
+        # ollama 托管的 4B：不读本地权重目录，由 ollama 服务管理 GPU 卸载
+        if name == "qwen3-4b":
+            from .ollama_backend import OllamaLLM
+            return OllamaLLM(
+                model="qwen3-4b-rag",
+                max_new_tokens=cfg.model.max_new_tokens,
+                repeat_penalty=cfg.model.repetition_penalty)
+        path = cfg.model.paths.get(name)
+        if path:
+            root = os.path.dirname(os.path.dirname(os.path.dirname(
+                os.path.abspath(__file__))))
+            full = path if os.path.isabs(path) else os.path.join(root, path)
+            if os.path.isdir(full) and os.path.exists(os.path.join(full, "config.json")):
+                return HFLocalLLM(full, enable_thinking=cfg.model.enable_thinking,
+                                  max_new_tokens=cfg.model.max_new_tokens,
+                                  do_sample=cfg.model.do_sample,
+                                  repetition_penalty=cfg.model.repetition_penalty)
 
     if allow_mock:
-        import warnings
         warnings.warn(
-            "未找到本地推理模型，使用 MockLLM。它只验证链路，不代表回答质量。\n"
-            "接真实模型：把 MiniMind / Qwen3-0.6B 权重放到 models/ 下，"
-            "或传入 model_path。",
+            "未找到匹配的本地推理模型，使用 MockLLM。它只验证链路，不代表回答质量。",
             RuntimeWarning)
         return MockLLM()
     raise FileNotFoundError("未找到本地推理模型")

@@ -15,15 +15,19 @@
     "inline_icons_dropped": 21,
     "multi_column_pages": 4,
     "ocr_pages": 0,
+    "cover_pages": 1,
+    "toc_pages": 0,
+    "copyright_blocks_dropped": 0,
+    "parents": 36,
     "figures_with_nearby": 31,
     "figures_with_inner_text": 23,
     "figures_with_search_text": 31,
     "chunks": 19,
     "chunks_with_figures": 12,
-    "avg_chunk_chars": 432.8,
+    "avg_chunk_chars": 433.3,
     "chunk_chars_min": 229,
     "chunk_chars_max": 477,
-    "elapsed_sec": 16.4
+    "elapsed_sec": 13.6
   },
   "pages": [
     {
@@ -34,7 +38,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 50,
-      "note": ""
+      "note": "",
+      "page_kind": "cover",
+      "n_copyright_dropped": 0
     },
     {
       "page": 2,
@@ -44,7 +50,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 436,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 3,
@@ -54,7 +62,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 592,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 4,
@@ -64,7 +74,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 2200,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 5,
@@ -74,7 +86,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 114,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 6,
@@ -84,7 +98,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 177,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 7,
@@ -94,7 +110,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 91,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 8,
@@ -104,7 +122,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 84,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 9,
@@ -114,7 +134,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 52,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 10,
@@ -124,7 +146,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 276,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 11,
@@ -134,7 +158,9 @@
       "n_columns": 2,
       "ocr_used": false,
       "chars": 44,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 12,
@@ -144,7 +170,9 @@
       "n_columns": 2,
       "ocr_used": false,
       "chars": 109,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 13,
@@ -154,7 +182,9 @@
       "n_columns": 3,
       "ocr_used": false,
       "chars": 21,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 14,
@@ -164,7 +194,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 47,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 15,
@@ -174,7 +206,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 122,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 16,
@@ -184,7 +218,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 196,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 17,
@@ -194,7 +230,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 161,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 18,
@@ -204,7 +242,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 68,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 19,
@@ -214,7 +254,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 173,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 20,
@@ -224,7 +266,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 146,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 21,
@@ -234,7 +278,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 46,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 22,
@@ -244,7 +290,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 248,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 23,
@@ -254,7 +302,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 117,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 24,
@@ -264,7 +314,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 591,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 25,
@@ -274,7 +326,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 419,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 26,
@@ -284,7 +338,9 @@
       "n_columns": 2,
       "ocr_used": false,
       "chars": 87,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 27,
@@ -294,7 +350,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 129,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     }
   ]
 }

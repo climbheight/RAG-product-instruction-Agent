@@ -4,8 +4,8 @@
     "file": "TP-LINK_WiFi6_无线路由器.pdf",
     "product": "WiFi6 无线路由器",
     "pages": 87,
-    "chars": 35054,
-    "text_blocks": 775,
+    "chars": 35018,
+    "text_blocks": 773,
     "figures": 160,
     "figure_sources": {
       "raster": 157,
@@ -13,17 +13,21 @@
       "page-scan": 0
     },
     "inline_icons_dropped": 7,
-    "multi_column_pages": 1,
+    "multi_column_pages": 0,
     "ocr_pages": 0,
+    "cover_pages": 1,
+    "toc_pages": 2,
+    "copyright_blocks_dropped": 2,
+    "parents": 87,
     "figures_with_nearby": 160,
     "figures_with_inner_text": 3,
     "figures_with_search_text": 160,
-    "chunks": 100,
-    "chunks_with_figures": 58,
-    "avg_chunk_chars": 444.8,
+    "chunks": 71,
+    "chunks_with_figures": 59,
+    "avg_chunk_chars": 452.8,
     "chunk_chars_min": 305,
     "chunk_chars_max": 479,
-    "elapsed_sec": 7.6
+    "elapsed_sec": 6.3
   },
   "pages": [
     {
@@ -31,20 +35,24 @@
       "n_text_blocks": 3,
       "n_figures": 0,
       "n_inline_icons": 0,
-      "n_columns": 2,
+      "n_columns": 1,
       "ocr_used": false,
       "chars": 32,
-      "note": ""
+      "note": "",
+      "page_kind": "cover",
+      "n_copyright_dropped": 0
     },
     {
       "page": 2,
-      "n_text_blocks": 12,
+      "n_text_blocks": 10,
       "n_figures": 0,
       "n_inline_icons": 0,
       "n_columns": 1,
       "ocr_used": false,
-      "chars": 463,
-      "note": ""
+      "chars": 427,
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 2
     },
     {
       "page": 3,
@@ -54,7 +62,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 4195,
-      "note": ""
+      "note": "目录页，整页不进元素流",
+      "page_kind": "toc",
+      "n_copyright_dropped": 0
     },
     {
       "page": 4,
@@ -64,7 +74,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 4136,
-      "note": ""
+      "note": "目录页，整页不进元素流",
+      "page_kind": "toc",
+      "n_copyright_dropped": 0
     },
     {
       "page": 5,
@@ -74,7 +86,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 380,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 6,
@@ -84,7 +98,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 159,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 7,
@@ -94,7 +110,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 282,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 8,
@@ -104,7 +122,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 172,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 9,
@@ -114,7 +134,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 204,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 10,
@@ -124,7 +146,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 290,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 11,
@@ -134,7 +158,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 205,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 12,
@@ -144,7 +170,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 359,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 13,
@@ -154,7 +182,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 197,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 14,
@@ -164,7 +194,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 200,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 15,
@@ -174,7 +206,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 306,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 16,
@@ -184,7 +218,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 186,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 17,
@@ -194,7 +230,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 332,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 18,
@@ -204,7 +242,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 194,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 19,
@@ -214,7 +254,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 297,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 20,
@@ -224,7 +266,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 172,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 21,
@@ -234,7 +278,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 85,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 22,
@@ -244,7 +290,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 154,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 23,
@@ -254,7 +302,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 603,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 24,
@@ -264,7 +314,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 201,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 25,
@@ -274,7 +326,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 281,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 26,
@@ -284,7 +338,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 510,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 27,
@@ -294,7 +350,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 148,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 28,
@@ -304,7 +362,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 283,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 29,
@@ -314,7 +374,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 65,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 30,
@@ -324,7 +386,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 435,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 31,
@@ -334,7 +398,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 421,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 32,
@@ -344,7 +410,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 607,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 33,
@@ -354,7 +422,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 38,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 34,
@@ -364,7 +434,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 136,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 35,
@@ -374,7 +446,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 270,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 36,
@@ -384,7 +458,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 249,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 37,
@@ -394,7 +470,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 133,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 38,
@@ -404,7 +482,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 132,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 39,
@@ -414,7 +494,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 353,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 40,
@@ -424,7 +506,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 183,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 41,
@@ -434,7 +518,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 289,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 42,
@@ -444,7 +530,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 100,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 43,
@@ -454,7 +542,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 146,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 44,
@@ -464,7 +554,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 131,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 45,
@@ -474,7 +566,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 66,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 46,
@@ -484,7 +578,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 573,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 47,
@@ -494,7 +590,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 289,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 48,
@@ -504,7 +602,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 180,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 49,
@@ -514,7 +614,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 362,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 50,
@@ -524,7 +626,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 518,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 51,
@@ -534,7 +638,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 678,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 52,
@@ -544,7 +650,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 902,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 53,
@@ -554,7 +662,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 247,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 54,
@@ -564,7 +674,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 904,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 55,
@@ -574,7 +686,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 0,
-      "note": "空白/装饰页，跳过"
+      "note": "空白/装饰页，跳过",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 56,
@@ -584,7 +698,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 404,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 57,
@@ -594,7 +710,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 186,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 58,
@@ -604,7 +722,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 418,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 59,
@@ -614,7 +734,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 107,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 60,
@@ -624,7 +746,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 150,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 61,
@@ -634,7 +758,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 90,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 62,
@@ -644,7 +770,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 152,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 63,
@@ -654,7 +782,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 194,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 64,
@@ -664,7 +794,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 169,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 65,
@@ -674,7 +806,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 545,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 66,
@@ -684,7 +818,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 496,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 67,
@@ -694,7 +830,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 432,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 68,
@@ -704,7 +842,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 286,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 69,
@@ -714,7 +854,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 336,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 70,
@@ -724,7 +866,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 325,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 71,
@@ -734,7 +878,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 513,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 72,
@@ -744,7 +890,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 266,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 73,
@@ -754,7 +902,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 298,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 74,
@@ -764,7 +914,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 269,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 75,
@@ -774,7 +926,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 379,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 76,
@@ -784,7 +938,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 343,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 77,
@@ -794,7 +950,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 282,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 78,
@@ -804,7 +962,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 324,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 79,
@@ -814,7 +974,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 422,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 80,
@@ -824,7 +986,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 316,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 81,
@@ -834,7 +998,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 259,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 82,
@@ -844,7 +1010,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 178,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 83,
@@ -854,7 +1022,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 226,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 84,
@@ -864,7 +1034,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 986,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 85,
@@ -874,7 +1046,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 878,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 86,
@@ -884,7 +1058,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 1019,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 87,
@@ -894,7 +1070,9 @@
       "n_columns": 1,
       "ocr_used": false,
       "chars": 373,
-      "note": ""
+      "note": "",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     }
   ]
 }

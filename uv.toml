@@ -1,0 +1,19 @@
+# uv 项目配置 —— 依赖与缓存一律落在项目目录内，不写 C 盘。
+#
+# 环境位置：  .venv\               （Python 3.13，由 uv 管理）
+# 下载缓存：  .deps\uv-cache\     （可用 uv cache clean 清）
+# 两者都已在 .gitignore 里。
+#
+# 常用命令（在项目根执行）：
+#   uv venv .venv --python 3.13          # 重建环境
+#   uv pip install -r requirements.lock.txt
+#   uv pip install <包名>                # 后续加包
+#   uv pip list
+#   .venv\Scripts\python.exe app\app.py  # 直接跑，不必激活
+
+[[index]]
+name = "tsinghua"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+cache-dir = ".deps/uv-cache"

@@ -3,8 +3,9 @@
 课程指定 bge-small-zh-v1.5，文档与查询必须用同一模型。
 两个容易踩的点：
   1. **查询侧要加指令前缀**（BGE 官方推荐），文档侧不加。这个差别对召回影响明显。
-  2. bge-small-zh-v1.5 的输入窗口是 **512 token**，中文约 1 字 1 token。
-     所以 chunk 上界收到 480、图片 search_text 限 350，都是为了避免被静默截断。
+  2. bge-small-zh-v1.5 的输入窗口是 **512 token**（嵌入前由 vectorstore.build 先调用
+     strip_fig_marks 剥离 [[FIG:...]] 占位符再编码）。v1 按字符 300~480 控制且实测嵌入文本
+     max=464 token 未超窗；v2-section 由 build_store 额外做真实 tokenizer ≤496 token 硬护栏。
 """
 from __future__ import annotations
 

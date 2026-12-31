@@ -1,0 +1,61 @@
+{
+  "tested_at": "2026-12-28 21:50:53",
+  "browser": "system Chrome via Playwright",
+  "viewport_desktop": "1440x900 @2x",
+  "viewport_mobile": "390x844 @2x",
+  "n_total": 10,
+  "n_pass": 10,
+  "all_pass": true,
+  "checks": [
+    {
+      "check": "1. 启动加载完成，store-select 与后端激活库一致，status-dot 就绪",
+      "pass": true,
+      "detail": "options=['v1-legacy', 'v2-section', 'v3-compact'], active=v1-legacy"
+    },
+    {
+      "check": "2. 顶栏库选择器为毛玻璃胶囊（backdrop blur + 全圆角）",
+      "pass": true,
+      "detail": "{'bf': 'saturate(1.8) blur(24px)', 'br': '9999px', 'bw': '1px'}"
+    },
+    {
+      "check": "2b. 左上角品牌区几何对齐（上下层叠行距/四周留白/三竖线左沿/与顶栏水平同轴）",
+      "pass": true,
+      "detail": "图标36px顶距12.5px；图标/新建按钮/会话项左沿统一(29.0px)；与顶栏胶囊同Y=25.0；字距4px、横向13.0px、文字块居中偏差0.00px"
+    },
+    {
+      "check": "2c. 底层波点矩阵背景（网格/遮罩/层级穿透/深浅色自适应 + 3x特写截图）",
+      "pass": true,
+      "detail": "body::after 波点 24px 网格 + radial mask，z-index 1 < 内容 10，pointer-events=none；深浅色波点变量自动切换"
+    },
+    {
+      "check": "3. 空状态苹果 Hero（渐变大字 + squircle 图标 + 人味示例卡片）",
+      "pass": true,
+      "detail": "h1 fontSize=42.0px, 推荐卡片渲染正常"
+    },
+    {
+      "check": "4. 向量库切换全流程（切换态/提示横幅/侧栏统计同步/关闭提示/切回恢复）",
+      "pass": true,
+      "detail": "v1-legacy -> v2-section（notice+侧栏同步+关闭态通过）-> 恢复 v1-legacy"
+    },
+    {
+      "check": "5. 真实提问 → pending 态 → 非空回答（渐变 iMessage 气泡 + 毛玻璃答案卡）",
+      "pass": true,
+      "detail": "回答: 石头 G10S Pro 启动前需要清理地上的各类线材（包括集尘座的电源线）和贵重物品。..."
+    },
+    {
+      "check": "6. 引用面板平滑展开、原页图真实加载、Lightbox 放大与 Escape 关闭",
+      "pass": true,
+      "detail": "原页图加载成功，摘录 460 字，Lightbox 打开/Escape 关闭通过"
+    },
+    {
+      "check": "7. 深色模式切换、scrollTop 保持不变、刷新后持久化",
+      "pass": true,
+      "detail": "深色 bg=rgb(0, 0, 0)，scrollTop 保持 140，刷新持久化通过"
+    },
+    {
+      "check": "8. 移动端（390×844）无横向溢出、毛玻璃抽屉开合",
+      "pass": true,
+      "detail": "390x844 视口无横向溢出，抽屉滑入/新建后自动关闭正常"
+    }
+  ]
+}

@@ -15,6 +15,10 @@
     "inline_icons_dropped": 0,
     "multi_column_pages": 0,
     "ocr_pages": 17,
+    "cover_pages": 0,
+    "toc_pages": 0,
+    "copyright_blocks_dropped": 0,
+    "parents": 6,
     "figures_with_nearby": 5,
     "figures_with_inner_text": 3,
     "figures_with_search_text": 5,
@@ -23,7 +27,7 @@
     "avg_chunk_chars": 441.3,
     "chunk_chars_min": 306,
     "chunk_chars_max": 478,
-    "elapsed_sec": 37.4
+    "elapsed_sec": 26.9
   },
   "pages": [
     {
@@ -34,7 +38,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 12,
-      "note": "scan: regions=3 figs=2 toc=0 borders=0"
+      "note": "scan: regions=3 figs=2 toc=0 borders=0",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 2,
@@ -44,7 +50,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 213,
-      "note": "scan: regions=1 figs=0 toc=0 borders=1"
+      "note": "scan: regions=1 figs=0 toc=0 borders=1",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 3,
@@ -54,7 +62,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 380,
-      "note": "scan: regions=4 figs=0 toc=0 borders=0"
+      "note": "scan: regions=4 figs=0 toc=0 borders=0",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 4,
@@ -64,7 +74,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 558,
-      "note": "scan: regions=1 figs=0 toc=0 borders=1"
+      "note": "scan: regions=1 figs=0 toc=0 borders=1",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 5,
@@ -74,7 +86,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 629,
-      "note": "scan: regions=4 figs=0 toc=0 borders=0"
+      "note": "scan: regions=4 figs=0 toc=0 borders=0",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 6,
@@ -84,7 +98,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 559,
-      "note": "scan: regions=1 figs=0 toc=0 borders=1"
+      "note": "scan: regions=1 figs=0 toc=0 borders=1",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 7,
@@ -94,7 +110,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 750,
-      "note": "scan: regions=5 figs=0 toc=0 borders=1"
+      "note": "scan: regions=5 figs=0 toc=0 borders=1",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 8,
@@ -104,7 +122,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 471,
-      "note": "scan: regions=3 figs=0 toc=0 borders=0"
+      "note": "scan: regions=3 figs=0 toc=0 borders=0",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 9,
@@ -114,7 +134,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 303,
-      "note": "scan: regions=6 figs=0 toc=0 borders=0"
+      "note": "scan: regions=6 figs=0 toc=0 borders=0",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 10,
@@ -124,7 +146,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 581,
-      "note": "scan: regions=3 figs=1 toc=0 borders=0"
+      "note": "scan: regions=3 figs=1 toc=0 borders=0",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 11,
@@ -134,7 +158,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 1066,
-      "note": "scan: regions=4 figs=0 toc=0 borders=0"
+      "note": "scan: regions=4 figs=0 toc=0 borders=0",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 12,
@@ -144,7 +170,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 403,
-      "note": "scan: regions=3 figs=0 toc=0 borders=0"
+      "note": "scan: regions=3 figs=0 toc=0 borders=0",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 13,
@@ -154,7 +182,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 754,
-      "note": "scan: regions=3 figs=0 toc=0 borders=1"
+      "note": "scan: regions=3 figs=0 toc=0 borders=1",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 14,
@@ -164,7 +194,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 614,
-      "note": "scan: regions=12 figs=0 toc=0 borders=0"
+      "note": "scan: regions=12 figs=0 toc=0 borders=0",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 15,
@@ -174,7 +206,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 534,
-      "note": "scan: regions=5 figs=1 toc=0 borders=1"
+      "note": "scan: regions=5 figs=1 toc=0 borders=1",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 16,
@@ -184,7 +218,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 0,
-      "note": "scan: regions=1 figs=1 toc=0 borders=1"
+      "note": "scan: regions=1 figs=1 toc=0 borders=1",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     },
     {
       "page": 17,
@@ -194,7 +230,9 @@
       "n_columns": 1,
       "ocr_used": true,
       "chars": 295,
-      "note": "scan: regions=2 figs=0 toc=0 borders=1"
+      "note": "scan: regions=2 figs=0 toc=0 borders=1",
+      "page_kind": "body",
+      "n_copyright_dropped": 0
     }
   ]
 }

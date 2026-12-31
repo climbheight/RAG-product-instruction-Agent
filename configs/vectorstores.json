@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "default": "v1-legacy",
+  "stores": {
+    "v1-legacy": {
+      "label": "v1 原始库（跨节打包 300~480 字）",
+      "persist_dir": "vectorstore",
+      "source_root": "data/extracted",
+      "strategy": "v1-sentence-pack",
+      "strategy_desc": "句子原子单元跨标题打包 300~480 字(overlap 80)；按 parent_idx 聚合≤1500字父块；874抽图去无效后849张入图库",
+      "chunk_min": 300,
+      "chunk_max": 480,
+      "overlap": 80,
+      "readonly": true,
+      "created_at": "2026-12-23"
+    },
+    "v2-section": {
+      "label": "v2 语义小节库（标题层级·降噪·图去重）",
+      "persist_dir": "vectorstores/v2_section",
+      "source_root": "vectorstores/v2_section/extracted",
+      "strategy": "v2-section-aware",
+      "strategy_desc": "语义小节切分：H1硬边界+H2<140字小节阈值合并（同级显式分隔）+三级标题路径头+版面降噪（目录/页眉页脚/图内标签/套话）+图片dHash/aHash像素去重+嵌入430字/496token护栏；同H1父块≤1100字",
+      "chunk_min": 240,
+      "chunk_max": 400,
+      "overlap": 60,
+      "readonly": false,
+      "created_at": "2026-12-28"
+    },
+    "v3-compact": {
+      "label": "v3紧凑块离线复用库",
+      "persist_dir": "vectorstores/v3-compact",
+      "source_root": "vectorstores/v3-compact/extracted",
+      "strategy": "v2-section-aware",
+      "strategy_desc": "语义小节切分：H1硬边界+H2<140字小节阈值合并（同级显式分隔）+三级标题路径头+版面降噪（目录/页眉页脚/图内标签/套话）+图片dHash/aHash像素去重+嵌入430字/496token护栏；同H1父块≤1100字",
+      "chunk_min": 200,
+      "chunk_max": 340,
+      "overlap": 50,
+      "readonly": false,
+      "created_at": "2026-12-28"
+    }
+  }
+}

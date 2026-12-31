@@ -13,9 +13,10 @@ import sys
 
 from .embed import BgeEmbedder
 from .vectorstore import DualIndex
+from . import store_router
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-EXTRACTED = os.path.join(ROOT, "data", "extracted")
+EXTRACTED = store_router.LEGACY_SOURCE_ROOT
 
 
 def load_jsonl(path: str) -> list[dict]:
@@ -61,10 +62,22 @@ def collect() -> tuple[list[dict], list[dict]]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="建立文本 + 图片双索引")
-    ap.add_argument("--persist", default=os.path.join(ROOT, "vectorstore"))
+    ap.add_argument("--persist", default=store_router.LEGACY_PERSIST_DIR)
     ap.add_argument("--model", default=None, help="覆盖默认 BGE 模型路径")
     ap.add_argument("--no-reset", action="store_true", help="增量追加，不清空旧库")
+    ap.add_argument("--allow-overwrite-legacy", action="store_true",
+                    help="显式允许覆盖 v1 原向量库 vectorstore/（默认禁止）")
     args = ap.parse_args(argv)
+
+    persist_abs = os.path.abspath(args.persist)
+    legacy_vs = os.path.normcase(store_router.LEGACY_PERSIST_DIR)
+    if os.path.normcase(persist_abs) == legacy_vs and not args.allow_overwrite_legacy:
+        print("拒绝执行：目标目录是 v1-legacy 原向量库 vectorstore/（受保护保留）。如需覆盖须显式加 --allow-overwrite-legacy。")
+        print("新建其他切分策略的向量库请用：python -m src.ingestion.build_store --store-id <新库ID> --reparse")
+        return 2
+    if os.path.normcase(persist_abs) != legacy_vs:
+        print("注意：src.retrieval.build 读取的是 v1 data/extracted 切分产物（非 v2 切分）。"
+              "将只为新目录写入指向 data/extracted 的 source_root 配置。")
 
     chunks, figures = collect()
     print("chunks: %d   figures: %d" % (len(chunks), len(figures)))
@@ -79,6 +92,19 @@ def main(argv: list[str] | None = None) -> int:
     embedder = BgeEmbedder(args.model) if args.model else BgeEmbedder()
     print("加载嵌入模型:", embedder.model_name)
     idx = DualIndex(args.persist, embedder)
+    os.makedirs(persist_abs, exist_ok=True)
+    import datetime
+    manifest_path = os.path.join(persist_abs, "manifest.json")
+    if os.path.normcase(persist_abs) != legacy_vs or not os.path.isfile(manifest_path):
+        with open(manifest_path, "w", encoding="utf-8") as mf:
+            json.dump({
+                "store_id": "custom-legacy-jsonl",
+                "strategy": "v1-sentence-pack",
+                "source_root": store_router.to_rel_path(store_router.LEGACY_SOURCE_ROOT),
+                "built_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "note": "由 src.retrieval.build 读取 v1 data/extracted 建立",
+            }, mf, ensure_ascii=False, indent=2)
+        idx.source_root = store_router.LEGACY_SOURCE_ROOT
     stat = idx.build(chunks, figures, reset=not args.no_reset)
     print("入库完成:", stat)
     print("库内统计:", idx.stats())

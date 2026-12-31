@@ -13,21 +13,24 @@ import os
 import sys
 import time
 
-from .chunker import chunk_units, build_units
+from .chunker import chunk_units, build_units, parents_from_units
 from .ocr import OcrEngine
 from .parser import PdfParser
 from .search_text import build_figure_search_text, clean, strip_fig_marks
+from ..retrieval import store_router
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PDF_DIR = os.path.join(ROOT, "data", "raw_pdfs")
-OUT_ROOT = os.path.join(ROOT, "data", "extracted")
+OUT_ROOT = store_router.LEGACY_SOURCE_ROOT
 CFG = os.path.join(ROOT, "configs", "manuals.json")
 
 # 课程要求 300~600 字符、重叠 50~100。
 # 但 bge-small-zh-v1.5 的输入窗口是 **512 token**，中文约 1 字 1 token，
 # 600 字符会超窗被截断（尾部信息丢失，直接影响召回）。
 # 因此把上界收到 480，仍落在课程要求的 300~600 区间内。
-CHUNK_CFG = dict(target=400, min_size=300, max_size=480, overlap=80)
+CHUNK_CFG = dict(min_size=300, max_size=480, overlap=80)
+# 章节父块上限：不送嵌入，只做命中后的上下文扩展（small-to-big）
+PARENT_MAX = 1500
 
 
 def load_manuals() -> dict:
@@ -55,7 +58,8 @@ def _load_existing_captions(out_dir: str) -> dict[str, str]:
 
 
 def run_one(fn: str, meta: dict, ocr: OcrEngine | None, verbose: bool = True,
-            fig_collector: list | None = None) -> dict:
+            fig_collector: list | None = None,
+            parent_collector: list | None = None) -> dict:
     pdf_path = os.path.join(PDF_DIR, fn)
     doc_id = meta["doc_id"]
     out_dir = os.path.join(OUT_ROOT, doc_id)
@@ -72,7 +76,16 @@ def run_one(fn: str, meta: dict, ocr: OcrEngine | None, verbose: bool = True,
     elements, figures, reports = parser.parse(pdf_path)
 
     units = build_units(elements)
+    # 先建章节父块并回填 parent_id，再打包子块（子块携带多数父块 id）
+    parents = parents_from_units(units, doc_id, meta["product"], meta["product"],
+                                 max_parent=PARENT_MAX)
     chunks = chunk_units(units, doc_id, meta["product"], meta["product"], **CHUNK_CFG)
+    parent_map = {p.parent_id: p for p in parents}
+    for c in chunks:
+        for pid in (c.parent_ids or ([c.parent_id] if c.parent_id else [])):
+            p = parent_map.get(pid)
+            if p is not None and c.chunk_id not in p.chunk_ids:
+                p.chunk_ids.append(c.chunk_id)
 
     # 邻近文本兜底：空间邻近没找到说明文字的图，用它所属 chunk 的文本回填。
     # 这段文本本来就是该图所在段落的上下文，比留空强得多。
@@ -113,8 +126,13 @@ def run_one(fn: str, meta: dict, ocr: OcrEngine | None, verbose: bool = True,
     with open(os.path.join(out_dir, "chunks.jsonl"), "w", encoding="utf-8") as f:
         for c in chunks:
             f.write(json.dumps(c.to_dict(), ensure_ascii=False) + "\n")
+    with open(os.path.join(out_dir, "parents.jsonl"), "w", encoding="utf-8") as f:
+        for p in parents:
+            f.write(json.dumps(p.to_dict(), ensure_ascii=False) + "\n")
     if fig_collector is not None:
         fig_collector.extend(figures)
+    if parent_collector is not None:
+        parent_collector.extend(parents)
 
     ocr_pages = [r.page for r in reports if r.ocr_used]
     stats = {
@@ -132,6 +150,10 @@ def run_one(fn: str, meta: dict, ocr: OcrEngine | None, verbose: bool = True,
         "inline_icons_dropped": sum(r.n_inline_icons for r in reports),
         "multi_column_pages": sum(1 for r in reports if r.n_columns > 1),
         "ocr_pages": len(ocr_pages),
+        "cover_pages": sum(1 for r in reports if r.page_kind == "cover"),
+        "toc_pages": sum(1 for r in reports if r.page_kind == "toc"),
+        "copyright_blocks_dropped": sum(r.n_copyright_dropped for r in reports),
+        "parents": len(parents),
         "figures_with_nearby": sum(1 for x in figures if x.nearby_text),
         "figures_with_inner_text": sum(1 for x in figures if x.ocr_text),
         "figures_with_search_text": sum(1 for x in figures if x.search_text),
@@ -162,7 +184,15 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="任务一：手册解析与切分")
     ap.add_argument("--only", nargs="*", help="只跑指定 doc_id")
     ap.add_argument("--no-ocr", action="store_true", help="跳过 OCR")
+    ap.add_argument("--allow-overwrite-legacy", action="store_true",
+                    help="显式允许覆盖 v1 只读目录 data/extracted（默认禁止，以防误冲原库）")
     args = ap.parse_args(argv)
+
+    if not args.allow_overwrite_legacy:
+        print("拒绝执行：默认输出目录 %s 是 v1-legacy 只读产物目录，受保护不可覆盖。" % OUT_ROOT)
+        print("新建切分/向量库请使用：python -m src.ingestion.build_store --store-id <新库ID> --reparse")
+        print("或脚本：.\\scripts\\build-store.ps1 <新库ID> -Reparse；确需覆写 v1 须显式加 --allow-overwrite-legacy。")
+        return 2
 
     manuals = load_manuals()
     ocr = None if args.no_ocr else OcrEngine()
@@ -181,31 +211,60 @@ def main(argv: list[str] | None = None) -> int:
     print("待处理 %d 份\n" % len(targets))
     all_stats = []
     all_figs: list = []
+    all_parents: list = []
     for i, (fn, meta) in enumerate(targets, 1):
         print("[%2d/%d] %s" % (i, len(targets), meta["doc_id"]))
         try:
-            all_stats.append(run_one(fn, meta, ocr, fig_collector=all_figs))
+            all_stats.append(run_one(fn, meta, ocr, fig_collector=all_figs,
+                                     parent_collector=all_parents))
         except Exception as e:
             print("   FAILED:", type(e).__name__, e)
             import traceback
             traceback.print_exc()
 
     # 全局图片索引清单（供图片向量库构建使用）
-    with open(os.path.join(OUT_ROOT, "figure_index.jsonl"), "w", encoding="utf-8") as f:
-        for fig in all_figs:
-            f.write(json.dumps(fig.to_dict(), ensure_ascii=False) + "\n")
+    # --only 部分重跑时按 doc_id 合并，避免把未跑文档的条目冲掉
+    processed = {s["doc_id"] for s in all_stats}
 
-    # 汇总
+    def _merge_jsonl(path: str, new_rows: list) -> None:
+        old: list = []
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                old = [json.loads(l) for l in f if l.strip()]
+        kept = [r for r in old if r.get("doc_id") not in processed]
+        with open(path, "w", encoding="utf-8") as f:
+            for r in kept + new_rows:
+                row = r.to_dict() if hasattr(r, "to_dict") else r
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+    _merge_jsonl(os.path.join(OUT_ROOT, "figure_index.jsonl"), all_figs)
+    # 全局章节父块清单（供检索侧 small-to-big 上下文扩展加载）
+    _merge_jsonl(os.path.join(OUT_ROOT, "parent_index.jsonl"), all_parents)
+
+    # 汇总（per_manual 同样按 doc_id 合并，保持全量口径）
+    summary_path = os.path.join(OUT_ROOT, "index_summary.json")
+    old_per: list = []
+    if os.path.exists(summary_path):
+        try:
+            with open(summary_path, encoding="utf-8") as f:
+                old_per = json.load(f).get("per_manual", [])
+        except (OSError, json.JSONDecodeError):
+            old_per = []
+    per_manual = [s for s in old_per if s.get("doc_id") not in processed] + all_stats
     total = {
-        "manuals": len(all_stats),
-        "pages": sum(s["pages"] for s in all_stats),
-        "figures": sum(s["figures"] for s in all_stats),
-        "chunks": sum(s["chunks"] for s in all_stats),
-        "chunks_with_figures": sum(s["chunks_with_figures"] for s in all_stats),
-        "ocr_pages": sum(s["ocr_pages"] for s in all_stats),
+        "manuals": len(per_manual),
+        "pages": sum(s["pages"] for s in per_manual),
+        "figures": sum(s["figures"] for s in per_manual),
+        "chunks": sum(s["chunks"] for s in per_manual),
+        "chunks_with_figures": sum(s["chunks_with_figures"] for s in per_manual),
+        "ocr_pages": sum(s["ocr_pages"] for s in per_manual),
+        "parents": sum(s.get("parents", 0) for s in per_manual),
+        "cover_pages": sum(s.get("cover_pages", 0) for s in per_manual),
+        "toc_pages": sum(s.get("toc_pages", 0) for s in per_manual),
+        "copyright_blocks_dropped": sum(s.get("copyright_blocks_dropped", 0) for s in per_manual),
     }
-    with open(os.path.join(OUT_ROOT, "index_summary.json"), "w", encoding="utf-8") as f:
-        json.dump({"total": total, "per_manual": all_stats}, f,
+    with open(summary_path, "w", encoding="utf-8") as f:
+        json.dump({"total": total, "per_manual": per_manual}, f,
                   ensure_ascii=False, indent=2)
 
     print("\n" + "=" * 70)

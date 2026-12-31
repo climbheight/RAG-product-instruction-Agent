@@ -1,0 +1,26 @@
+# 衍生自 hybrid 版 Qwen3-4B（ModelScope Qwen/Qwen3-4B-GGUF Q4_K_M）。
+# 作用：把官方 chat_template 的 enable_thinking=false 分支写死——末轮 assistant
+# 头后预填一个立即闭合的空思考块（与 spy-void llama.cpp completion 拼法一致），
+# 模型只能在 </think> 之后续写答案，避免思考过程泄漏进 RAG 回答。
+# 注意：ollama 库默认的 qwen3:4b 是 Thinking-2507 思考专用权重，此模板对它无效，
+# 必须用 hybrid GGUF。
+# 重建：ollama create qwen3-4b-rag -f models/Modelfile.qwen3-rag
+
+FROM E:\ollama\gguf\Qwen3-4B-Q4_K_M.gguf
+
+# 后端每次只发一条 user 消息（系统约束/历史/资料/问题已由 build_prompt 拼好），
+# 故这里不单独设 SYSTEM，避免与 user 内系统指令重复。
+TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+<think>
+
+</think>
+
+"""
+
+PARAMETER temperature 0.0
+PARAMETER repeat_penalty 1.05
+PARAMETER num_ctx 8192
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"

@@ -1,0 +1,359 @@
+{
+  "store": "v1-legacy",
+  "chunks": 1833,
+  "k": 8,
+  "rrf_k": 60,
+  "min_cos": 0.56,
+  "min_lex": 0.25,
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75
+  },
+  "elapsed_sec": 4.2,
+  "overall": {
+    "cov_rrf/pool20": {
+      "top1_doc": 1.0,
+      "recall@8": 0.9662,
+      "mrr": 0.7895,
+      "gate_pass": 0.9662,
+      "false_accept": 0.5217,
+      "n_pos": 207,
+      "n_neg": 46
+    },
+    "bm25_rrf/pool20": {
+      "top1_doc": 1.0,
+      "recall@8": 0.971,
+      "mrr": 0.8239,
+      "gate_pass": 0.9662,
+      "false_accept": 0.5217,
+      "n_pos": 207,
+      "n_neg": 46
+    },
+    "bm25_wrrf_a0.4/pool20": {
+      "top1_doc": 1.0,
+      "recall@8": 0.9662,
+      "mrr": 0.8305,
+      "gate_pass": 0.9662,
+      "false_accept": 0.5,
+      "n_pos": 207,
+      "n_neg": 46
+    },
+    "bm25_score_a0.4": {
+      "top1_doc": 1.0,
+      "recall@8": 0.9855,
+      "mrr": 0.8515,
+      "gate_pass": 0.9662,
+      "false_accept": 0.4783,
+      "n_pos": 207,
+      "n_neg": 46
+    },
+    "bm25_zscore_a0.4": {
+      "top1_doc": 1.0,
+      "recall@8": 0.9807,
+      "mrr": 0.8558,
+      "gate_pass": 0.9662,
+      "false_accept": 0.4783,
+      "n_pos": 207,
+      "n_neg": 46
+    },
+    "bm25_max": {
+      "top1_doc": 1.0,
+      "recall@8": 0.9565,
+      "mrr": 0.7991,
+      "gate_pass": 0.9662,
+      "false_accept": 0.5217,
+      "n_pos": 207,
+      "n_neg": 46
+    },
+    "bm25_seat2_a0.4": {
+      "top1_doc": 1.0,
+      "recall@8": 0.9855,
+      "mrr": 0.8516,
+      "gate_pass": 0.9662,
+      "false_accept": 0.5217,
+      "n_pos": 207,
+      "n_neg": 46
+    },
+    "bm25_seat3_a0.4": {
+      "top1_doc": 1.0,
+      "recall@8": 0.9855,
+      "mrr": 0.8517,
+      "gate_pass": 0.9662,
+      "false_accept": 0.5217,
+      "n_pos": 207,
+      "n_neg": 46
+    }
+  },
+  "by_dataset": {
+    "cov_rrf/pool20": {
+      "20题集": {
+        "top1_doc": 1.0,
+        "recall@8": 1.0,
+        "mrr": 0.8438,
+        "gate_pass": 1.0,
+        "false_accept": 0.0,
+        "n_pos": 16,
+        "n_neg": 2
+      },
+      "64人味": {
+        "top1_doc": 1.0,
+        "recall@8": 0.9219,
+        "mrr": 0.6736,
+        "gate_pass": 0.9219,
+        "false_accept": 0.4286,
+        "n_pos": 64,
+        "n_neg": 14
+      },
+      "127扩充": {
+        "top1_doc": 1.0,
+        "recall@8": 0.9843,
+        "mrr": 0.8411,
+        "gate_pass": 0.9843,
+        "false_accept": 0.6,
+        "n_pos": 127,
+        "n_neg": 30
+      }
+    },
+    "bm25_rrf/pool20": {
+      "20题集": {
+        "top1_doc": 1.0,
+        "recall@8": 1.0,
+        "mrr": 0.849,
+        "gate_pass": 1.0,
+        "false_accept": 0.0,
+        "n_pos": 16,
+        "n_neg": 2
+      },
+      "64人味": {
+        "top1_doc": 1.0,
+        "recall@8": 0.9375,
+        "mrr": 0.7259,
+        "gate_pass": 0.9219,
+        "false_accept": 0.4286,
+        "n_pos": 64,
+        "n_neg": 14
+      },
+      "127扩充": {
+        "top1_doc": 1.0,
+        "recall@8": 0.9843,
+        "mrr": 0.8702,
+        "gate_pass": 0.9843,
+        "false_accept": 0.6,
+        "n_pos": 127,
+        "n_neg": 30
+      }
+    },
+    "bm25_wrrf_a0.4/pool20": {
+      "20题集": {
+        "top1_doc": 1.0,
+        "recall@8": 1.0,
+        "mrr": 0.849,
+        "gate_pass": 1.0,
+        "false_accept": 0.0,
+        "n_pos": 16,
+        "n_neg": 2
+      },
+      "64人味": {
+        "top1_doc": 1.0,
+        "recall@8": 0.9219,
+        "mrr": 0.693,
+        "gate_pass": 0.9219,
+        "false_accept": 0.3571,
+        "n_pos": 64,
+        "n_neg": 14
+      },
+      "127扩充": {
+        "top1_doc": 1.0,
+        "recall@8": 0.9843,
+        "mrr": 0.8975,
+        "gate_pass": 0.9843,
+        "false_accept": 0.6,
+        "n_pos": 127,
+        "n_neg": 30
+      }
+    },
+    "bm25_score_a0.4": {
+      "20题集": {
+        "top1_doc": 1.0,
+        "recall@8": 1.0,
+        "mrr": 0.8542,
+        "gate_pass": 1.0,
+        "false_accept": 0.0,
+        "n_pos": 16,
+        "n_neg": 2
+      },
+      "64人味": {
+        "top1_doc": 1.0,
+        "recall@8": 0.9531,
+        "mrr": 0.722,
+        "gate_pass": 0.9219,
+        "false_accept": 0.3571,
+        "n_pos": 64,
+        "n_neg": 14
+      },
+      "127扩充": {
+        "top1_doc": 1.0,
+        "recall@8": 1.0,
+        "mrr": 0.9165,
+        "gate_pass": 0.9843,
+        "false_accept": 0.5667,
+        "n_pos": 127,
+        "n_neg": 30
+      }
+    },
+    "bm25_zscore_a0.4": {
+      "20题集": {
+        "top1_doc": 1.0,
+        "recall@8": 1.0,
+        "mrr": 0.849,
+        "gate_pass": 1.0,
+        "false_accept": 0.0,
+        "n_pos": 16,
+        "n_neg": 2
+      },
+      "64人味": {
+        "top1_doc": 1.0,
+        "recall@8": 0.9375,
+        "mrr": 0.7357,
+        "gate_pass": 0.9219,
+        "false_accept": 0.3571,
+        "n_pos": 64,
+        "n_neg": 14
+      },
+      "127扩充": {
+        "top1_doc": 1.0,
+        "recall@8": 1.0,
+        "mrr": 0.9171,
+        "gate_pass": 0.9843,
+        "false_accept": 0.5667,
+        "n_pos": 127,
+        "n_neg": 30
+      }
+    },
+    "bm25_max": {
+      "20题集": {
+        "top1_doc": 1.0,
+        "recall@8": 1.0,
+        "mrr": 0.9,
+        "gate_pass": 1.0,
+        "false_accept": 0.0,
+        "n_pos": 16,
+        "n_neg": 2
+      },
+      "64人味": {
+        "top1_doc": 1.0,
+        "recall@8": 0.9062,
+        "mrr": 0.6399,
+        "gate_pass": 0.9219,
+        "false_accept": 0.4286,
+        "n_pos": 64,
+        "n_neg": 14
+      },
+      "127扩充": {
+        "top1_doc": 1.0,
+        "recall@8": 0.9764,
+        "mrr": 0.8666,
+        "gate_pass": 0.9843,
+        "false_accept": 0.6,
+        "n_pos": 127,
+        "n_neg": 30
+      }
+    },
+    "bm25_seat2_a0.4": {
+      "20题集": {
+        "top1_doc": 1.0,
+        "recall@8": 1.0,
+        "mrr": 0.8542,
+        "gate_pass": 1.0,
+        "false_accept": 0.0,
+        "n_pos": 16,
+        "n_neg": 2
+      },
+      "64人味": {
+        "top1_doc": 1.0,
+        "recall@8": 0.9531,
+        "mrr": 0.7223,
+        "gate_pass": 0.9219,
+        "false_accept": 0.4286,
+        "n_pos": 64,
+        "n_neg": 14
+      },
+      "127扩充": {
+        "top1_doc": 1.0,
+        "recall@8": 1.0,
+        "mrr": 0.9165,
+        "gate_pass": 0.9843,
+        "false_accept": 0.6,
+        "n_pos": 127,
+        "n_neg": 30
+      }
+    },
+    "bm25_seat3_a0.4": {
+      "20题集": {
+        "top1_doc": 1.0,
+        "recall@8": 1.0,
+        "mrr": 0.8542,
+        "gate_pass": 1.0,
+        "false_accept": 0.0,
+        "n_pos": 16,
+        "n_neg": 2
+      },
+      "64人味": {
+        "top1_doc": 1.0,
+        "recall@8": 0.9531,
+        "mrr": 0.7227,
+        "gate_pass": 0.9219,
+        "false_accept": 0.4286,
+        "n_pos": 64,
+        "n_neg": 14
+      },
+      "127扩充": {
+        "top1_doc": 1.0,
+        "recall@8": 1.0,
+        "mrr": 0.9165,
+        "gate_pass": 0.9843,
+        "false_accept": 0.6,
+        "n_pos": 127,
+        "n_neg": 30
+      }
+    }
+  },
+  "misses_score_a0.4": [
+    {
+      "id": "H031",
+      "q": "ThinkPad 电池每次充到七八十就自己停了充不满，是",
+      "doc": "lenovo_thinkpad_x1c_g12",
+      "anchor_in_store": true,
+      "n_anchor_chunks": 1,
+      "vec_rank": 2,
+      "bm25_rank": 94,
+      "cos": 0.721,
+      "cov": 0.025,
+      "pool_size": 217
+    },
+    {
+      "id": "H032",
+      "q": "拿手机的小功率充电头给 X1 Carbon 充电，插了半",
+      "doc": "lenovo_thinkpad_x1c_g12",
+      "anchor_in_store": true,
+      "n_anchor_chunks": 1,
+      "vec_rank": 5,
+      "bm25_rank": 71,
+      "cos": 0.566,
+      "cov": 0.051,
+      "pool_size": 217
+    },
+    {
+      "id": "H047",
+      "q": "为了防止邻居蹭网，我在 TP-LINK 上开了无线接入控",
+      "doc": "tplink_wifi6_router",
+      "anchor_in_store": true,
+      "n_anchor_chunks": 1,
+      "vec_rank": 17,
+      "bm25_rank": 25,
+      "cos": 0.63,
+      "cov": 0.037,
+      "pool_size": 71
+    }
+  ]
+}

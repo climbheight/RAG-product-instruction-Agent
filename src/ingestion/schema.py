@@ -135,6 +135,31 @@ class Chunk:
     figure_ids: list[str] = field(default_factory=list)
     char_count: int = 0
     est_tokens: int = 0
+    parent_id: str = ""        # 所属章节大块（多数父块，small-to-big 二次索引键）
+    parent_ids: list[str] = field(default_factory=list)  # 触碰的全部父块（跨边界无损扩展）
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class Parent:
+    """章节级大块：按标题边界聚合的完整小节文本。
+
+    不送嵌入（超 BGE 窗口），只作为检索命中子块后的上下文扩展单元：
+    子块负责"召回准"，父块负责"给模型的依据全"。
+    """
+    parent_id: str
+    doc_id: str
+    doc_title: str
+    product: str
+    section: str
+    page_start: int
+    page_end: int
+    text: str
+    figure_ids: list[str] = field(default_factory=list)
+    char_count: int = 0
+    chunk_ids: list[str] = field(default_factory=list)   # 反向连接：哪些子块属于它
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -151,3 +176,5 @@ class PageReport:
     ocr_used: bool = False
     chars: int = 0
     note: str = ""
+    page_kind: str = "body"      # body / cover / toc / scan（前置页审计）
+    n_copyright_dropped: int = 0  # 块级版权/保修卡 boilerplate 剔除数

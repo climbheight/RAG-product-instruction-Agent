@@ -16,6 +16,7 @@ from collections import Counter
 
 import pymupdf
 
+from .frontmatter import classify_page, is_copyright_block
 from .layout import Rect, order_elements
 from .scan_layout import split_scan_page
 from .schema import Element, Figure, PageReport
@@ -263,6 +264,10 @@ class PdfParser:
                 # 丢页码 / 纯符号块（如 "02"、"• •"），它们会污染切分
                 if len(txt) <= 8 and re.fullmatch(r"[\d\s\-–—/•·.]+", txt):
                     continue
+                # 版权/保修卡/有害物质声明等卡片式 boilerplate（块级剔除）
+                if is_copyright_block(txt):
+                    report.n_copyright_dropped += 1
+                    continue
                 sizes = [s["size"] for line in blk.get("lines", []) for s in line.get("spans", [])]
                 size = Counter([round(s, 1) for s in sizes]).most_common(1)[0][0] if sizes else body_size
                 text_blocks.append((Rect(*blk["bbox"]), txt, size))
@@ -271,14 +276,23 @@ class PdfParser:
             report.chars = sum(len(t) for _, t, _ in text_blocks)
             text_rects = [r for r, _, _ in text_blocks]
 
+            # 前置页检测：目录整页跳过；封面只留图不留文（正文句式保护见 frontmatter）
+            kind = classify_page(pno, [(t, s) for _, t, s in text_blocks], body_size)
+            report.page_kind = kind
+            if kind == "toc":
+                report.note = "目录页，整页不进元素流"
+                continue
+
             fig_regions, page_figs = self._collect_figures(
                 page, pno, text_rects, report, text_blocks)
             report.n_figures = len(page_figs)
             figures.extend(page_figs)
 
-            # 组装元素并按阅读顺序排序
+            # 组装元素并按阅读顺序排序（封面页只保留图元素，文字不进切分）
             items: list[tuple[Rect, Element]] = []
             for r, txt, size in text_blocks:
+                if kind == "cover":
+                    continue
                 items.append((r, Element(
                     kind="text", page=pno, bbox=(r.x0, r.y0, r.x1, r.y1),
                     text=re.sub(r"[ \t]+", " ", txt), font_size=size,

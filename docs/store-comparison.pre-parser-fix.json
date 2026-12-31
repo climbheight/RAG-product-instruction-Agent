@@ -1,0 +1,3760 @@
+{
+  "compared_at": "2026-12-28 18:28:24",
+  "gate_thresholds": {
+    "min_chunk_score": 0.56,
+    "min_lexical_coverage": 0.25,
+    "min_chunks": 1,
+    "top_k_chunks": 8,
+    "hybrid_pool": 20,
+    "rrf_k": 60,
+    "enable_hybrid_retrieval": true
+  },
+  "stores": {
+    "v1-legacy": {
+      "label": "v1 原始库（跨节打包 300~480 字）",
+      "structure_and_tokens": {
+        "persist_dir": "vectorstore",
+        "source_root": "data/extracted",
+        "chunks": 1833,
+        "parents": 0,
+        "figures": 849,
+        "chroma_ids_match_jsonl": true,
+        "figures_with_caption": 804,
+        "figure_caption_coverage": 0.947,
+        "invalid_caption_figures_kept": 0,
+        "quality": {
+          "toc_dot_leader_chunks": 7,
+          "orphan_number_lines": 2572,
+          "max_fig_marks_in_chunk": 0,
+          "chunks_with_gt4_fig_marks": 0,
+          "cross_page_span_ge3_chunks": 43,
+          "section_unlabeled_chunks": 53,
+          "section_labeled_ratio": 0.9711,
+          "body_chars_mean": 458.2,
+          "body_chars_p50": 465,
+          "body_chars_p95": 478,
+          "parent_chars_mean": 0,
+          "parent_chars_max": 0
+        },
+        "embed_tokens_stripped_markers": {
+          "max": 464,
+          "p95": 448,
+          "p99": 457,
+          "mean": 402.4,
+          "over_512_count": 0,
+          "over_512_ratio": 0.0
+        },
+        "storage_tokens_with_markers_reference": {
+          "max": 464,
+          "over_512_count": 0
+        }
+      },
+      "retrieval": {
+        "regression20_operations": {
+          "summary": {
+            "n_cases": 16,
+            "n_mappable_anchor_cases": 16,
+            "unmappable_case_ids": [],
+            "vector_recall_at_k_all_cases": {
+              "4": 0.9375,
+              "6": 0.9375,
+              "8": 0.9375,
+              "10": 1.0
+            },
+            "hybrid_recall_at_k_all_cases": {
+              "4": 1.0,
+              "6": 1.0,
+              "8": 1.0,
+              "10": 1.0
+            },
+            "vector_recall_at_k_common_mappable": {
+              "4": 0.9375,
+              "6": 0.9375,
+              "8": 0.9375,
+              "10": 1.0
+            },
+            "hybrid_recall_at_k_common_mappable": {
+              "4": 1.0,
+              "6": 1.0,
+              "8": 1.0,
+              "10": 1.0
+            },
+            "good_context_contains_anchor_rate": 1.0
+          },
+          "cases": [
+            {
+              "id": "Q01",
+              "question": "如何调节手机屏幕亮度？",
+              "anchor_count": 1,
+              "anchors": [
+                "oppo_coloros_guide_c0002"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.5668
+            },
+            {
+              "id": "Q02",
+              "question": "如何进入路由器管理页面？",
+              "anchor_count": 43,
+              "anchors": [
+                "tplink_wifi6_router_c0002",
+                "tplink_wifi6_router_c0003",
+                "tplink_wifi6_router_c0008",
+                "tplink_wifi6_router_c0014",
+                "tplink_wifi6_router_c0015",
+                "tplink_wifi6_router_c0016"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6145
+            },
+            {
+              "id": "Q03",
+              "question": "3D 打印机如何进行打印预热？",
+              "anchor_count": 4,
+              "anchors": [
+                "creality_ender3_v3se_c0006",
+                "creality_ender3_v3se_c0007",
+                "creality_ender3_v3se_c0012",
+                "creality_ender3_v3se_c0013"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6336
+            },
+            {
+              "id": "Q04",
+              "question": "手机如何隔空截屏？",
+              "anchor_count": 2,
+              "anchors": [
+                "huawei_pura70_ultra_c0003",
+                "huawei_pura70_ultra_c0024"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6638
+            },
+            {
+              "id": "Q05",
+              "question": "手表如何与手机配对连接？",
+              "anchor_count": 2,
+              "anchors": [
+                "huawei_watch_gt4_c0006",
+                "huawei_watch_gt4_c0007"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6054
+            },
+            {
+              "id": "Q06",
+              "question": "发射器和接收器如何配对？",
+              "anchor_count": 2,
+              "anchors": [
+                "dji_mic2_c0003",
+                "dji_mic2_c0008"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6311
+            },
+            {
+              "id": "Q07",
+              "question": "无人机首次使用需要移除什么？",
+              "anchor_count": 2,
+              "anchors": [
+                "dji_mini4pro_c0009",
+                "dji_mini4pro_c0089"
+              ],
+              "vector_hit_at": {
+                "4": false,
+                "6": false,
+                "8": false,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.5092
+            },
+            {
+              "id": "Q08",
+              "question": "运动相机如何开机？",
+              "anchor_count": 1,
+              "anchors": [
+                "dji_osmo_action5pro_c0007"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.5294
+            },
+            {
+              "id": "Q09",
+              "question": "如何安装 microSD 卡？",
+              "anchor_count": 1,
+              "anchors": [
+                "dji_osmo_pocket3_c0009"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6026
+            },
+            {
+              "id": "Q10",
+              "question": "打印机如何装入纸张？",
+              "anchor_count": 1,
+              "anchors": [
+                "pantum_p3300_c0019"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6887
+            },
+            {
+              "id": "Q11",
+              "question": "G1 机器人充电前有什么注意事项？",
+              "anchor_count": 1,
+              "anchors": [
+                "unitree_g1_c0009"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.7111
+            },
+            {
+              "id": "Q12",
+              "question": "给扫地机器人水箱加水有什么注意事项？",
+              "anchor_count": 3,
+              "anchors": [
+                "roborock_g10s_pro_c0011",
+                "roborock_g10s_pro_c0012",
+                "roborock_g10s_pro_c0019"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6292
+            },
+            {
+              "id": "Q13",
+              "question": "电饭煲如何拆下内盖板清洗？",
+              "anchor_count": 2,
+              "anchors": [
+                "midea_mb_fb40e551_c0009",
+                "midea_mb_fb40e551_c0010"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6161
+            },
+            {
+              "id": "Q14",
+              "question": "笔记本如何连接 Wi-Fi 网络？",
+              "anchor_count": 2,
+              "anchors": [
+                "lenovo_thinkpad_x1c_g12_c0010",
+                "lenovo_thinkpad_x1c_g12_c0011"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.7239
+            },
+            {
+              "id": "Q15",
+              "question": "如何开启巨幕投影？",
+              "anchor_count": 6,
+              "anchors": [
+                "aito_m9_cockpit_c0027",
+                "aito_m9_cockpit_c0028",
+                "aito_m9_cockpit_c0264",
+                "aito_m9_cockpit_c0267",
+                "aito_m9_cockpit_c0268",
+                "aito_m9_cockpit_c0318"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6203
+            },
+            {
+              "id": "Q16",
+              "question": "如何开启或关闭自动驻车？",
+              "anchor_count": 2,
+              "anchors": [
+                "aito_m9_adas_c0047",
+                "aito_m9_adas_c0048"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6828
+            }
+          ]
+        },
+        "expanded_calibration": {
+          "summary": {
+            "gate_rule": "len(good)>=min_chunks(1)，其中 good 满足 cos>=0.56 或 lex_cov>=0.25；检索 hybrid=True top_k=8 pool=20 rrf_k=60",
+            "pos_total": 127,
+            "pos_anchor_mappable": 127,
+            "pos_unmappable_ids": [],
+            "pos_recall_in_topk_on_mappable": 0.9843,
+            "pos_gate_pass_rate_all": 0.9843,
+            "pos_good_context_anchor_rate_all": 0.9606,
+            "pos_good_context_anchor_rate_on_mappable": 0.9606,
+            "neg_total": 30,
+            "neg_false_pass_rate": 0.6,
+            "neg_false_pass_via_cos": 14,
+            "neg_false_pass_via_lex_only": 4,
+            "neg_false_pass_ids": [
+              "N005",
+              "N008",
+              "N009",
+              "N015",
+              "N016",
+              "N017",
+              "N018",
+              "N019",
+              "N020",
+              "N021",
+              "N022",
+              "N023",
+              "N024",
+              "N025",
+              "N026",
+              "N027",
+              "N029",
+              "N030"
+            ],
+            "amb_mean_distinct_docs_in_topk": 4.1,
+            "common_subset": {
+              "n_common_mappable_pos": 108,
+              "recall_in_topk": 0.9907,
+              "good_context_anchor_rate": 0.963
+            }
+          },
+          "pos_cases": [
+            {
+              "id": "P001",
+              "question": "如何获取车辆使用信息？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5319
+            },
+            {
+              "id": "P002",
+              "question": "如何开启自动驻车功能？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6819
+            },
+            {
+              "id": "P003",
+              "question": "语音留言时需要记录车辆信息吗？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6177
+            },
+            {
+              "id": "P004",
+              "question": "如何调节目标车速？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6978
+            },
+            {
+              "id": "P005",
+              "question": "如何切换车头或车尾泊入？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6185
+            },
+            {
+              "id": "P006",
+              "question": "FCW系统预警时如何提示驾驶员？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7156
+            },
+            {
+              "id": "P007",
+              "question": "遥控钥匙失效怎么办？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6325
+            },
+            {
+              "id": "P008",
+              "question": "如何通过中控屏设置开启离车上锁自动关闭遮阳帘？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7483
+            },
+            {
+              "id": "P009",
+              "question": "如何通过手表远程开启空调制热/制冷？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6101
+            },
+            {
+              "id": "P010",
+              "question": "如何打开后隔断储物盒？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5589
+            },
+            {
+              "id": "P011",
+              "question": "如何开启减速缓行功能？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5578
+            },
+            {
+              "id": "P012",
+              "question": "如何关闭常去地点推荐功能？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5277
+            },
+            {
+              "id": "P013",
+              "question": "如何临时关闭低速提示音？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.746
+            },
+            {
+              "id": "P014",
+              "question": "如何断开超级桌面连接？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6441
+            },
+            {
+              "id": "P015",
+              "question": "如何升级设备固件？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.491
+            },
+            {
+              "id": "P016",
+              "question": "如何正确安装龙门架？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5016
+            },
+            {
+              "id": "P017",
+              "question": "显示屏如何固定和连接？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": false,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.5523
+            },
+            {
+              "id": "P018",
+              "question": "如何设置喷嘴直径？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4741
+            },
+            {
+              "id": "P019",
+              "question": "如何正确保存打印文件到存储卡？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7015
+            },
+            {
+              "id": "P020",
+              "question": "热床不加热怎么办？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5731
+            },
+            {
+              "id": "P021",
+              "question": "热床温度异常怎么处理？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5119
+            },
+            {
+              "id": "P022",
+              "question": "如何在PDF中搜索关键词？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5589
+            },
+            {
+              "id": "P023",
+              "question": "如何切换蓝牙配对模式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5488
+            },
+            {
+              "id": "P024",
+              "question": "如何进入设置页面？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4583
+            },
+            {
+              "id": "P025",
+              "question": "如何让发射器切换到配对模式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6193
+            },
+            {
+              "id": "P026",
+              "question": "如何设置接收器的声道为立体声？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5195
+            },
+            {
+              "id": "P027",
+              "question": "如何调节接收器的输出增益？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5768
+            },
+            {
+              "id": "P028",
+              "question": "如何关闭发射器的录音状态指示灯？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6184
+            },
+            {
+              "id": "P029",
+              "question": "如何配对发射器和手机？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6507
+            },
+            {
+              "id": "P030",
+              "question": "如何给DJI Mic 2的发射器和接收器充电？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.779
+            },
+            {
+              "id": "P031",
+              "question": "如何让领夹麦更隐形？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4624
+            },
+            {
+              "id": "P032",
+              "question": "如何退出焦点跟随模式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6164
+            },
+            {
+              "id": "P033",
+              "question": "复飞时如何确保飞行精度？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6131
+            },
+            {
+              "id": "P034",
+              "question": "返航时距离5米内会直接降落吗？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6005
+            },
+            {
+              "id": "P035",
+              "question": "云台受碰撞后如何处理？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4739
+            },
+            {
+              "id": "P036",
+              "question": "如何校准遥控器指南针？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5786
+            },
+            {
+              "id": "P037",
+              "question": "如何设置空中紧急停桨的触发条件？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5257
+            },
+            {
+              "id": "P038",
+              "question": "Micro-USB接口需要额外购买转接线吗？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4975
+            },
+            {
+              "id": "P039",
+              "question": "如何给设备安装电池？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5561
+            },
+            {
+              "id": "P040",
+              "question": "如何给电池充电？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5765
+            },
+            {
+              "id": "P041",
+              "question": "如何重置相机的无线连接？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6193
+            },
+            {
+              "id": "P042",
+              "question": "如何关闭增稳模式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5026
+            },
+            {
+              "id": "P043",
+              "question": "外接麦克风时降风噪功能会失效吗？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5875
+            },
+            {
+              "id": "P044",
+              "question": "如何退出网络摄像头功能？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5895
+            },
+            {
+              "id": "P045",
+              "question": "出水后如何正确清洁相机表面？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6814
+            },
+            {
+              "id": "P046",
+              "question": "拆装镜头保护盖太频繁会进灰影响拍摄吗？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6038
+            },
+            {
+              "id": "P047",
+              "question": "如何查看续航手柄的电量？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5757
+            },
+            {
+              "id": "P048",
+              "question": "如何关闭Osmo Pocket 3的旋转屏幕？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6653
+            },
+            {
+              "id": "P049",
+              "question": "如何切换云台相机的前后朝向？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6555
+            },
+            {
+              "id": "P050",
+              "question": "如何设置视频压缩格式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4519
+            },
+            {
+              "id": "P051",
+              "question": "如何在拍摄模式下调整图像的锐度和去噪？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6522
+            },
+            {
+              "id": "P052",
+              "question": "怎么结束智能跟随？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4788
+            },
+            {
+              "id": "P053",
+              "question": "如何停止发射器的独立录音？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5649
+            },
+            {
+              "id": "P054",
+              "question": "如何格式化TX1/TX2？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4295
+            },
+            {
+              "id": "P055",
+              "question": "如何切换相机的前后朝向？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.543
+            },
+            {
+              "id": "P056",
+              "question": "如何在通话时查看实况窗信息？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6107
+            },
+            {
+              "id": "P057",
+              "question": "如何设置锁屏通知的样式？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7599
+            },
+            {
+              "id": "P058",
+              "question": "如何设置加密分享只给指定人员查看？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6393
+            },
+            {
+              "id": "P059",
+              "question": "如何开启运动防抖功能？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5077
+            },
+            {
+              "id": "P060",
+              "question": "如何调整扩图范围？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5162
+            },
+            {
+              "id": "P061",
+              "question": "如何将待办事项设置为指定位置提醒？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.632
+            },
+            {
+              "id": "P062",
+              "question": "如何在两台设备间复制粘贴素材？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5592
+            },
+            {
+              "id": "P063",
+              "question": "如何进入Updater模式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.512
+            },
+            {
+              "id": "P064",
+              "question": "如何与iOS手机配对连接？",
+              "anchor_count": 1,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.6344
+            },
+            {
+              "id": "P065",
+              "question": "如何从负一屏退出？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5642
+            },
+            {
+              "id": "P066",
+              "question": "如何通过华为运动健康应用找手机？",
+              "anchor_count": 1,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.7089
+            },
+            {
+              "id": "P067",
+              "question": "如何重设减脂目标？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6334
+            },
+            {
+              "id": "P068",
+              "question": "如何退出睡眠呼吸暂停研究项目？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6687
+            },
+            {
+              "id": "P069",
+              "question": "摘下设备后心率还会持续监测吗？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6225
+            },
+            {
+              "id": "P070",
+              "question": "如何消除使用后残留水渍对产品的影响？",
+              "anchor_count": 10,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5799
+            },
+            {
+              "id": "P071",
+              "question": "使用前需要阅读哪些重要文档？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": false,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.4175
+            },
+            {
+              "id": "P072",
+              "question": "如何用指纹登录计算机？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6692
+            },
+            {
+              "id": "P073",
+              "question": "如何安全擦除计算机上的所有数据？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5422
+            },
+            {
+              "id": "P074",
+              "question": "显示亮度一直很低怎么处理？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7202
+            },
+            {
+              "id": "P075",
+              "question": "铰链问题怎么处理？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4864
+            },
+            {
+              "id": "P076",
+              "question": "电源按钮不起作用怎么办？",
+              "anchor_count": 80,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7185
+            },
+            {
+              "id": "P077",
+              "question": "如何打开启动优先级顺序菜单？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.5302
+            },
+            {
+              "id": "P078",
+              "question": "如何卸载外部存储设备？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5763
+            },
+            {
+              "id": "P079",
+              "question": "如何运行内存修复工具？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5897
+            },
+            {
+              "id": "P080",
+              "question": "如何正确量米才能煮出2碗米饭？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6359
+            },
+            {
+              "id": "P081",
+              "question": "如何设置热水快速饭功能的烹饪时间？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6986
+            },
+            {
+              "id": "P082",
+              "question": "如何在煮饭结束前加入食材？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5809
+            },
+            {
+              "id": "P083",
+              "question": "如何给鸡蛋加入清水？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5314
+            },
+            {
+              "id": "P084",
+              "question": "如何选择煮饭的水位线？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5765
+            },
+            {
+              "id": "P085",
+              "question": "产品有异响怎么办？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5324
+            },
+            {
+              "id": "P086",
+              "question": "产品接触酸性食物有哪些限制？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5033
+            },
+            {
+              "id": "P087",
+              "question": "新手机字体太小声音不够响怎么办？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6304
+            },
+            {
+              "id": "P088",
+              "question": "如何进入简易模式？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4684
+            },
+            {
+              "id": "P089",
+              "question": "怎么把拍好的视频保存到相册？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.575
+            },
+            {
+              "id": "P090",
+              "question": "怎么消除照片中的路人？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5337
+            },
+            {
+              "id": "P091",
+              "question": "如何用微信支付水费？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6404
+            },
+            {
+              "id": "P092",
+              "question": "如何在微信中选择电费缴费单位？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5918
+            },
+            {
+              "id": "P093",
+              "question": "如何在OPPO手机上查看收藏的视频？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6203
+            },
+            {
+              "id": "P094",
+              "question": "如何给视频添加音乐？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4823
+            },
+            {
+              "id": "P095",
+              "question": "怎么在紧急情况下快速求助？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5493
+            },
+            {
+              "id": "P096",
+              "question": "怎么让老年用户更容易理解操作步骤？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5812
+            },
+            {
+              "id": "P097",
+              "question": "如何获取更多信息？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.2988
+            },
+            {
+              "id": "P098",
+              "question": "如何关闭打印机电源？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6345
+            },
+            {
+              "id": "P099",
+              "question": "如何判断打印机是否连接到网络？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7067
+            },
+            {
+              "id": "P100",
+              "question": "如何安装DVD RW驱动器？",
+              "anchor_count": 12,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7128
+            },
+            {
+              "id": "P101",
+              "question": "如何在Windows 10上运行安装程序？",
+              "anchor_count": 10,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6476
+            },
+            {
+              "id": "P102",
+              "question": "如何将无线网络打印机添加到计算机？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.716
+            },
+            {
+              "id": "P103",
+              "question": "如何用支持直连的手机连接打印机？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6824
+            },
+            {
+              "id": "P104",
+              "question": "如何恢复打印机出厂设置？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6904
+            },
+            {
+              "id": "P105",
+              "question": "如何将Android设备连接到Pantum打印机？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6879
+            },
+            {
+              "id": "P106",
+              "question": "如何正确更换粉盒？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6782
+            },
+            {
+              "id": "P107",
+              "question": "如何联系石头技术支持？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4888
+            },
+            {
+              "id": "P108",
+              "question": "如何开启或关闭童锁功能？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5357
+            },
+            {
+              "id": "P109",
+              "question": "如何正确组装基座底板和主体？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5658
+            },
+            {
+              "id": "P110",
+              "question": "机器人扫拖时如何判断是否需要回洗拖布？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6635
+            },
+            {
+              "id": "P111",
+              "question": "如何重置系统让机器人重启？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5905
+            },
+            {
+              "id": "P112",
+              "question": "如何正确安装集尘桶以确保密封？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6385
+            },
+            {
+              "id": "P113",
+              "question": "如何剪下三包卡？",
+              "anchor_count": 3,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5307
+            },
+            {
+              "id": "P114",
+              "question": "如何联系技术支持？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4261
+            },
+            {
+              "id": "P115",
+              "question": "如何创建TP-LINK ID？",
+              "anchor_count": 33,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.711
+            },
+            {
+              "id": "P116",
+              "question": "如何开启TWT功能优化设备资源？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5611
+            },
+            {
+              "id": "P117",
+              "question": "如何添加无线设备到允许接入列表？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.682
+            },
+            {
+              "id": "P118",
+              "question": "如何在只有一条网线的情况下设置IPTV？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6979
+            },
+            {
+              "id": "P119",
+              "question": "如何设置路由器的WAN口MAC地址？",
+              "anchor_count": 4,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7724
+            },
+            {
+              "id": "P120",
+              "question": "如何修改路由器管理页面的登录密码？",
+              "anchor_count": 33,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7013
+            },
+            {
+              "id": "P121",
+              "question": "用户能否对机器人进行危险性改造？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.535
+            },
+            {
+              "id": "P122",
+              "question": "维保服务可以随时终止吗？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5236
+            },
+            {
+              "id": "P123",
+              "question": "如何取下G1安装孔上的标贴？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5253
+            },
+            {
+              "id": "P124",
+              "question": "充电时遥控器指示灯怎么显示电量？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6458
+            },
+            {
+              "id": "P125",
+              "question": "如何让G1进入调试模式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6717
+            },
+            {
+              "id": "P126",
+              "question": "关机后如何正确摆放机器人避免损坏？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6411
+            },
+            {
+              "id": "P127",
+              "question": "如何强制关机机器人？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.63
+            }
+          ],
+          "neg_cases": [
+            {
+              "id": "N001",
+              "question": "如何做番茄炒蛋？",
+              "gate_pass": false,
+              "top1_cos": 0.4847,
+              "max_lexical_cov": 0.0751
+            },
+            {
+              "id": "N002",
+              "question": "明天北京天气怎么样？",
+              "gate_pass": false,
+              "top1_cos": 0.4347,
+              "max_lexical_cov": 0.2222
+            },
+            {
+              "id": "N003",
+              "question": "怎么写快速排序？",
+              "gate_pass": false,
+              "top1_cos": 0.4414,
+              "max_lexical_cov": 0.2387
+            },
+            {
+              "id": "N004",
+              "question": "感冒发烧吃什么药好？",
+              "gate_pass": false,
+              "top1_cos": 0.4406,
+              "max_lexical_cov": 0.0865
+            },
+            {
+              "id": "N005",
+              "question": "火车票怎么改签？",
+              "gate_pass": true,
+              "top1_cos": 0.4558,
+              "max_lexical_cov": 0.3441
+            },
+            {
+              "id": "N006",
+              "question": "世界杯冠军是谁？",
+              "gate_pass": false,
+              "top1_cos": 0.281,
+              "max_lexical_cov": 0.1498
+            },
+            {
+              "id": "N007",
+              "question": "基金定投怎么选？",
+              "gate_pass": false,
+              "top1_cos": 0.3756,
+              "max_lexical_cov": 0.0824
+            },
+            {
+              "id": "N008",
+              "question": "汽车轮胎多久换一次？",
+              "gate_pass": true,
+              "top1_cos": 0.564,
+              "max_lexical_cov": 0.2988
+            },
+            {
+              "id": "N009",
+              "question": "如何提高英语听力？",
+              "gate_pass": true,
+              "top1_cos": 0.4841,
+              "max_lexical_cov": 0.3096
+            },
+            {
+              "id": "N010",
+              "question": "租房合同要注意什么？",
+              "gate_pass": false,
+              "top1_cos": 0.4399,
+              "max_lexical_cov": 0.1511
+            },
+            {
+              "id": "N011",
+              "question": "爬山需要准备什么装备？",
+              "gate_pass": false,
+              "top1_cos": 0.4386,
+              "max_lexical_cov": 0.1574
+            },
+            {
+              "id": "N012",
+              "question": "猫咪不吃饭怎么办？",
+              "gate_pass": false,
+              "top1_cos": 0.4495,
+              "max_lexical_cov": 0.1589
+            },
+            {
+              "id": "N013",
+              "question": "如何学习吉他？",
+              "gate_pass": false,
+              "top1_cos": 0.4105,
+              "max_lexical_cov": 0.1989
+            },
+            {
+              "id": "N014",
+              "question": "红烧排骨怎么做？",
+              "gate_pass": false,
+              "top1_cos": 0.4955,
+              "max_lexical_cov": 0.1653
+            },
+            {
+              "id": "N015",
+              "question": "高血压吃什么食物好？",
+              "gate_pass": true,
+              "top1_cos": 0.4691,
+              "max_lexical_cov": 0.2564
+            },
+            {
+              "id": "N016",
+              "question": "格力空调怎么清洗滤网？",
+              "gate_pass": true,
+              "top1_cos": 0.6079,
+              "max_lexical_cov": 0.2985
+            },
+            {
+              "id": "N017",
+              "question": "小米14怎么截屏？",
+              "gate_pass": true,
+              "top1_cos": 0.6277,
+              "max_lexical_cov": 0.2021
+            },
+            {
+              "id": "N018",
+              "question": "iPhone 15 怎么截屏？",
+              "gate_pass": true,
+              "top1_cos": 0.6817,
+              "max_lexical_cov": 0.4089
+            },
+            {
+              "id": "N019",
+              "question": "海尔洗衣机怎么拆卸清洗？",
+              "gate_pass": true,
+              "top1_cos": 0.5802,
+              "max_lexical_cov": 0.127
+            },
+            {
+              "id": "N020",
+              "question": "松下微波炉如何解冻？",
+              "gate_pass": true,
+              "top1_cos": 0.4456,
+              "max_lexical_cov": 0.3055
+            },
+            {
+              "id": "N021",
+              "question": "苏泊尔电饭煲怎么预约煮饭？",
+              "gate_pass": true,
+              "top1_cos": 0.6984,
+              "max_lexical_cov": 0.4185
+            },
+            {
+              "id": "N022",
+              "question": "戴森吸尘器滤网怎么清洗？",
+              "gate_pass": true,
+              "top1_cos": 0.6352,
+              "max_lexical_cov": 0.2174
+            },
+            {
+              "id": "N023",
+              "question": "小米扫地机器人怎么建图？",
+              "gate_pass": true,
+              "top1_cos": 0.5695,
+              "max_lexical_cov": 0.2375
+            },
+            {
+              "id": "N024",
+              "question": "大疆Mavic 3怎么升级固件？",
+              "gate_pass": true,
+              "top1_cos": 0.6392,
+              "max_lexical_cov": 0.2117
+            },
+            {
+              "id": "N025",
+              "question": "佳能打印机怎么换墨盒？",
+              "gate_pass": true,
+              "top1_cos": 0.6744,
+              "max_lexical_cov": 0.2026
+            },
+            {
+              "id": "N026",
+              "question": "惠普笔记本怎么开启WiFi？",
+              "gate_pass": true,
+              "top1_cos": 0.6328,
+              "max_lexical_cov": 0.2274
+            },
+            {
+              "id": "N027",
+              "question": "荣耀手机怎么恢复出厂设置？",
+              "gate_pass": true,
+              "top1_cos": 0.69,
+              "max_lexical_cov": 0.4076
+            },
+            {
+              "id": "N028",
+              "question": "小天鹅洗衣机怎么清洗？",
+              "gate_pass": false,
+              "top1_cos": 0.5135,
+              "max_lexical_cov": 0.112
+            },
+            {
+              "id": "N029",
+              "question": "云鲸扫地机器人怎么换水？",
+              "gate_pass": true,
+              "top1_cos": 0.593,
+              "max_lexical_cov": 0.2355
+            },
+            {
+              "id": "N030",
+              "question": "索尼耳机怎么配对？",
+              "gate_pass": true,
+              "top1_cos": 0.5732,
+              "max_lexical_cov": 0.1924
+            }
+          ]
+        }
+      }
+    },
+    "v2-section": {
+      "label": "v2 语义小节库（标题层级·降噪·图去重）",
+      "structure_and_tokens": {
+        "persist_dir": "vectorstores/v2_section",
+        "source_root": "vectorstores/v2_section/extracted",
+        "chunks": 3034,
+        "parents": 1138,
+        "figures": 791,
+        "chroma_ids_match_jsonl": true,
+        "figures_with_caption": 790,
+        "figure_caption_coverage": 0.9987,
+        "invalid_caption_figures_kept": 0,
+        "quality": {
+          "toc_dot_leader_chunks": 0,
+          "orphan_number_lines": 0,
+          "max_fig_marks_in_chunk": 4,
+          "chunks_with_gt4_fig_marks": 0,
+          "cross_page_span_ge3_chunks": 6,
+          "section_unlabeled_chunks": 11,
+          "section_labeled_ratio": 0.9964,
+          "body_chars_mean": 263.5,
+          "body_chars_p50": 256,
+          "body_chars_p95": 416,
+          "parent_chars_mean": 625.3,
+          "parent_chars_max": 1701
+        },
+        "embed_tokens_stripped_markers": {
+          "max": 412,
+          "p95": 372,
+          "p99": 396,
+          "mean": 228.5,
+          "over_512_count": 0,
+          "over_512_ratio": 0.0
+        },
+        "storage_tokens_with_markers_reference": {
+          "max": 497,
+          "over_512_count": 0
+        }
+      },
+      "retrieval": {
+        "regression20_operations": {
+          "summary": {
+            "n_cases": 16,
+            "n_mappable_anchor_cases": 15,
+            "unmappable_case_ids": [
+              "Q01"
+            ],
+            "vector_recall_at_k_all_cases": {
+              "4": 0.8125,
+              "6": 0.875,
+              "8": 0.875,
+              "10": 0.875
+            },
+            "hybrid_recall_at_k_all_cases": {
+              "4": 0.9375,
+              "6": 0.9375,
+              "8": 0.9375,
+              "10": 0.9375
+            },
+            "vector_recall_at_k_common_mappable": {
+              "4": 0.8667,
+              "6": 0.9333,
+              "8": 0.9333,
+              "10": 0.9333
+            },
+            "hybrid_recall_at_k_common_mappable": {
+              "4": 1.0,
+              "6": 1.0,
+              "8": 1.0,
+              "10": 1.0
+            },
+            "good_context_contains_anchor_rate": 0.9375
+          },
+          "cases": [
+            {
+              "id": "Q01",
+              "question": "如何调节手机屏幕亮度？",
+              "anchor_count": 0,
+              "anchors": [],
+              "vector_hit_at": {
+                "4": false,
+                "6": false,
+                "8": false,
+                "10": false
+              },
+              "hybrid_hit_at": {
+                "4": false,
+                "6": false,
+                "8": false,
+                "10": false
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": false,
+              "top1_score": 0.7817
+            },
+            {
+              "id": "Q02",
+              "question": "如何进入路由器管理页面？",
+              "anchor_count": 45,
+              "anchors": [
+                "tplink_wifi6_router_c0005",
+                "tplink_wifi6_router_c0013",
+                "tplink_wifi6_router_c0020",
+                "tplink_wifi6_router_c0023",
+                "tplink_wifi6_router_c0025",
+                "tplink_wifi6_router_c0026"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6345
+            },
+            {
+              "id": "Q03",
+              "question": "3D 打印机如何进行打印预热？",
+              "anchor_count": 4,
+              "anchors": [
+                "creality_ender3_v3se_c0008",
+                "creality_ender3_v3se_c0009",
+                "creality_ender3_v3se_c0010",
+                "creality_ender3_v3se_c0011"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6931
+            },
+            {
+              "id": "Q04",
+              "question": "手机如何隔空截屏？",
+              "anchor_count": 2,
+              "anchors": [
+                "huawei_pura70_ultra_c0006",
+                "huawei_pura70_ultra_c0041"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.7035
+            },
+            {
+              "id": "Q05",
+              "question": "手表如何与手机配对连接？",
+              "anchor_count": 1,
+              "anchors": [
+                "huawei_watch_gt4_c0006"
+              ],
+              "vector_hit_at": {
+                "4": false,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6718
+            },
+            {
+              "id": "Q06",
+              "question": "发射器和接收器如何配对？",
+              "anchor_count": 3,
+              "anchors": [
+                "dji_mic2_c0003",
+                "dji_mic2_c0025",
+                "dji_mic2_c0026"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.7003
+            },
+            {
+              "id": "Q07",
+              "question": "无人机首次使用需要移除什么？",
+              "anchor_count": 2,
+              "anchors": [
+                "dji_mini4pro_c0013",
+                "dji_mini4pro_c0170"
+              ],
+              "vector_hit_at": {
+                "4": false,
+                "6": false,
+                "8": false,
+                "10": false
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.5979
+            },
+            {
+              "id": "Q08",
+              "question": "运动相机如何开机？",
+              "anchor_count": 2,
+              "anchors": [
+                "dji_osmo_action5pro_c0012",
+                "dji_osmo_action5pro_c0013"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.5884
+            },
+            {
+              "id": "Q09",
+              "question": "如何安装 microSD 卡？",
+              "anchor_count": 1,
+              "anchors": [
+                "dji_osmo_pocket3_c0014"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6881
+            },
+            {
+              "id": "Q10",
+              "question": "打印机如何装入纸张？",
+              "anchor_count": 1,
+              "anchors": [
+                "pantum_p3300_c0034"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.714
+            },
+            {
+              "id": "Q11",
+              "question": "G1 机器人充电前有什么注意事项？",
+              "anchor_count": 1,
+              "anchors": [
+                "unitree_g1_c0011"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.7448
+            },
+            {
+              "id": "Q12",
+              "question": "给扫地机器人水箱加水有什么注意事项？",
+              "anchor_count": 2,
+              "anchors": [
+                "roborock_g10s_pro_c0020",
+                "roborock_g10s_pro_c0039"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.7293
+            },
+            {
+              "id": "Q13",
+              "question": "电饭煲如何拆下内盖板清洗？",
+              "anchor_count": 1,
+              "anchors": [
+                "midea_mb_fb40e551_c0013"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6752
+            },
+            {
+              "id": "Q14",
+              "question": "笔记本如何连接 Wi-Fi 网络？",
+              "anchor_count": 1,
+              "anchors": [
+                "lenovo_thinkpad_x1c_g12_c0021"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.7481
+            },
+            {
+              "id": "Q15",
+              "question": "如何开启巨幕投影？",
+              "anchor_count": 5,
+              "anchors": [
+                "aito_m9_cockpit_c0041",
+                "aito_m9_cockpit_c0042",
+                "aito_m9_cockpit_c0406",
+                "aito_m9_cockpit_c0411",
+                "aito_m9_cockpit_c0493"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6114
+            },
+            {
+              "id": "Q16",
+              "question": "如何开启或关闭自动驻车？",
+              "anchor_count": 1,
+              "anchors": [
+                "aito_m9_adas_c0073"
+              ],
+              "vector_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_hit_at": {
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true
+              },
+              "hybrid_pass_gate": true,
+              "good_context_contains_anchor": true,
+              "top1_score": 0.6858
+            }
+          ]
+        },
+        "expanded_calibration": {
+          "summary": {
+            "gate_rule": "len(good)>=min_chunks(1)，其中 good 满足 cos>=0.56 或 lex_cov>=0.25；检索 hybrid=True top_k=8 pool=20 rrf_k=60",
+            "pos_total": 127,
+            "pos_anchor_mappable": 108,
+            "pos_unmappable_ids": [
+              "P005",
+              "P008",
+              "P012",
+              "P018",
+              "P024",
+              "P026",
+              "P039",
+              "P059",
+              "P061",
+              "P064",
+              "P082",
+              "P087",
+              "P090",
+              "P095",
+              "P096",
+              "P108",
+              "P113",
+              "P118",
+              "P121"
+            ],
+            "pos_recall_in_topk_on_mappable": 0.9907,
+            "pos_gate_pass_rate_all": 0.9449,
+            "pos_good_context_anchor_rate_all": 0.8031,
+            "pos_good_context_anchor_rate_on_mappable": 0.9444,
+            "neg_total": 30,
+            "neg_false_pass_rate": 0.6,
+            "neg_false_pass_via_cos": 15,
+            "neg_false_pass_via_lex_only": 3,
+            "neg_false_pass_ids": [
+              "N008",
+              "N009",
+              "N015",
+              "N016",
+              "N017",
+              "N018",
+              "N019",
+              "N020",
+              "N021",
+              "N022",
+              "N023",
+              "N024",
+              "N025",
+              "N026",
+              "N027",
+              "N028",
+              "N029",
+              "N030"
+            ],
+            "amb_mean_distinct_docs_in_topk": 3.9,
+            "common_subset": {
+              "n_common_mappable_pos": 108,
+              "recall_in_topk": 0.9907,
+              "good_context_anchor_rate": 0.9444
+            }
+          },
+          "pos_cases": [
+            {
+              "id": "P001",
+              "question": "如何获取车辆使用信息？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5805
+            },
+            {
+              "id": "P002",
+              "question": "如何开启自动驻车功能？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7066
+            },
+            {
+              "id": "P003",
+              "question": "语音留言时需要记录车辆信息吗？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6686
+            },
+            {
+              "id": "P004",
+              "question": "如何调节目标车速？",
+              "anchor_count": 1,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.7281
+            },
+            {
+              "id": "P005",
+              "question": "如何切换车头或车尾泊入？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.643
+            },
+            {
+              "id": "P006",
+              "question": "FCW系统预警时如何提示驾驶员？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7159
+            },
+            {
+              "id": "P007",
+              "question": "遥控钥匙失效怎么办？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6484
+            },
+            {
+              "id": "P008",
+              "question": "如何通过中控屏设置开启离车上锁自动关闭遮阳帘？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.7587
+            },
+            {
+              "id": "P009",
+              "question": "如何通过手表远程开启空调制热/制冷？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6651
+            },
+            {
+              "id": "P010",
+              "question": "如何打开后隔断储物盒？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5958
+            },
+            {
+              "id": "P011",
+              "question": "如何开启减速缓行功能？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6955
+            },
+            {
+              "id": "P012",
+              "question": "如何关闭常去地点推荐功能？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.5334
+            },
+            {
+              "id": "P013",
+              "question": "如何临时关闭低速提示音？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7162
+            },
+            {
+              "id": "P014",
+              "question": "如何断开超级桌面连接？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.612
+            },
+            {
+              "id": "P015",
+              "question": "如何升级设备固件？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": false,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.4947
+            },
+            {
+              "id": "P016",
+              "question": "如何正确安装龙门架？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5196
+            },
+            {
+              "id": "P017",
+              "question": "显示屏如何固定和连接？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": false,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.5243
+            },
+            {
+              "id": "P018",
+              "question": "如何设置喷嘴直径？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": false,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.407
+            },
+            {
+              "id": "P019",
+              "question": "如何正确保存打印文件到存储卡？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6172
+            },
+            {
+              "id": "P020",
+              "question": "热床不加热怎么办？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4924
+            },
+            {
+              "id": "P021",
+              "question": "热床温度异常怎么处理？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4963
+            },
+            {
+              "id": "P022",
+              "question": "如何在PDF中搜索关键词？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5735
+            },
+            {
+              "id": "P023",
+              "question": "如何切换蓝牙配对模式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6194
+            },
+            {
+              "id": "P024",
+              "question": "如何进入设置页面？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.4413
+            },
+            {
+              "id": "P025",
+              "question": "如何让发射器切换到配对模式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6543
+            },
+            {
+              "id": "P026",
+              "question": "如何设置接收器的声道为立体声？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.587
+            },
+            {
+              "id": "P027",
+              "question": "如何调节接收器的输出增益？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6041
+            },
+            {
+              "id": "P028",
+              "question": "如何关闭发射器的录音状态指示灯？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6729
+            },
+            {
+              "id": "P029",
+              "question": "如何配对发射器和手机？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6629
+            },
+            {
+              "id": "P030",
+              "question": "如何给DJI Mic 2的发射器和接收器充电？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.8108
+            },
+            {
+              "id": "P031",
+              "question": "如何让领夹麦更隐形？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5631
+            },
+            {
+              "id": "P032",
+              "question": "如何退出焦点跟随模式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.633
+            },
+            {
+              "id": "P033",
+              "question": "复飞时如何确保飞行精度？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5902
+            },
+            {
+              "id": "P034",
+              "question": "返航时距离5米内会直接降落吗？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.58
+            },
+            {
+              "id": "P035",
+              "question": "云台受碰撞后如何处理？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5223
+            },
+            {
+              "id": "P036",
+              "question": "如何校准遥控器指南针？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6676
+            },
+            {
+              "id": "P037",
+              "question": "如何设置空中紧急停桨的触发条件？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5536
+            },
+            {
+              "id": "P038",
+              "question": "Micro-USB接口需要额外购买转接线吗？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5729
+            },
+            {
+              "id": "P039",
+              "question": "如何给设备安装电池？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.6416
+            },
+            {
+              "id": "P040",
+              "question": "如何给电池充电？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.612
+            },
+            {
+              "id": "P041",
+              "question": "如何重置相机的无线连接？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5896
+            },
+            {
+              "id": "P042",
+              "question": "如何关闭增稳模式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5434
+            },
+            {
+              "id": "P043",
+              "question": "外接麦克风时降风噪功能会失效吗？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5442
+            },
+            {
+              "id": "P044",
+              "question": "如何退出网络摄像头功能？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6437
+            },
+            {
+              "id": "P045",
+              "question": "出水后如何正确清洁相机表面？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6759
+            },
+            {
+              "id": "P046",
+              "question": "拆装镜头保护盖太频繁会进灰影响拍摄吗？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5728
+            },
+            {
+              "id": "P047",
+              "question": "如何查看续航手柄的电量？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.678
+            },
+            {
+              "id": "P048",
+              "question": "如何关闭Osmo Pocket 3的旋转屏幕？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.692
+            },
+            {
+              "id": "P049",
+              "question": "如何切换云台相机的前后朝向？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7145
+            },
+            {
+              "id": "P050",
+              "question": "如何设置视频压缩格式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4873
+            },
+            {
+              "id": "P051",
+              "question": "如何在拍摄模式下调整图像的锐度和去噪？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.553
+            },
+            {
+              "id": "P052",
+              "question": "怎么结束智能跟随？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.51
+            },
+            {
+              "id": "P053",
+              "question": "如何停止发射器的独立录音？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6218
+            },
+            {
+              "id": "P054",
+              "question": "如何格式化TX1/TX2？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5491
+            },
+            {
+              "id": "P055",
+              "question": "如何切换相机的前后朝向？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5827
+            },
+            {
+              "id": "P056",
+              "question": "如何在通话时查看实况窗信息？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6806
+            },
+            {
+              "id": "P057",
+              "question": "如何设置锁屏通知的样式？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7452
+            },
+            {
+              "id": "P058",
+              "question": "如何设置加密分享只给指定人员查看？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6607
+            },
+            {
+              "id": "P059",
+              "question": "如何开启运动防抖功能？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.6662
+            },
+            {
+              "id": "P060",
+              "question": "如何调整扩图范围？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6047
+            },
+            {
+              "id": "P061",
+              "question": "如何将待办事项设置为指定位置提醒？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.6239
+            },
+            {
+              "id": "P062",
+              "question": "如何在两台设备间复制粘贴素材？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5884
+            },
+            {
+              "id": "P063",
+              "question": "如何进入Updater模式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4807
+            },
+            {
+              "id": "P064",
+              "question": "如何与iOS手机配对连接？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.6569
+            },
+            {
+              "id": "P065",
+              "question": "如何从负一屏退出？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6009
+            },
+            {
+              "id": "P066",
+              "question": "如何通过华为运动健康应用找手机？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6896
+            },
+            {
+              "id": "P067",
+              "question": "如何重设减脂目标？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6939
+            },
+            {
+              "id": "P068",
+              "question": "如何退出睡眠呼吸暂停研究项目？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6643
+            },
+            {
+              "id": "P069",
+              "question": "摘下设备后心率还会持续监测吗？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6068
+            },
+            {
+              "id": "P070",
+              "question": "如何消除使用后残留水渍对产品的影响？",
+              "anchor_count": 9,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5712
+            },
+            {
+              "id": "P071",
+              "question": "使用前需要阅读哪些重要文档？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": false,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.4266
+            },
+            {
+              "id": "P072",
+              "question": "如何用指纹登录计算机？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6746
+            },
+            {
+              "id": "P073",
+              "question": "如何安全擦除计算机上的所有数据？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6198
+            },
+            {
+              "id": "P074",
+              "question": "显示亮度一直很低怎么处理？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6668
+            },
+            {
+              "id": "P075",
+              "question": "铰链问题怎么处理？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5994
+            },
+            {
+              "id": "P076",
+              "question": "电源按钮不起作用怎么办？",
+              "anchor_count": 80,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6774
+            },
+            {
+              "id": "P077",
+              "question": "如何打开启动优先级顺序菜单？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.5307
+            },
+            {
+              "id": "P078",
+              "question": "如何卸载外部存储设备？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.604
+            },
+            {
+              "id": "P079",
+              "question": "如何运行内存修复工具？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5792
+            },
+            {
+              "id": "P080",
+              "question": "如何正确量米才能煮出2碗米饭？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6719
+            },
+            {
+              "id": "P081",
+              "question": "如何设置热水快速饭功能的烹饪时间？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7347
+            },
+            {
+              "id": "P082",
+              "question": "如何在煮饭结束前加入食材？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.6116
+            },
+            {
+              "id": "P083",
+              "question": "如何给鸡蛋加入清水？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5295
+            },
+            {
+              "id": "P084",
+              "question": "如何选择煮饭的水位线？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6472
+            },
+            {
+              "id": "P085",
+              "question": "产品有异响怎么办？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.4568
+            },
+            {
+              "id": "P086",
+              "question": "产品接触酸性食物有哪些限制？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4586
+            },
+            {
+              "id": "P087",
+              "question": "新手机字体太小声音不够响怎么办？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.712
+            },
+            {
+              "id": "P088",
+              "question": "如何进入简易模式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5046
+            },
+            {
+              "id": "P089",
+              "question": "怎么把拍好的视频保存到相册？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5474
+            },
+            {
+              "id": "P090",
+              "question": "怎么消除照片中的路人？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.553
+            },
+            {
+              "id": "P091",
+              "question": "如何用微信支付水费？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6209
+            },
+            {
+              "id": "P092",
+              "question": "如何在微信中选择电费缴费单位？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6572
+            },
+            {
+              "id": "P093",
+              "question": "如何在OPPO手机上查看收藏的视频？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6482
+            },
+            {
+              "id": "P094",
+              "question": "如何给视频添加音乐？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6067
+            },
+            {
+              "id": "P095",
+              "question": "怎么在紧急情况下快速求助？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": false,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.4528
+            },
+            {
+              "id": "P096",
+              "question": "怎么让老年用户更容易理解操作步骤？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.5729
+            },
+            {
+              "id": "P097",
+              "question": "如何获取更多信息？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.347
+            },
+            {
+              "id": "P098",
+              "question": "如何关闭打印机电源？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5977
+            },
+            {
+              "id": "P099",
+              "question": "如何判断打印机是否连接到网络？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7202
+            },
+            {
+              "id": "P100",
+              "question": "如何安装DVD RW驱动器？",
+              "anchor_count": 12,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6926
+            },
+            {
+              "id": "P101",
+              "question": "如何在Windows 10上运行安装程序？",
+              "anchor_count": 12,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5933
+            },
+            {
+              "id": "P102",
+              "question": "如何将无线网络打印机添加到计算机？",
+              "anchor_count": 4,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6866
+            },
+            {
+              "id": "P103",
+              "question": "如何用支持直连的手机连接打印机？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.727
+            },
+            {
+              "id": "P104",
+              "question": "如何恢复打印机出厂设置？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7029
+            },
+            {
+              "id": "P105",
+              "question": "如何将Android设备连接到Pantum打印机？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7059
+            },
+            {
+              "id": "P106",
+              "question": "如何正确更换粉盒？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6263
+            },
+            {
+              "id": "P107",
+              "question": "如何联系石头技术支持？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5022
+            },
+            {
+              "id": "P108",
+              "question": "如何开启或关闭童锁功能？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.6395
+            },
+            {
+              "id": "P109",
+              "question": "如何正确组装基座底板和主体？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4815
+            },
+            {
+              "id": "P110",
+              "question": "机器人扫拖时如何判断是否需要回洗拖布？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6733
+            },
+            {
+              "id": "P111",
+              "question": "如何重置系统让机器人重启？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6501
+            },
+            {
+              "id": "P112",
+              "question": "如何正确安装集尘桶以确保密封？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6088
+            },
+            {
+              "id": "P113",
+              "question": "如何剪下三包卡？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": false,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.4318
+            },
+            {
+              "id": "P114",
+              "question": "如何联系技术支持？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.4515
+            },
+            {
+              "id": "P115",
+              "question": "如何创建TP-LINK ID？",
+              "anchor_count": 37,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7271
+            },
+            {
+              "id": "P116",
+              "question": "如何开启TWT功能优化设备资源？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5473
+            },
+            {
+              "id": "P117",
+              "question": "如何添加无线设备到允许接入列表？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7035
+            },
+            {
+              "id": "P118",
+              "question": "如何在只有一条网线的情况下设置IPTV？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": true,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.7031
+            },
+            {
+              "id": "P119",
+              "question": "如何设置路由器的WAN口MAC地址？",
+              "anchor_count": 4,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7869
+            },
+            {
+              "id": "P120",
+              "question": "如何修改路由器管理页面的登录密码？",
+              "anchor_count": 37,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7888
+            },
+            {
+              "id": "P121",
+              "question": "用户能否对机器人进行危险性改造？",
+              "anchor_count": 0,
+              "anchor_in_topk": false,
+              "gate_pass": false,
+              "good_context_contains_anchor": false,
+              "top1_cos": 0.5088
+            },
+            {
+              "id": "P122",
+              "question": "维保服务可以随时终止吗？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5269
+            },
+            {
+              "id": "P123",
+              "question": "如何取下G1安装孔上的标贴？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.5171
+            },
+            {
+              "id": "P124",
+              "question": "充电时遥控器指示灯怎么显示电量？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6499
+            },
+            {
+              "id": "P125",
+              "question": "如何让G1进入调试模式？",
+              "anchor_count": 1,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.7072
+            },
+            {
+              "id": "P126",
+              "question": "关机后如何正确摆放机器人避免损坏？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6685
+            },
+            {
+              "id": "P127",
+              "question": "如何强制关机机器人？",
+              "anchor_count": 2,
+              "anchor_in_topk": true,
+              "gate_pass": true,
+              "good_context_contains_anchor": true,
+              "top1_cos": 0.6462
+            }
+          ],
+          "neg_cases": [
+            {
+              "id": "N001",
+              "question": "如何做番茄炒蛋？",
+              "gate_pass": false,
+              "top1_cos": 0.5229,
+              "max_lexical_cov": 0.0842
+            },
+            {
+              "id": "N002",
+              "question": "明天北京天气怎么样？",
+              "gate_pass": false,
+              "top1_cos": 0.4355,
+              "max_lexical_cov": 0.2258
+            },
+            {
+              "id": "N003",
+              "question": "怎么写快速排序？",
+              "gate_pass": false,
+              "top1_cos": 0.4791,
+              "max_lexical_cov": 0.247
+            },
+            {
+              "id": "N004",
+              "question": "感冒发烧吃什么药好？",
+              "gate_pass": false,
+              "top1_cos": 0.4551,
+              "max_lexical_cov": 0.0874
+            },
+            {
+              "id": "N005",
+              "question": "火车票怎么改签？",
+              "gate_pass": false,
+              "top1_cos": 0.5096,
+              "max_lexical_cov": 0.1817
+            },
+            {
+              "id": "N006",
+              "question": "世界杯冠军是谁？",
+              "gate_pass": false,
+              "top1_cos": 0.2987,
+              "max_lexical_cov": 0.1572
+            },
+            {
+              "id": "N007",
+              "question": "基金定投怎么选？",
+              "gate_pass": false,
+              "top1_cos": 0.4072,
+              "max_lexical_cov": 0.0916
+            },
+            {
+              "id": "N008",
+              "question": "汽车轮胎多久换一次？",
+              "gate_pass": true,
+              "top1_cos": 0.5677,
+              "max_lexical_cov": 0.3012
+            },
+            {
+              "id": "N009",
+              "question": "如何提高英语听力？",
+              "gate_pass": true,
+              "top1_cos": 0.4865,
+              "max_lexical_cov": 0.3279
+            },
+            {
+              "id": "N010",
+              "question": "租房合同要注意什么？",
+              "gate_pass": false,
+              "top1_cos": 0.4187,
+              "max_lexical_cov": 0.1533
+            },
+            {
+              "id": "N011",
+              "question": "爬山需要准备什么装备？",
+              "gate_pass": false,
+              "top1_cos": 0.4443,
+              "max_lexical_cov": 0.1592
+            },
+            {
+              "id": "N012",
+              "question": "猫咪不吃饭怎么办？",
+              "gate_pass": false,
+              "top1_cos": 0.4969,
+              "max_lexical_cov": 0.1708
+            },
+            {
+              "id": "N013",
+              "question": "如何学习吉他？",
+              "gate_pass": false,
+              "top1_cos": 0.459,
+              "max_lexical_cov": 0.1983
+            },
+            {
+              "id": "N014",
+              "question": "红烧排骨怎么做？",
+              "gate_pass": false,
+              "top1_cos": 0.4661,
+              "max_lexical_cov": 0.1648
+            },
+            {
+              "id": "N015",
+              "question": "高血压吃什么食物好？",
+              "gate_pass": true,
+              "top1_cos": 0.4542,
+              "max_lexical_cov": 0.2565
+            },
+            {
+              "id": "N016",
+              "question": "格力空调怎么清洗滤网？",
+              "gate_pass": true,
+              "top1_cos": 0.6528,
+              "max_lexical_cov": 0.298
+            },
+            {
+              "id": "N017",
+              "question": "小米14怎么截屏？",
+              "gate_pass": true,
+              "top1_cos": 0.6542,
+              "max_lexical_cov": 0.1277
+            },
+            {
+              "id": "N018",
+              "question": "iPhone 15 怎么截屏？",
+              "gate_pass": true,
+              "top1_cos": 0.7163,
+              "max_lexical_cov": 0.3958
+            },
+            {
+              "id": "N019",
+              "question": "海尔洗衣机怎么拆卸清洗？",
+              "gate_pass": true,
+              "top1_cos": 0.6583,
+              "max_lexical_cov": 0.1334
+            },
+            {
+              "id": "N020",
+              "question": "松下微波炉如何解冻？",
+              "gate_pass": true,
+              "top1_cos": 0.47,
+              "max_lexical_cov": 0.257
+            },
+            {
+              "id": "N021",
+              "question": "苏泊尔电饭煲怎么预约煮饭？",
+              "gate_pass": true,
+              "top1_cos": 0.6938,
+              "max_lexical_cov": 0.2939
+            },
+            {
+              "id": "N022",
+              "question": "戴森吸尘器滤网怎么清洗？",
+              "gate_pass": true,
+              "top1_cos": 0.701,
+              "max_lexical_cov": 0.1491
+            },
+            {
+              "id": "N023",
+              "question": "小米扫地机器人怎么建图？",
+              "gate_pass": true,
+              "top1_cos": 0.5939,
+              "max_lexical_cov": 0.2575
+            },
+            {
+              "id": "N024",
+              "question": "大疆Mavic 3怎么升级固件？",
+              "gate_pass": true,
+              "top1_cos": 0.6921,
+              "max_lexical_cov": 0.2101
+            },
+            {
+              "id": "N025",
+              "question": "佳能打印机怎么换墨盒？",
+              "gate_pass": true,
+              "top1_cos": 0.6458,
+              "max_lexical_cov": 0.1945
+            },
+            {
+              "id": "N026",
+              "question": "惠普笔记本怎么开启WiFi？",
+              "gate_pass": true,
+              "top1_cos": 0.6556,
+              "max_lexical_cov": 0.3404
+            },
+            {
+              "id": "N027",
+              "question": "荣耀手机怎么恢复出厂设置？",
+              "gate_pass": true,
+              "top1_cos": 0.6838,
+              "max_lexical_cov": 0.4006
+            },
+            {
+              "id": "N028",
+              "question": "小天鹅洗衣机怎么清洗？",
+              "gate_pass": true,
+              "top1_cos": 0.575,
+              "max_lexical_cov": 0.1079
+            },
+            {
+              "id": "N029",
+              "question": "云鲸扫地机器人怎么换水？",
+              "gate_pass": true,
+              "top1_cos": 0.6597,
+              "max_lexical_cov": 0.2575
+            },
+            {
+              "id": "N030",
+              "question": "索尼耳机怎么配对？",
+              "gate_pass": true,
+              "top1_cos": 0.5989,
+              "max_lexical_cov": 0.2022
+            }
+          ]
+        }
+      }
+    }
+  }
+}

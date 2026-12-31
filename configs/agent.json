@@ -1,0 +1,35 @@
+{
+  "_comment": "Agent 可调参数。留空即使用 src/agent/config.py 里的默认值。改阈值前先读 README 的实测标定说明。",
+  "thresholds": {
+    "min_chunk_score": 0.56,
+    "medium_chunk_score": 0.65,
+    "min_lexical_coverage": 0.25,
+    "hybrid_pool": 20,
+    "rrf_k": 60,
+    "min_chunks": 1,
+    "figure_score": 0.42,
+    "top_k_chunks": 8,
+    "top_k_figures": 2,
+    "figure_pool_min": 12,
+    "answer_query_chars": 300,
+    "min_citation_coverage": 0.25,
+    "max_unsupported_ratio": 0.3,
+    "check_ngram": 3,
+    "parent_expand_chars": 1000
+  },
+  "flags": {
+    "enable_query_rewrite": false,
+    "enable_verify": true,
+    "enable_hybrid_retrieval": true,
+    "enable_interrupt": false,
+    "enable_parent_expansion": true
+  },
+  "model": {
+    "default": "qwen3-4b",
+    "max_new_tokens": 512,
+    "enable_thinking": false,
+    "do_sample": false,
+    "repetition_penalty": 1.05,
+    "cpu_dtype": "float32"
+  }
+}

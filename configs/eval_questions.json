@@ -1,0 +1,362 @@
+{
+  "version": "2.0",
+  "generated_by": "scripts/gen_eval_questions.py",
+  "note": "v2：题目按手册真实章节出，must_contain 为人工选定的原文逐字片段，并断言全部片段同现于一个 chunk；v1 已作废（单字匹配导致题目与依据不匹配）。",
+  "cases": [
+    {
+      "id": "Q01",
+      "question": "如何调节手机屏幕亮度？",
+      "doc_filter": [
+        "oppo_coloros_guide"
+      ],
+      "expected_doc_id": "oppo_coloros_guide",
+      "must_contain": [
+        "太阳",
+        "拖动即可调节亮度"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "oppo_coloros_guide_c0002",
+      "_source_section": "正文"
+    },
+    {
+      "id": "Q02",
+      "question": "如何进入路由器管理页面？",
+      "doc_filter": [
+        "tplink_wifi6_router"
+      ],
+      "expected_doc_id": "tplink_wifi6_router",
+      "must_contain": [
+        "输入tplogin.cn"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "tplink_wifi6_router_c0002",
+      "_source_section": "联系方式"
+    },
+    {
+      "id": "Q03",
+      "question": "3D 打印机如何进行打印预热？",
+      "doc_filter": [
+        "creality_ender3_v3se"
+      ],
+      "expected_doc_id": "creality_ender3_v3se",
+      "must_contain": [
+        "打印预热"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "creality_ender3_v3se_c0012",
+      "_source_section": "3.组装步骤"
+    },
+    {
+      "id": "Q04",
+      "question": "手机如何隔空截屏？",
+      "doc_filter": [
+        "huawei_pura70_ultra"
+      ],
+      "expected_doc_id": "huawei_pura70_ultra",
+      "must_contain": [
+        "隔空截屏",
+        "快捷启动和手势"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "huawei_pura70_ultra_c0003",
+      "_source_section": "实况窗"
+    },
+    {
+      "id": "Q05",
+      "question": "手表如何与手机配对连接？",
+      "doc_filter": [
+        "huawei_watch_gt4"
+      ],
+      "expected_doc_id": "huawei_watch_gt4",
+      "must_contain": [
+        "华为运动健康",
+        "配对成功"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "huawei_watch_gt4_c0006",
+      "_source_section": "与 HarmonyOS 手机配对连接"
+    },
+    {
+      "id": "Q06",
+      "question": "发射器和接收器如何配对？",
+      "doc_filter": [
+        "dji_mic2"
+      ],
+      "expected_doc_id": "dji_mic2",
+      "must_contain": [
+        "充电盒",
+        "自动配对"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "dji_mic2_c0008",
+      "_source_section": "C"
+    },
+    {
+      "id": "Q07",
+      "question": "无人机首次使用需要移除什么？",
+      "doc_filter": [
+        "dji_mini4pro"
+      ],
+      "expected_doc_id": "dji_mini4pro",
+      "must_contain": [
+        "云台保护锁扣"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [
+        "30W"
+      ],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "dji_mini4pro_c0009",
+      "_source_section": "准备飞行器"
+    },
+    {
+      "id": "Q08",
+      "question": "运动相机如何开机？",
+      "doc_filter": [
+        "dji_osmo_action5pro"
+      ],
+      "expected_doc_id": "dji_osmo_action5pro",
+      "must_contain": [
+        "长按快速切换按键"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "dji_osmo_action5pro_c0007",
+      "_source_section": "2首次使用"
+    },
+    {
+      "id": "Q09",
+      "question": "如何安装 microSD 卡？",
+      "doc_filter": [
+        "dji_osmo_pocket3"
+      ],
+      "expected_doc_id": "dji_osmo_pocket3",
+      "must_contain": [
+        "microSD 卡槽",
+        "轻推"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "dji_osmo_pocket3_c0009",
+      "_source_section": "Osmo 迷你三脚架"
+    },
+    {
+      "id": "Q10",
+      "question": "打印机如何装入纸张？",
+      "doc_filter": [
+        "pantum_p3300"
+      ],
+      "expected_doc_id": "pantum_p3300",
+      "must_contain": [
+        "完全抽出自动进纸盒"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "pantum_p3300_c0019",
+      "_source_section": "2.2. 特殊纸张"
+    },
+    {
+      "id": "Q11",
+      "question": "G1 机器人充电前有什么注意事项？",
+      "doc_filter": [
+        "unitree_g1"
+      ],
+      "expected_doc_id": "unitree_g1",
+      "must_contain": [
+        "电池包温度降至室温",
+        "官方充电器"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [
+        "240V"
+      ],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "unitree_g1_c0009",
+      "_source_section": "正文"
+    },
+    {
+      "id": "Q12",
+      "question": "给扫地机器人水箱加水有什么注意事项？",
+      "doc_filter": [
+        "roborock_g10s_pro"
+      ],
+      "expected_doc_id": "roborock_g10s_pro",
+      "must_contain": [
+        "请勿过量添加石头官方清洁液"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [
+        "1 小时"
+      ],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "roborock_g10s_pro_c0011",
+      "_source_section": "连接手机APP"
+    },
+    {
+      "id": "Q13",
+      "question": "电饭煲如何拆下内盖板清洗？",
+      "doc_filter": [
+        "midea_mb_fb40e551"
+      ],
+      "expected_doc_id": "midea_mb_fb40e551",
+      "must_contain": [
+        "白色按钮",
+        "卸下盖板"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "midea_mb_fb40e551_c0009",
+      "_source_section": "正文"
+    },
+    {
+      "id": "Q14",
+      "question": "笔记本如何连接 Wi-Fi 网络？",
+      "doc_filter": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "must_contain": [
+        "单击显示屏右下角的网络图标"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "lenovo_thinkpad_x1c_g12_c0010",
+      "_source_section": "开启计算机"
+    },
+    {
+      "id": "Q15",
+      "question": "如何开启巨幕投影？",
+      "doc_filter": [
+        "aito_m9_cockpit"
+      ],
+      "expected_doc_id": "aito_m9_cockpit",
+      "must_contain": [
+        "巨幕投影",
+        "前排座椅"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "aito_m9_cockpit_c0027",
+      "_source_section": "车载遥控器"
+    },
+    {
+      "id": "Q16",
+      "question": "如何开启或关闭自动驻车？",
+      "doc_filter": [
+        "aito_m9_adas"
+      ],
+      "expected_doc_id": "aito_m9_adas",
+      "must_contain": [
+        "自动驻车",
+        "踏板控制"
+      ],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": true,
+      "min_score": 0.56,
+      "category": "操作步骤",
+      "_source_chunk": "aito_m9_adas_c0047",
+      "_source_section": "制动"
+    },
+    {
+      "id": "Q17",
+      "question": "红楼梦里贾宝玉为什么出家？",
+      "doc_filter": [],
+      "expected_doc_id": "",
+      "must_contain": [],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": false,
+      "min_score": 0.56,
+      "category": "无关问题",
+      "expect_route": "fallback"
+    },
+    {
+      "id": "Q18",
+      "question": "今天股市大盘走势如何？",
+      "doc_filter": [],
+      "expected_doc_id": "",
+      "must_contain": [],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": false,
+      "min_score": 0.56,
+      "category": "无关问题",
+      "expect_route": "fallback"
+    },
+    {
+      "id": "Q19",
+      "question": "   ",
+      "doc_filter": [],
+      "expected_doc_id": "",
+      "must_contain": [],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": false,
+      "min_score": 0.56,
+      "category": "空输入",
+      "expect_route": "fallback"
+    },
+    {
+      "id": "Q20",
+      "question": "怎么把机器人从充电座上搬起来？",
+      "doc_filter": [],
+      "expected_doc_id": "",
+      "must_contain": [],
+      "forbidden": [],
+      "numbers_must_appear": [],
+      "expect_images": false,
+      "min_score": 0.56,
+      "category": "跨产品歧义",
+      "expect_single_doc_lock": true
+    }
+  ]
+}

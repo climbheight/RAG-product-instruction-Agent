@@ -190,8 +190,9 @@ powershell -ExecutionPolicy Bypass -File scripts\register-store.ps1 `
 > - **FastAPI / Gradio**：不硬编码库名，统一经 `store_router`；`/api/status`、`/api/stores` 返回当前 `active` 与全部 `items`。
 > - **图片 URL**：`/api/chat` 返回的每条 `refs` 和 `figures` 都带 `store_id` 字段，`figures[].url` 带查询参数 `?store=<store_id>`（如 `/api/figure/dji_mic2/images/xxx.jpg?store=v2-section`）。因此**切换库之后，历史对话里属于旧库的插图 URL 仍指向旧库，加载依然正确**。
 > - **检索参数标定/评测脚本路径同步**：
->   - 支持 `--store-id` 指定库（默认不指定时走当前激活路由）并自动隔离输出文件名（不覆盖 v1 基线报告 `docs/calib-expanded.json`）：`scripts/calib_threshold.py`、`scripts/eval_topk_sweep.py`、`scripts/probe_hybrid_full.py`（报告名为 `docs/<原名>.<store_id>.json`，v1 默认文件名保持兼容需显式确认）、`scripts/run_benchmark.py`。
->   - **仅限 v1 基线的脚本**：`scripts/calib_expanded.py`（其评测 case 硬索引 v1 的 `source_chunk` chunk_id，直接换库跑会大量找不到源块）；**跨库检索/切分对比统一用 `scripts/compare_stores.py` 或 `scripts/compare-stores.ps1`**（按证据短语与各库自包含父块独立评估，不依赖 v1 chunk_id）。
+>   - 支持 `--store-id` 指定库（默认不指定时走当前激活路由）：`scripts/calib_threshold.py`、`scripts/eval_topk_sweep.py`、`scripts/probe_hybrid_full.py`（这三个只读探查脚本只打印终端、不写报告文件）、`scripts/run_benchmark.py`（写报告，非 v1 库经 `out_path_for_store` 插入 store_id 后缀；v1 目标已存在且未传 `--out` 时自动改写带融合模式后缀的新文件，需 `--overwrite` 才覆盖）。
+>   - **会写 JSON 且默认不覆盖已有基线的脚本**：`scripts/calib_expanded.py`（v1 默认报告 `docs/calib-expanded.json` 已存在时自动改写 `docs/calib-expanded.<fusion>_a<weight>.json`，加 `--overwrite` 才覆盖）；`scripts/run_human_eval.py`（`--no-llm`、`--limit N` 或显式 `--fusion/--vector-weight/--no-hybrid` 时逐库与汇总文件自动加后缀，避免覆盖全量 LLM 基线；也可传 `--out-dir`）；`scripts/eval_retrieval_ab.py`（非默认 `--alpha/--pool` 且未显式 `--out` 时写 `retrieval-ab.partial.json`）。
+>   - **仅限 v1 基线的脚本**：`scripts/calib_expanded.py`（其评测 case 硬索引 v1 的 `source_chunk` chunk_id，直接换库跑会大量找不到源块）；**跨库检索/切分对比统一用 `scripts/compare_stores.py` 或 `scripts/compare-stores.ps1`**（按证据短语与各库自包含父块独立评估，不依赖 v1 chunk_id，内部 `search_with_trace` 透传 `configs/agent.json` 的 `hybrid_fusion`/`hybrid_vector_weight`）。
 >   - **审计脚本 `scripts/audit_grounding.py`**：固定审计 v1 基线真实落盘数据，不随路由切换。
 
 ---

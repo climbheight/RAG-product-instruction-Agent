@@ -92,9 +92,10 @@ class TestRetrieval(unittest.TestCase):
                              "%s top-1 文档错误" % c["id"])
 
     def test_hybrid_finds_anchor_for_all_16(self):
-        """混合检索（向量+词面 RRF）+ 双条件门控：16 题锚点片段全部可召回。
+        """混合检索（向量 + 二元组 BM25 融合）+ 双条件门控：16 题锚点片段全部可召回。
 
         2026-12-28 落地：修复纯向量下 Q07（anchor rank 9）与 Q08（score 0.529）被 0.56 误拒。
+        2026-12-31 升级为 BM25 + score 分数融合（fusion/weight 取生产配置）。
         """
         from src.retrieval import store_router
         from src.agent.config import load_config
@@ -108,7 +109,9 @@ class TestRetrieval(unittest.TestCase):
             hits = idx.search_chunks_hybrid(
                 c["question"], k=cfg.thresholds.top_k_chunks,
                 doc_filter=c["doc_filter"], pool=cfg.thresholds.hybrid_pool,
-                rrf_k=cfg.thresholds.rrf_k)
+                rrf_k=cfg.thresholds.rrf_k,
+                fusion=cfg.thresholds.hybrid_fusion,
+                vector_weight=cfg.thresholds.hybrid_vector_weight)
             kept = [h for h in hits
                     if h.get("score", 0.0) >= cfg.thresholds.min_chunk_score
                     or h.get("lexical_coverage", 0.0) >= cfg.thresholds.min_lexical_coverage]

@@ -10,16 +10,13 @@
   │                             检查检索结果」所需       │
   └──────────────────────────────────────────────────────┘
 
-  ┌─ 任务二预研（Agent 链路的检索环节，提前写了）───────┐
+  ┌─ 任务二：答案生成后的图片二次检索（已接入图）────────┐
   │  DualIndex.figures_of_docs()                         │
   │  DualIndex.collect_candidates()                      │
   │  DualIndex.rerank_figures()                          │
-  │                                                       │
-  │  这三个是「答案生成后再检索图片」的实现，属于任务二。 │
-  │  任务一阶段只是提前验证可行性，并借此暴露了           │
-  │  「跨产品配图」这个真问题（详见 collect_candidates    │
-  │  的注释）。正式接入在 LangGraph 的 retrieve_images    │
-  │  节点里。                                              │
+  │  已接入 src/agent/graph.py 的 retrieve_images 节点； │
+  │  配图时按文档分池，避免跨产品串图（见 collect_       │
+  │  candidates 的注释）。                               │
   └──────────────────────────────────────────────────────┘
 
 图片侧的关键设计：二次检索**不做全库搜索**，只在第一轮命中 chunk 的 figure_ids 里精排。
@@ -28,6 +25,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 
 import numpy as np
 
@@ -137,8 +135,14 @@ class DualIndex:
         self.embedder = embedder or BgeEmbedder()
         self._parents: dict[str, dict] | None = None   # 父块懒加载缓存
         self._parents_cache_key: tuple[str, float] | None = None
-        self._lexical = None                           # 词面覆盖索引（hybrid 首次使用时懒建）
+        self._hybrid_cache = None                      # 原子发布的不可变缓存 bundle（唯一真源）
+        self._lexical = None                           # 以下为兼容外部只读引用的镜像属性
         self._lex_doc: dict[str, str] = {}
+        self._lex_embs: np.ndarray | None = None       # 与 _lexical.ids 对齐的 L2 归一化向量矩阵
+        self._lex_doc_arr: np.ndarray | None = None    # 与 _lexical.ids 对齐的 doc_id 数组
+        self._lex_texts: tuple[str, ...] = ()
+        self._lex_metas: tuple[dict, ...] = ()
+        self._hybrid_lock = threading.Lock()
         # 插图根目录：默认 data/extracted；新库由 <persist_dir>/manifest.json 的 source_root 指定
         self.source_root = os.path.join(EXTRACTED)
         mf = os.path.join(abs_persist, "manifest.json")
@@ -155,6 +159,7 @@ class DualIndex:
 
     def build(self, chunks: list[dict], figures: list[dict], reset: bool = True,
               batch: int = 256) -> dict:
+        self.invalidate_hybrid_cache()
         if reset:
             for name in (CHUNK_COL, FIGURE_COL):
                 try:
@@ -222,6 +227,7 @@ class DualIndex:
                 } for f in sub_f],
             )
 
+        self.invalidate_hybrid_cache()
         return {"chunks": len(chunks), "figures": len(figs)}
 
     # ---------------- 检索 ----------------
@@ -253,18 +259,55 @@ class DualIndex:
             })
         return out
 
-    # ---------------- 混合检索：向量 + 词面覆盖 RRF ----------------
+    # ---------------- 混合检索：向量余弦 + 二元组 BM25 分数融合（兼容 RRF） ----------------
+
+    def invalidate_hybrid_cache(self) -> None:
+        """清空词面/BM25 与向量矩阵缓存；本实例重建后下一次混合检索会重建。"""
+        with self._hybrid_lock:
+            self._hybrid_cache = None
+            self._lexical = None
+            self._lex_doc = {}
+            self._lex_embs = None
+            self._lex_doc_arr = None
+            self._lex_texts = ()
+            self._lex_metas = ()
+
+    def _ensure_hybrid_cache(self):
+        """懒建并原子返回 (lex, 归一化向量矩阵, doc_id 数组, metas 元组, texts 元组)，全部对齐 lex.ids 顺序。"""
+        bundle = getattr(self, "_hybrid_cache", None)
+        if bundle is None:
+            with self._hybrid_lock:
+                bundle = getattr(self, "_hybrid_cache", None)
+                if bundle is None:
+                    from .lexical import LexicalIndex
+                    col = self.client.get_collection(CHUNK_COL)
+                    got = col.get(include=["documents", "metadatas", "embeddings"])
+                    ids = list(got["ids"])
+                    docs = got["documents"]
+                    metas = got["metadatas"]
+                    lex = LexicalIndex(ids, docs)
+                    embs = np.asarray(got["embeddings"], dtype=np.float32)
+                    if embs.size:
+                        norms = np.linalg.norm(embs, axis=1, keepdims=True)
+                        embs = embs / np.where(norms > 0, norms, 1.0)
+                    else:
+                        embs = np.zeros((0, 0), dtype=np.float32)
+                    doc_arr = np.asarray([(m or {}).get("doc_id", "") for m in metas])
+                    metas_t = tuple(m or {} for m in metas)
+                    texts_t = tuple(docs)
+                    bundle = (lex, embs, doc_arr, metas_t, texts_t)
+                    self._lex_doc = {cid: doc for cid, doc in zip(ids, doc_arr.tolist())}
+                    self._lex_doc_arr = doc_arr
+                    self._lex_embs = embs
+                    self._lex_texts = texts_t
+                    self._lex_metas = metas_t
+                    self._lexical = lex
+                    self._hybrid_cache = bundle
+        return bundle
 
     def _ensure_lexical(self):
-        """懒建全库词面覆盖索引（二元组 + IDF）；进程内只建一次。"""
-        if self._lexical is None:
-            from .lexical import LexicalIndex
-            col = self.client.get_collection(CHUNK_COL)
-            got = col.get(include=["documents", "metadatas"])
-            self._lexical = LexicalIndex(got["ids"], got["documents"])
-            self._lex_doc = {cid: (m or {}).get("doc_id", "")
-                             for cid, m in zip(got["ids"], got["metadatas"])}
-        return self._lexical
+        """懒建全库词面索引（二元组 coverage + BM25）。"""
+        return self._ensure_hybrid_cache()[0]
 
     @staticmethod
     def _hit_from_row(chunk_id: str, m: dict, text: str, score: float) -> dict:
@@ -288,67 +331,65 @@ class DualIndex:
                              pool: int = 20, rrf_k: int = 60,
                              fusion: str = "score",
                              vector_weight: float = 0.5) -> list[dict]:
-        """混合检索：向量余弦 + 二元组 BM25，融合后返回 top-k。
+        """混合检索：向量余弦 + 二元组 BM25，在 doc_filter 候选范围内融合取 top-k。
 
-        fusion="score"（默认）：在本次候选范围内两路各自 min-max 归一后凸组合，
-            vector_weight 给向量路（0.5 即等权）；不依赖名次，单路极强不会挤不进来。
-        fusion="rrf"：两路各取 top-pool 做名次倒数融合（旧实现，留作对照回退）。
+        fusion="score"（默认）：候选范围内两路各自 min-max 归一后凸组合，
+            vector_weight 给向量路（0.5 即等权）；不依赖名次，单路极强不会被挤掉。
+        fusion="rrf"：向量 top-pool 与 BM25 top-pool 做加权名次倒数融合（回退/对照），
+            此时 pool 与 rrf_k 生效；score 模式下对范围内全部候选精确计算，不用 pool。
 
-        每条 hit 仍带余弦 `score`（沿用 0.56 余弦刻度，quality/阈值不变），
-        另加 `lexical_coverage`（门控第二判据，二值覆盖）、`lexical_bm25`、`hybrid_score`。
-        门控不在这里做——由 graph.grade 用双条件判断：cos >= 0.56 or coverage >= 0.25。
-        融合只在 doc_filter 内进行（评测口径一致，产品路由不受影响）。
+        向量分直接由缓存的 L2 归一化嵌入矩阵做精确内积（与离线评测 E @ qv 同口径），
+        不再每次从 Chroma 补取全候选向量，避免 ANN 近似与离线精确余弦口径漂移。
+        每条 hit 的 `score` 仍为余弦相似度（0.56 门控与 quality 刻度不变），
+        另附 `lexical_coverage`（门控第二判据）、`lexical_bm25`、`hybrid_score`。
+        门控由 graph._grade 双条件判断：cos >= 0.56 or lexical_coverage >= 0.25。
         """
         from .fusion import fused_scores, rrf_fuse, top_k
 
-        col = self.client.get_collection(CHUNK_COL)
-        qv = self.embedder.embed_query(query)
-        where = {"doc_id": {"$in": doc_filter}} if doc_filter else None
-        res = col.query(query_embeddings=[qv.tolist()], n_results=pool,
-                        where=where,
-                        include=["documents", "metadatas", "distances"])
-        vec_hits: dict[str, dict] = {}
-        for i, cid in enumerate(res["ids"][0]):
-            m = res["metadatas"][0][i] or {}
-            vec_hits[cid] = self._hit_from_row(
-                cid, m, res["documents"][0][i],
-                1.0 - float(res["distances"][0][i]))
+        if fusion not in ("score", "rrf"):
+            raise ValueError("fusion 只能是 'score' 或 'rrf'")
+        if not 0.0 <= float(vector_weight) <= 1.0:
+            raise ValueError("vector_weight 必须在 [0, 1] 内")
+        if pool < 1:
+            raise ValueError("pool 必须 >= 1")
+        if rrf_k <= 0:
+            raise ValueError("rrf_k 必须为正整数")
+        if k <= 0:
+            return []
 
-        lex = self._ensure_lexical()
-        cov = lex.coverage(query)
+        lex, embs, doc_arr, metas, texts = self._ensure_hybrid_cache()
+        if lex.n == 0:
+            return []
+        if doc_filter:
+            mask = np.isin(doc_arr, list(doc_filter))
+        else:
+            mask = np.ones(lex.n, dtype=bool)
+        if not mask.any():
+            return []
+
+        qv = np.asarray(self.embedder.embed_query(query), dtype=np.float32)
+        qn = float(np.linalg.norm(qv))
+        if qn > 0:
+            qv = qv / qn
+        cos_all = embs @ qv
         bm = lex.bm25(query)
-        mask = np.array([not doc_filter or self._lex_doc.get(cid) in doc_filter
-                         for cid in lex.ids], dtype=bool)
-
-        # 向量分：top-pool 已查到；范围内其余候选从库取嵌入补算，保证两路在
-        # 同一候选集合上归一/融合（只补 mask 内的，doc_filter 外的不算）。
-        cos_all = np.zeros(lex.n, dtype=np.float32)
-        for cid, h in vec_hits.items():
-            cos_all[lex.index_of[cid]] = float(h["score"])
-        missing = [lex.ids[i] for i in np.where(mask)[0] if lex.ids[i] not in vec_hits]
-        for start in range(0, len(missing), 512):
-            batch = missing[start:start + 512]
-            got = col.get(ids=batch, include=["embeddings"])
-            for j, cid in enumerate(got["ids"]):
-                emb = np.asarray(got["embeddings"][j], dtype=np.float32)
-                cos_all[lex.index_of[cid]] = float(np.dot(qv, emb))
 
         if fusion == "rrf":
-            vec_order = sorted(np.where(mask)[0].tolist(), key=lambda i: -cos_all[i])[:pool]
-            lex_order = sorted(np.where(mask)[0].tolist(), key=lambda i: -bm[i])[:pool]
+            pool_idx = np.where(mask)[0]
+            vec_order = pool_idx[np.argsort(-cos_all[pool_idx], kind="stable")[:pool]].tolist()
+            lex_order = pool_idx[np.argsort(-bm[pool_idx], kind="stable")[:pool]].tolist()
             fused = rrf_fuse(vec_order, lex_order, lex.n, vector_weight, rrf_k)
         else:
             fused = fused_scores(cos_all, bm, mask, vector_weight)
         order_idx = top_k(fused, mask, k)
+        if not order_idx:
+            return []
 
+        cov = lex.coverage(query)
         out: list[dict] = []
         for i in order_idx:
             cid = lex.ids[i]
-            if cid not in vec_hits:
-                got = col.get(ids=[cid], include=["documents", "metadatas"])
-                m = got["metadatas"][0] or {}
-                vec_hits[cid] = self._hit_from_row(cid, m, got["documents"][0], float(cos_all[i]))
-            h = vec_hits[cid]
+            h = self._hit_from_row(cid, metas[i], texts[i], float(cos_all[i]))
             h["lexical_coverage"] = round(float(cov[i]), 4)
             h["lexical_bm25"] = round(float(bm[i]), 4)
             h["hybrid_score"] = round(float(fused[i]), 6)

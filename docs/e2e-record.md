@@ -242,3 +242,64 @@
 - `npm run build`（含 `tsc --noEmit`）通过，FastAPI 8000 端口直接托管新 `web/dist`。
 - Playwright + 系统 Chrome（`scripts/web_ui_e2e.py`）实测 **10/10 全部通过**（`all_pass=true`，详情 `docs/web-ui-e2e.json`，桌面 1440×900 与移动端 390×844 双视口），覆盖：三库下拉加载与 `store-select` 一致性、毛玻璃胶囊样式计算属性断言、空态 Hero、切库通知与侧栏统计同步/关闭态/恢复切回、真实提问非空回答与渐变气泡、引用面板展开与原页图加载/Lightbox Escape 关闭、深色主题 `scrollTop` 保持与刷新持久化、移动端抽屉开合与零横向溢出；后续按验收意见增补 `2b`（左上角品牌区几何栅格对齐：上下行距 4px、横向 13px、三左沿同线、与顶栏胶囊同轴）与 `2c`（底层 24px 波点矩阵 `body::after` 的层级、遮罩、穿透与深浅色切换）两项断言，当前共 10 项全过。测试结束自动清理测试会话并恢复初始 `v1-legacy`。
 <!-- E2E-HUMAN-SEC8:END -->
+
+<!-- E2E-HYBRID-20261231:START -->
+## 9. 混合检索二次升级复测：BM25 + 分数融合 vs RRF（2026-12-31）
+
+> **基线保护**：本节是 2026-12-31 新跑结果；`docs/e2e-result.json`、`docs/calib-expanded.json`、`docs/human-eval-summary.json` 与 `docs/human-eval.<store>.json`（12-28 快照）经 mtime 核对全部原样未动。本节位于 `E2E-HUMAN-SEC8` 托管块之外，`sync_human_eval_docs.py` 不会覆盖本节。
+
+### 9.1 环境与配置
+
+- 模型：`ollama:qwen3-4b-rag`（本机 `scripts/start-ollama.ps1` 启动，`http://127.0.0.1:11434`），嵌入 `bge-small-zh-v1.5`（本地 `models/`）。
+- 库：`v1-legacy`（1833 chunks）；跨库离线 A/B 另测 `v2-section`（3042）与 `v3-compact`（2881）。
+- 生产改动：`search_chunks_hybrid` 默认 `fusion="score"`（候选范围 min-max 归一后凸组合，`vector_weight=0.5`），词面路改二元组 BM25（`k1=1.5`、`b=0.75`），门控仍 `cos>=0.56 or lexical_coverage>=0.25`，`top_k=8`，`enable_parent_expansion=True`。向量分用常驻 L2 归一化矩阵精确 `E @ qv`，不再走 ANN 候选池近似，也不每次从 Chroma 补取向量。
+- 回退：`thresholds.hybrid_fusion="rrf"`（向量 top-pool + BM25 top-pool 加权 RRF，`pool=20`、`rrf_k=60`），或 `flags.enable_hybrid_retrieval=false` 纯向量。
+- 测试：`.venv/Scripts/python.exe -m unittest discover -s tests` **91 项全绿**（环境未装 pytest，用标准库 unittest；新增 BM25 公式/融合/缓存不重复拉取/参数透传到常规与子任务/缓存失效测试）。
+
+### 9.2 离线检索指标（`eval_retrieval_ab.py`，207 正例带 doc_filter / 46 全库负例，k=8）
+
+| 库 | 指标 | 旧 cov+RRF pool20 | BM25+RRF pool20 | score+BM25 a=0.5（现行） |
+|---|---|---:|---:|---:|
+| `v1-legacy` | recall@8 / MRR | 0.9662 / 0.7895 | 0.9710 / 0.8239 | **0.9807 / 0.8480** |
+| `v1-legacy` | 负例误放代理 | 0.5217 | 0.5217 | 0.5000 |
+| `v2-section` | recall@8 / MRR | 0.9082 / 0.7750 | 0.9034 / 0.7599 | **0.9130 / 0.7868** |
+| `v2-section` | 负例误放代理 | 0.5435 | 0.5435 | **0.5217** |
+| `v3-compact` | recall@8 / MRR | **0.9227** / 0.7565 | 0.9130 / 0.7488 | 0.9179 / **0.7806** |
+| `v3-compact` | 负例误放代理 | 0.5435 | 0.5435 | **0.5217** |
+
+- `score a=0.5` 在三个库的 recall@8 与 MRR 均优于 `bm25_rrf`；对比旧 `cov_rrf` 在 v1/v2 双升，在 v3 recall 少中 1 题（20 题集 16/16→15/16）而 MRR 提升——不宣称全库全面碾压。
+- 数据文件：`docs/retrieval-ab.json`、`docs/retrieval-ab.v2-section.json`、`docs/retrieval-ab.v3-compact.json`。
+- 127 扩充标定集（`calib_expanded.py`，v1）：源 chunk 入融合 top-8 **123/127 → 127/127**，过门控正例 **120/127 → 124/127（97.64%）**，30 负例误放仍 **17/30**、歧义 **10/10**（`docs/calib-expanded.score_a0.5.json`；剩余 3 题 P017/P071/P077 均为源块在 top-8 内但被 0.56/0.25 阈值拦下）。
+- 一致性与热态延迟：三库各 15 组（共 45 组）score（a=0.5/0.4）与 rrf（a=0.5）查询，生产 `search_chunks_hybrid` 与离线 `fusion.py` 排序 **0 不一致**；热态单次混合检索均值 **11.8~13.7ms**（半成品原实现每次查询补取全候选向量需 80~130ms）。
+
+### 9.3 20 题真实 LLM 端到端（`run_benchmark.py qwen3-4b`，`v1-legacy`）
+
+| 配置 | `retrieval_hit_rate` | fallback 节点 | 摘录兜底 | 模型生成且过校验 | p50 / p95 / max ms | 文件 |
+|---|---:|---:|---:|---:|---|---|
+| 12-28 cov+RRF（含首题 50.9s 冷加载） | 0.800 | 3 | 0 | 17 | 2415 / 9202 / 50944 | `docs/e2e-result.json`（未覆盖） |
+| 12-31 score a=0.5 | 0.800 | 3（Q17/Q18/Q19） | 0 | 17 | 2060 / 5711 / 8175 | `docs/e2e-result.score_a0.5.json` |
+| 12-31 BM25+RRF a=0.5 | 0.800 | 3（Q17/Q18/Q19） | 2（Q12/Q20） | 15 | 1597 / 5013 / 8868 | `docs/e2e-result.bm25_rrf_a0.5.json` |
+
+注：12-31 两轮模型均已热加载，max 无 50s 冷启动项；p50/p95 受模型输出长度与 KV cache 影响，不作为融合方式确定提速的强证据。score a=0.5 保持了 17 生成 / 0 摘录 / 3 固定兜底，BM25+RRF 多触发 Q12、Q20 两道引用校验摘录。
+
+### 9.4 64 人味正例 + 14 负例真实 LLM 全链路（`run_human_eval.py`，`v1-legacy`）
+
+| 指标 | 12-28 cov+RRF（历史文件未动） | 12-31 score a=0.5 | 12-31 BM25+RRF a=0.5 |
+|---|---:|---:|---:|
+| Recall@K（raw top-8） | 0.9219 | 0.9219 | 0.9375 |
+| 门控放行率 | 0.9531 | 0.9531 | 0.9531 |
+| 引用块含证据率 | 0.8125 | 0.7969 | 0.8281 |
+| 最终回复要点命中 | 0.5781 | 0.5781 | 0.5625 |
+| 模型直接答对率 | 0.3594 | 0.3438 | 0.3906 |
+| 降级摘录率 | 0.5469 | 0.5938 | 0.5469 |
+| 页码引用命中率 | 0.8906 | 0.8594 | 0.8906 |
+| 负例门控硬拒答 / 误放率 | 0.5714 / 0.4286 | 0.5714 / 0.4286 | 0.5714 / 0.4286 |
+| 正例平均耗时 | 3.169s | 1.573s | 1.586s |
+
+文件：`docs/human-eval.score_a0.5-summary.json`（逐库 `docs/human-eval.v1-legacy.score_a0.5.json`）与 `docs/human-eval.rrf-summary.json`（逐库 `docs/human-eval.v1-legacy.rrf.json`）。
+
+**结论与已知边界**：
+- `score` 的最终要点命中与 12-28 持平（37/64），模型直接答对净少 1 题（+4/-5 翻转），降级摘录净多 3 题；14 负例结果完全不变。人味集 LLM 端排序替换的边际收益远小于离线检索指标的提升，瓶颈仍在 `verify_citation` 严格词面/数值守卫与 `extractive_answer`（§8.2 已归因，本次未改门控和校验器以免混淆变量）。
+- `bm25_rrf` 在人味集模型直接答对更高（39.06%），但最终要点命中略低、20 题摘录兜底多 2 题，且纯检索 recall@8/MRR 在三个库都低于 `score`。综合保留 `score` 默认，`fusion="rrf"` 作为已验证的一键可切选项。
+- 本次未改 `web/src`、API 响应契约或 UI 文案，未重跑 Playwright 前端测试；后端验证覆盖单测、三库离线 A/B、`ManualAgent.ask` 完整 LangGraph + 真实 Ollama 链路。
+<!-- E2E-HYBRID-20261231:END -->

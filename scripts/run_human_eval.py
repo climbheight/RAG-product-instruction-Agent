@@ -43,14 +43,25 @@ REFUSAL_MARKERS = [
 
 
 def eval_one_store(store_id: str, cases: list[dict], negatives: list[dict],
-                   llm=None, use_llm: bool = True, limit: int = 0) -> dict:
+                   llm=None, use_llm: bool = True, limit: int = 0,
+                   fusion: str | None = None, vector_weight: float | None = None,
+                   no_hybrid: bool = False) -> dict:
+    import dataclasses
     from src.agent.config import load_config
     from src.agent.graph import ManualAgent
     from src.agent.tools import search_with_trace
     from src.llm.base import load_llm, MockLLM
     from src.retrieval import store_router
 
-    cfg = load_config()
+    base_cfg = load_config()
+    th_over = {}
+    if fusion is not None:
+        th_over["hybrid_fusion"] = fusion
+    if vector_weight is not None:
+        th_over["hybrid_vector_weight"] = vector_weight
+    th_cfg = dataclasses.replace(base_cfg.thresholds, **th_over) if th_over else base_cfg.thresholds
+    flag_cfg = dataclasses.replace(base_cfg.flags, enable_hybrid_retrieval=False) if no_hybrid else base_cfg.flags
+    cfg = dataclasses.replace(base_cfg, thresholds=th_cfg, flags=flag_cfg)
     idx = store_router.get_index(store_id, warmup=True)
     if use_llm:
         if llm is None:
@@ -80,7 +91,9 @@ def eval_one_store(store_id: str, cases: list[dict], negatives: list[dict],
             top1_score = max((float(h.get("score") or 0) for h in raw), default=0.0)
         else:
             hits, _ = search_with_trace(idx, c["question"], k, c["doc_filter"],
-                                        hybrid=hybrid_on, pool=th.hybrid_pool, rrf_k=th.rrf_k)
+                                        hybrid=hybrid_on, pool=th.hybrid_pool, rrf_k=th.rrf_k,
+                                        fusion=th.hybrid_fusion,
+                                        vector_weight=th.hybrid_vector_weight)
             good = [h for h in hits if h.get("score", 0.0) >= th.min_chunk_score
                     or h.get("lexical_coverage", 0.0) >= th.min_lexical_coverage]
             raw = hits
@@ -138,7 +151,9 @@ def eval_one_store(store_id: str, cases: list[dict], negatives: list[dict],
             top1_score = max((float(h.get("score") or 0) for h in raw), default=0.0)
         else:
             hits, _ = search_with_trace(idx, c["question"], k, None,
-                                        hybrid=hybrid_on, pool=th.hybrid_pool, rrf_k=th.rrf_k)
+                                        hybrid=hybrid_on, pool=th.hybrid_pool, rrf_k=th.rrf_k,
+                                        fusion=th.hybrid_fusion,
+                                        vector_weight=th.hybrid_vector_weight)
             good = [h for h in hits if h.get("score", 0.0) >= th.min_chunk_score
                     or h.get("lexical_coverage", 0.0) >= th.min_lexical_coverage]
             good_refs = good if len(good) >= th.min_chunks else []
@@ -179,6 +194,9 @@ def eval_one_store(store_id: str, cases: list[dict], negatives: list[dict],
     summary = {
         "store_id": store_id,
         "use_llm": use_llm,
+        "hybrid": hybrid_on,
+        "hybrid_fusion": th.hybrid_fusion if hybrid_on else None,
+        "hybrid_vector_weight": th.hybrid_vector_weight if hybrid_on else None,
         "n_positive": len(pos_rows),
         "n_negative": len(neg_rows),
         "pos_recall_at_k": round(sum(r["recall_hit"] for r in pos_rows) / n_pos, 4),
@@ -209,7 +227,12 @@ def main() -> int:
     ap.add_argument("--all-built", action="store_true", help="测注册表中所有已建库")
     ap.add_argument("--limit", type=int, default=0, help="只跑前 N 道正例（0 为全量；负例在 limit 较小时按比例截取）")
     ap.add_argument("--no-llm", action="store_true", help="只测检索与门控，不调用 LLM（answer 字段为生产上下文）")
+    ap.add_argument("--fusion", choices=["score", "rrf"], default=None, help="覆盖混合融合方式")
+    ap.add_argument("--vector-weight", type=float, default=None, help="覆盖向量路融合权重")
+    ap.add_argument("--no-hybrid", action="store_true", help="关闭混合检索，回退纯向量")
     ap.add_argument("--out", default=None, help="汇总输出 JSON（默认 docs/human-eval-summary.json）")
+    ap.add_argument("--out-dir", default=str(ROOT / "docs"),
+                    help="逐库 JSON 输出目录（默认 docs；--no-llm/--limit 自动加后缀防覆盖全量 LLM 结果）")
     args = ap.parse_args()
 
     ev = json.loads((ROOT / "configs" / "eval_human.json").read_text(encoding="utf-8"))
@@ -230,19 +253,41 @@ def main() -> int:
         print(f"[human-eval] LLM 就绪：{shared_llm.name}", flush=True)
 
     print(f"[human-eval] stores={store_ids} use_llm={use_llm} limit={args.limit}", flush=True)
+    from src.agent.config import load_config as _load_cfg
+    cfg_for_tag = _load_cfg()
+    eff_fusion = args.fusion or cfg_for_tag.thresholds.hybrid_fusion
+    eff_w = cfg_for_tag.thresholds.hybrid_vector_weight if args.vector_weight is None else args.vector_weight
+    override_tag = ""
+    if args.no_hybrid:
+        override_tag = ".vector-only"
+    elif args.fusion is not None or args.vector_weight is not None:
+        override_tag = f".{eff_fusion}" + (f"_a{eff_w:g}" if eff_fusion == "score" else "")
+    suffix = ("" if use_llm else ".no-llm") + override_tag + (f".limit{args.limit}" if args.limit > 0 else "")
+    out_dir = Path(args.out_dir)
+    if not out_dir.is_absolute():
+        out_dir = ROOT / out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+
     results = {}
     for sid in store_ids:
         print(f"\n========== 开始测试库: {sid} ==========", flush=True)
         r = eval_one_store(sid, ev["cases"], ev["negatives"], llm=shared_llm,
-                           use_llm=use_llm, limit=args.limit)
+                           use_llm=use_llm, limit=args.limit,
+                           fusion=args.fusion, vector_weight=args.vector_weight,
+                           no_hybrid=args.no_hybrid)
         results[sid] = r
-        out_single = ROOT / "docs" / f"human-eval.{sid}.json"
+        out_single = out_dir / f"human-eval.{sid}{suffix}.json"
         out_single.write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
         s = r["summary"]
-        print(f"[{sid}] 正例({s['n_positive']}题): Recall@K={s['pos_recall_at_k']:.4f} 门控放行={s['pos_gate_pass_rate']:.4f} "
-              f"引用块含证据={s['pos_ctx_evidence_rate']:.4f} 最终回复要点命中={s['pos_final_answer_points_hit_rate']:.4f} "
-              f"模型直接答对={s['pos_llm_direct_success_rate']:.4f} 降级摘录率={s['pos_extractive_fallback_rate']:.4f} "
-              f"页码引用命中={s['pos_page_ref_rate']:.4f}", flush=True)
+        if use_llm:
+            print(f"[{sid}] 正例({s['n_positive']}题): Recall@K={s['pos_recall_at_k']:.4f} 门控放行={s['pos_gate_pass_rate']:.4f} "
+                  f"引用块含证据={s['pos_ctx_evidence_rate']:.4f} 最终回复要点命中={s['pos_final_answer_points_hit_rate']:.4f} "
+                  f"模型直接答对={s['pos_llm_direct_success_rate']:.4f} 降级摘录率={s['pos_extractive_fallback_rate']:.4f} "
+                  f"页码引用命中={s['pos_page_ref_rate']:.4f}", flush=True)
+        else:
+            print(f"[{sid}] [仅检索/门控，非LLM作答] 正例({s['n_positive']}题): Recall@K={s['pos_recall_at_k']:.4f} "
+                  f"门控放行={s['pos_gate_pass_rate']:.4f} 引用块含证据={s['pos_ctx_evidence_rate']:.4f} "
+                  f"页码引用命中={s['pos_page_ref_rate']:.4f} 平均检索+展开={s['avg_pos_elapsed_s']}s/题", flush=True)
         print(f"[{sid}] 负例({s['n_negative']}题): 正确拒答={s['neg_correct_reject_rate']:.4f} 误放率={s['neg_false_accept_rate']:.4f} "
               f"(门控硬拒答率={s['neg_gate_reject_rate']:.4f}) 正例平均耗时={s['avg_pos_elapsed_s']}s/题", flush=True)
         if s["neg_false_accept_rate"] > 0:
@@ -257,11 +302,14 @@ def main() -> int:
         "run_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "use_llm": use_llm,
         "limit": args.limit,
+        "hybrid_fusion": next(iter(results.values()))["summary"]["hybrid_fusion"] if results else None,
+        "hybrid_vector_weight": next(iter(results.values()))["summary"]["hybrid_vector_weight"] if results else None,
         "stores": {sid: r["summary"] for sid, r in results.items()},
     }
-    out_all = Path(args.out) if args.out else ROOT / "docs" / "human-eval-summary.json"
+    out_all = Path(args.out) if args.out else out_dir / f"human-eval{suffix}-summary.json"
     if not out_all.is_absolute():
         out_all = ROOT / out_all
+    out_all.parent.mkdir(parents=True, exist_ok=True)
     out_all.write_text(json.dumps(summary_all, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n汇总已写入: {out_all}")
     return 0

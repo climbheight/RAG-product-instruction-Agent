@@ -243,7 +243,7 @@ def switch_store(body: StoreSwitchIn):
         raise HTTPException(400, "目标向量库 %s 尚未建库（目录 %s）" % (body.store_id, spec.persist_dir))
 
     with _SWITCH_LOCK:
-        # 先构造并预热新库索引（首次会建词面索引），全部就绪后再原子替换运行时引用
+        # 先构造并预热新库索引（首次会建词面/BM25 与向量矩阵缓存），全部就绪后再原子替换运行时引用
         idx = store_router.get_index(body.store_id, warmup=True)
         new_agent = ManualAgent(idx, llm)
         try:

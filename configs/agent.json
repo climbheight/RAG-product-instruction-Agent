@@ -1,11 +1,13 @@
 {
-  "_comment": "Agent 可调参数。留空即使用 src/agent/config.py 里的默认值。改阈值前先读 README 的实测标定说明。",
+  "_comment": "Agent 可调参数（thresholds / flags / model）。缺省字段回退 src/agent/config.py 默认值。改阈值前先读 README 的实测标定说明；hybrid_fusion 支持 score（默认）或 rrf。",
   "thresholds": {
     "min_chunk_score": 0.56,
     "medium_chunk_score": 0.65,
     "min_lexical_coverage": 0.25,
     "hybrid_pool": 20,
     "rrf_k": 60,
+    "hybrid_fusion": "score",
+    "hybrid_vector_weight": 0.5,
     "min_chunks": 1,
     "figure_score": 0.42,
     "top_k_chunks": 8,

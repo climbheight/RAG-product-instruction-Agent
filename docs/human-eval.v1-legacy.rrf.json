@@ -1,0 +1,3103 @@
+{
+  "tested_at": "2026-12-31 13:12:04",
+  "summary": {
+    "store_id": "v1-legacy",
+    "use_llm": true,
+    "hybrid": true,
+    "hybrid_fusion": "rrf",
+    "hybrid_vector_weight": 0.5,
+    "n_positive": 64,
+    "n_negative": 14,
+    "pos_recall_at_k": 0.9375,
+    "pos_gate_pass_rate": 0.9531,
+    "pos_ctx_evidence_rate": 0.8281,
+    "pos_final_answer_points_hit_rate": 0.5625,
+    "pos_llm_direct_success_rate": 0.3906,
+    "pos_extractive_fallback_rate": 0.5469,
+    "pos_page_ref_rate": 0.8906,
+    "neg_correct_reject_rate": 0.5714,
+    "neg_false_accept_rate": 0.4286,
+    "neg_gate_reject_rate": 0.5714,
+    "avg_pos_elapsed_s": 1.586
+  },
+  "pos_cases": [
+    {
+      "id": "H001",
+      "category": "连接误区",
+      "question": "我家路由器是双频合一的 5G WiFi，石头扫地机死活搜不到网络，这机器是不支持 5G 吗？",
+      "expected_doc_id": "roborock_g10s_pro",
+      "page": 11,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 无法连接WiFi\n2. • WiFi 无线连接仅支持 2.4GHz 频段的网络，暂不支持 5GHz 频段。\n3. 如需再次连接，请重置 WiFi 后联网。",
+      "expect_points": "仅支持 2.4GHz，不支持 5GHz 频段",
+      "check_any_of": [
+        "2.4GHz"
+      ],
+      "ref_docs": [
+        "roborock_g10s_pro"
+      ],
+      "ref_pages": [
+        11,
+        21
+      ],
+      "top1_score": 0.6097,
+      "elapsed_s": 1.245
+    },
+    {
+      "id": "H002",
+      "category": "清洁误区",
+      "question": "怕地板拖不干净，我往扫地机水箱里多倒点普通洗洁精行不行？清洁液要是倒多了会咋样？",
+      "expected_doc_id": "roborock_g10s_pro",
+      "page": 11,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 需要根据实际使用情况定期清洁污水箱。\n2. 拖布自清洁效果不佳。\n3. • 请勿过量添加石头官方清洁液，否则可能导致机器人打滑无法",
+      "expect_points": "勿用非官方清洁液（会腐蚀），官方清洁液也不宜过量（约15毫升），过量会打滑，勿加热水",
+      "check_any_of": [
+        "腐蚀",
+        "打滑"
+      ],
+      "ref_docs": [
+        "roborock_g10s_pro"
+      ],
+      "ref_pages": [
+        11,
+        16,
+        21,
+        22
+      ],
+      "top1_score": 0.6937,
+      "elapsed_s": 1.283
+    },
+    {
+      "id": "H003",
+      "category": "保养禁忌",
+      "question": "石头滤网太脏了，我能不能直接拿手或者废牙刷把上面那层灰搓掉？",
+      "expected_doc_id": "roborock_g10s_pro",
+      "page": 16,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 晾干尘盒及可水洗滤网。\n2. 打开滤网上盖，取出滤网。\n3. 用干抹布清理滤网周边。",
+      "expect_points": "禁止用手、刷子或尖锐物触碰滤网表面以免损伤；应冲洗后晒干再使用",
+      "check_any_of": [
+        "尖锐物"
+      ],
+      "ref_docs": [
+        "roborock_g10s_pro"
+      ],
+      "ref_pages": [
+        11,
+        15,
+        16,
+        17,
+        21,
+        22
+      ],
+      "top1_score": 0.6196,
+      "elapsed_s": 1.315
+    },
+    {
+      "id": "H004",
+      "category": "故障排查",
+      "question": "扫地机扫完地回去不洗拖布，我看了眼 App 地图上居然没有基站图标，这是什么情况？",
+      "expected_doc_id": "roborock_g10s_pro",
+      "page": 22,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 为什么没有洗拖布。\n2. • 若机器人没有从基座出发，App 地图上没有基座，机器人将无法返回基座清洗拖布。\n3. 为什么没有自动集尘。",
+      "expect_points": "机器人不是从基座出发（或 App 地图上没有基座）将无法返回基座洗拖布，此外净水箱无水/污水箱满也可能导致",
+      "check_any_of": [
+        "地图上没有基座",
+        "从基座出发"
+      ],
+      "ref_docs": [
+        "roborock_g10s_pro"
+      ],
+      "ref_pages": [
+        11,
+        12,
+        15,
+        21,
+        22
+      ],
+      "top1_score": 0.6484,
+      "elapsed_s": 1.47
+    },
+    {
+      "id": "H005",
+      "category": "配对状态",
+      "question": "Mic 2 发射器指示灯变成蓝色一闪一闪的，跟接收器老配不上对，是不是机器坏了？",
+      "expected_doc_id": "dji_mic2",
+      "page": 11,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. DJI Mic 2 接收器\n2. 发射器与接收器配对\n3. 与DJI Mic 2 接收器连接状态",
+      "expect_points": "蓝灯表示处于蓝牙配对模式而非与接收器配对模式（绿灯慢闪）；可长按录音键3秒切换回接收器配对模式",
+      "check_any_of": [
+        "蓝牙配对模式",
+        "蓝牙模式"
+      ],
+      "ref_docs": [
+        "dji_mic2"
+      ],
+      "ref_pages": [
+        3,
+        5,
+        6,
+        11,
+        12,
+        15,
+        25
+      ],
+      "top1_score": 0.7041,
+      "elapsed_s": 1.765
+    },
+    {
+      "id": "H006",
+      "category": "参数调节",
+      "question": "录人声的时候声音有点过曝，我是该调接收器上的 RX 增益，还是调发射器的 TX 增益？",
+      "expected_doc_id": "dji_mic2",
+      "page": 18,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料，如果录音时声音过曝，应优先调小接收器的RX增益。",
+      "expect_points": "接收器输出给相机/手机过曝时优先调小 RX 增益；若发射器自身输入电平条爆红则调小 TX 增益",
+      "check_any_of": [
+        "优先调小RX增益",
+        "RX增益"
+      ],
+      "ref_docs": [
+        "dji_mic2"
+      ],
+      "ref_pages": [
+        12,
+        15,
+        16,
+        18,
+        19
+      ],
+      "top1_score": 0.7465,
+      "elapsed_s": 1.418
+    },
+    {
+      "id": "H007",
+      "category": "概念辨析",
+      "question": "Mic 2 菜单里有个“安全音轨”模式，它跟普通单声道有啥区别？关键时刻真能防爆音吗？",
+      "expected_doc_id": "dji_mic2",
+      "page": 18,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料，“安全音轨”模式与普通单声道的区别在于：右声道的输出增益比左声道小6 dB，以防止声音过爆。手册中没有提到“关键时刻真能防爆音吗”的具体效果验证，因此无法确认其防爆音的实际效果。",
+      "expect_points": "安全音轨与单声道相似，右声道输出增益比左声道小 6dB，用于防止声音过爆",
+      "check_any_of": [
+        "6dB",
+        "6db"
+      ],
+      "ref_docs": [
+        "dji_mic2"
+      ],
+      "ref_pages": [
+        5,
+        15,
+        16,
+        23
+      ],
+      "top1_score": 0.6029,
+      "elapsed_s": 1.911
+    },
+    {
+      "id": "H008",
+      "category": "规格参数",
+      "question": "Mic 2 不用接收器直接挂在身上录，开 32bit 浮点格式大概能录几个小时？会存成一整条还是自动分段？",
+      "expected_doc_id": "dji_mic2",
+      "page": 23,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料，Mic 2 开启32-bit浮点格式时，总录制时长约为11小时，每23分钟自动分割文件。因此，开32bit浮点格式大概能录11个小时，会自动分段。",
+      "expect_points": "32-bit 浮点约录 11 小时（24-bit WAV 约 14 小时），每 23 分钟自动分割文件，存满自动停录",
+      "check_any_of": [
+        "11小时"
+      ],
+      "ref_docs": [
+        "dji_mic2"
+      ],
+      "ref_pages": [
+        5,
+        15,
+        18,
+        19,
+        22,
+        23,
+        24,
+        26
+      ],
+      "top1_score": 0.661,
+      "elapsed_s": 2.046
+    },
+    {
+      "id": "H009",
+      "category": "飞行安全",
+      "question": "赶光线开 Mini 4 Pro 的 S 挡（运动挡）猛飞拍晚霞，前面有栋楼它会自己躲开吗？",
+      "expected_doc_id": "dji_mini4pro",
+      "page": 46,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. DJI Mini 4 Pro 用户手册\n2. DJI Mini 4 Pro 用户手册\n3. DJI Mini 4 Pro 新增节能模式。",
+      "expect_points": "运动挡（S挡）下视觉避障自动关闭、无法主动刹车和躲避障碍物，需手动躲避且留足至少30m刹车距离",
+      "check_any_of": [
+        "无法主动刹车和躲避障碍物",
+        "不会生效",
+        "无法避障",
+        "关闭"
+      ],
+      "ref_docs": [
+        "dji_mini4pro"
+      ],
+      "ref_pages": [
+        31,
+        37,
+        46,
+        53,
+        66,
+        102
+      ],
+      "top1_score": 0.6218,
+      "elapsed_s": 1.208
+    },
+    {
+      "id": "H010",
+      "category": "安全距离",
+      "question": "没风的天在楼下广场练运动挡急停，听说刹车距离变长，具体得留多少米才安全？",
+      "expected_doc_id": "dji_mini4pro",
+      "page": 46,
+      "recall_hit": true,
+      "gate_pass": false,
+      "ctx_hit": false,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": false,
+      "page_ref_hit": false,
+      "is_error": true,
+      "error_code": "NO_RELEVANT_CHUNK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "fallback",
+        "assemble"
+      ],
+      "answer": "抱歉，在已入库的 16 份产品手册中没有检索到与该问题相关的内容。\n\n建议：\n- 换一种说法描述问题（例如把「连不上」改成「如何连接 Wi-Fi」）\n- 确认问题所属的产品是否在支持范围内\n- 如果问题涉及具体型号，请在问题中说明型号",
+      "expect_points": "无风环境下运动挡水平飞行需预留至少 30m 刹车距离（上升下降至少 10m）",
+      "check_any_of": [
+        "30m",
+        "30米"
+      ],
+      "ref_docs": [],
+      "ref_pages": [],
+      "top1_score": 0.5308,
+      "elapsed_s": 0.026
+    },
+    {
+      "id": "H011",
+      "category": "应急处理",
+      "question": "Mini 4 Pro 提示电量只够降落了开始自己往下掉，我一慌想按返航键取消下降把它拉回来，还取消得了吗？",
+      "expected_doc_id": "dji_mini4pro",
+      "page": 49,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料，如果飞行器提示电量只够降落并开始下降，用户可以短按遥控器的智能返航按键取消返航。但需要注意的是，若用户取消低电量返航提醒并继续飞行，可能导致飞行器返回时电量不足迫降，造成飞行器丢失或坠毁。因此，在电量仅足够实现降落时，飞行器将强制下降，不可取消。在强制下降过程中，如果遥控器信号正常，可通过俯仰杆与横滚杆控制飞行器水平移动，可通过油门杆控制下降速度。但一旦电量耗尽，飞行器将强制降落，无法推油门杆改变下降速度。因此，在电量仅够降落时，短按智能返航按键可以取消下降，但需确保在电量未完全耗尽时及时操作。",
+      "expect_points": "电量仅够降落触发的强制下降不可取消；信号正常时可用俯仰/横滚杆控制水平移动并尽快选点降落",
+      "check_any_of": [
+        "不可取消"
+      ],
+      "ref_docs": [
+        "dji_mini4pro"
+      ],
+      "ref_pages": [
+        22,
+        48,
+        49,
+        50,
+        52,
+        62,
+        82,
+        83
+      ],
+      "top1_score": 0.713,
+      "elapsed_s": 3.846
+    },
+    {
+      "id": "H012",
+      "category": "充电判断",
+      "question": "Mini 4 Pro 电池充着充着四个指示灯全灭了，这是充满电了还是充坏没电了？接下来要拔线吗？",
+      "expected_doc_id": "dji_mini4pro",
+      "page": 61,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料，当Mini 4 Pro电池充电过程中四个指示灯全灭时，表示智能飞行电池已充满。接下来需要拔掉充电器。",
+      "expect_points": "电量指示灯全部熄灭表示电池已充满，应断开飞行器和充电器",
+      "check_any_of": [
+        "充满"
+      ],
+      "ref_docs": [
+        "dji_mini4pro"
+      ],
+      "ref_pages": [
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "top1_score": 0.7947,
+      "elapsed_s": 1.862
+    },
+    {
+      "id": "H013",
+      "category": "安装条件",
+      "question": "想给摩托车头盔贴个 Action 5 Pro 的粘胶底座，零下十几度的冬天户外能贴吗？贴完多久才能用？",
+      "expected_doc_id": "dji_osmo_action5pro",
+      "page": 9,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. Osmo Action 5 Pro 用户手册\n2. Osmo Action 5 Pro 用户手册\n3. Osmo Action 曲面粘接底座套件",
+      "expect_points": "理想粘贴温度 -10℃ 至 40℃；粘贴时全力按压 10 秒以上并静置 30 分钟效果最佳",
+      "check_any_of": [
+        "40℃",
+        "-10"
+      ],
+      "ref_docs": [
+        "dji_osmo_action5pro"
+      ],
+      "ref_pages": [
+        8
+      ],
+      "top1_score": 0.5757,
+      "elapsed_s": 0.556
+    },
+    {
+      "id": "H014",
+      "category": "省电逻辑",
+      "question": "Action 5 Pro 用 SnapShot 拍完之后我就放兜里没再碰它，它会自己关机还是一直亮着耗电？",
+      "expected_doc_id": "dji_osmo_action5pro",
+      "page": 14,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料，拍摄结束后，若3秒内无任何操作，将自动关闭相机。因此，如果您使用SnapShot功能拍完照后将相机放回兜中且没有再次操作，相机将会自己关机。",
+      "expect_points": "SnapShot 拍摄结束后若 3 秒内无任何操作将自动关闭相机",
+      "check_any_of": [
+        "3秒"
+      ],
+      "ref_docs": [
+        "dji_osmo_action5pro"
+      ],
+      "ref_pages": [
+        8,
+        10,
+        13,
+        15,
+        17,
+        18,
+        27,
+        28
+      ],
+      "top1_score": 0.6528,
+      "elapsed_s": 2.168
+    },
+    {
+      "id": "H015",
+      "category": "功能限制",
+      "question": "我拿 Action 5 Pro 拍了一段 60fps 的视频想生成“超级慢动作”，怎么生成不了？它对原片有啥要求？",
+      "expected_doc_id": "dji_osmo_action5pro",
+      "page": 22,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据手册内容，超级慢动作功能对原视频有以下要求：\n•超级慢动作仅支持帧率不低于100fps 的4K/2.7K/1080P 16:9 视频素材。\n•视频的第1.5 秒和最后的2 秒不支持生成超级慢动作。\n\n您拍摄的60fps视频不符合要求，因此无法生成超级慢动作。",
+      "expect_points": "超级慢动作仅支持帧率不低于 100fps 的 4K/2.7K/1080P 16:9 素材，输出 1080p，最多 4 倍插帧",
+      "check_any_of": [
+        "100fps"
+      ],
+      "ref_docs": [
+        "dji_osmo_action5pro"
+      ],
+      "ref_pages": [
+        17,
+        18,
+        20,
+        22
+      ],
+      "top1_score": 0.7435,
+      "elapsed_s": 2.484
+    },
+    {
+      "id": "H016",
+      "category": "保养禁忌",
+      "question": "带 Action 5 Pro 下海拍完回来一身海水，我拿吹风机开热风给它吹干会不会干得快又不伤机器？",
+      "expected_doc_id": "dji_osmo_action5pro",
+      "page": 26,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. Osmo Action 5 Pro 用户手册\n2. 4.相机在搭配Osmo Action 遮光罩使用时不防水。\n3. 2.禁止用吹风机吹干设备，否则将导致麦克风膜及内置透气膜破裂而进水。",
+      "expect_points": "禁止用吹风机吹干（会吹破麦克风膜及透气膜导致进水）；海水后应用淡水冲洗并完全晾干",
+      "check_any_of": [
+        "禁止用吹风机",
+        "不能用吹风机",
+        "不要用吹风机",
+        "不可用吹风机",
+        "透气膜",
+        "防水膜"
+      ],
+      "ref_docs": [
+        "dji_osmo_action5pro"
+      ],
+      "ref_pages": [
+        26
+      ],
+      "top1_score": 0.5838,
+      "elapsed_s": 0.494
+    },
+    {
+      "id": "H017",
+      "category": "兼容误区",
+      "question": "翻出我手头的一代 DJI Mic 发射器，想直接通过蓝牙连 Pocket 3 收音不想插线，能配对成功吗？",
+      "expected_doc_id": "dji_osmo_pocket3",
+      "page": 15,
+      "recall_hit": false,
+      "gate_pass": true,
+      "ctx_hit": false,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": false,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 连接DJI Mic 2\n2. DJI Mic 2 发射器部件介绍\n3. DJI Mic 2 发射器指示灯信息",
+      "expect_points": "Pocket 3 蓝牙无线麦克风配对仅支持 DJI Mic 2 的发射器（一代 DJI Mic 发射器不支持蓝牙直连，可用 USB-C 接口连接）",
+      "check_any_of": [
+        "仅支持DJIMic2",
+        "仅支持 DJI Mic 2",
+        "只支持"
+      ],
+      "ref_docs": [
+        "dji_osmo_pocket3"
+      ],
+      "ref_pages": [
+        5,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "top1_score": 0.742,
+      "elapsed_s": 1.223
+    },
+    {
+      "id": "H018",
+      "category": "充电顺序",
+      "question": "Pocket 3 接着续航手柄一起插线充电，它是先给手柄充电还是先给相机机身充电？",
+      "expected_doc_id": "dji_osmo_pocket3",
+      "page": 12,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "subtasks",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "### 1. Pocket 3 接着续航手柄一起插线充电\n[子任务 1：Pocket 3 接着续航手柄一起插线充电]\n[2] （Osmo Pocket 3 口袋云台相机 / Osmo Pocket 3 1/4\" 螺纹手柄 / 第6页）\n使用包装内的Type-C to Type-C PD 快充线连接相机底部的USB-C 接口与USB-C 充电器（用户自备）。\n推荐配合DJI 65W 便携充电器或DJI 30 W USB-C 充电器或支持PD 快充协议的USB-C充电器。\n当相机与螺纹手柄或续航手柄连接时，可通过螺纹手柄或续航手柄背部的USB-C 接口进行充电。\n• 当相机与续航手柄连接时充电，优先给相机充电，相机充电完成之后再给续航手柄充电。\n\n### 2. Pocket 3 接着续航手柄一起插线它是先给手柄充电还是先给相机机身充电?\n根据资料中的说明：  \n当相机与续航手柄连接时充电，优先给相机充电，相机充电完成之后再给续航手柄充电。",
+      "expect_points": "优先给相机机身充电，相机充满后再给续航手柄充电",
+      "check_any_of": [
+        "优先给相机充电",
+        "相机优先"
+      ],
+      "ref_docs": [
+        "dji_osmo_pocket3"
+      ],
+      "ref_pages": [
+        5,
+        6,
+        8,
+        9,
+        11,
+        24,
+        34
+      ],
+      "top1_score": 0.686,
+      "elapsed_s": 6.309
+    },
+    {
+      "id": "H019",
+      "category": "交互逻辑",
+      "question": "Pocket 3 设成锁定竖拍之后用转屏开拍，录到一半我把屏幕往回旋转了一下，相机会停录关机吗？",
+      "expected_doc_id": "dji_osmo_pocket3",
+      "page": 15,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料，当相机屏幕显示方向设置为锁定竖拍时，若在拍录过程中逆时针旋转屏幕，相机将继续拍录。因此，录到一半时将屏幕往回旋转一下，相机会继续拍录，不会停录关机。",
+      "expect_points": "显示方向设为锁定竖拍时逆时针转屏会继续拍录（若设为自适应横竖拍或锁定横拍则停止拍录并在 2 秒后关机）",
+      "check_any_of": [
+        "继续拍录"
+      ],
+      "ref_docs": [
+        "dji_osmo_pocket3"
+      ],
+      "ref_pages": [
+        5,
+        9,
+        10,
+        14,
+        15,
+        33,
+        34
+      ],
+      "top1_score": 0.7261,
+      "elapsed_s": 2.298
+    },
+    {
+      "id": "H020",
+      "category": "规格参数",
+      "question": "出门旅拍想提前存好几套自己调好的曝光和滤镜参数换着用，Pocket 3 最多能存几组自定义参数？",
+      "expected_doc_id": "dji_osmo_pocket3",
+      "page": 15,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "Pocket 3 最多能存5组自定义参数。",
+      "expect_points": "最多可保存 5 组自定义参数",
+      "check_any_of": [
+        "5组",
+        "5 组"
+      ],
+      "ref_docs": [
+        "dji_osmo_pocket3"
+      ],
+      "ref_pages": [
+        5,
+        8,
+        9,
+        14,
+        33,
+        34,
+        36
+      ],
+      "top1_score": 0.6608,
+      "elapsed_s": 1.275
+    },
+    {
+      "id": "H021",
+      "category": "拍摄场景",
+      "question": "我家猫满屋子疯跑，拿 Pura 70 Ultra 普通模式一拍全是糊的，相机里有没有专门抓拍这种高速动作的模式？",
+      "expected_doc_id": "huawei_pura70_ultra",
+      "page": 59,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 使用闪拍模式快速抓拍\n2. 1 打开相机，选择闪拍模式。\n3. 1 打开相机，选择人像模式。",
+      "expect_points": "高速运动、宠物跑跳等场景可使用闪拍模式快速抓拍",
+      "check_any_of": [
+        "闪拍"
+      ],
+      "ref_docs": [
+        "huawei_pura70_ultra"
+      ],
+      "ref_pages": [
+        59
+      ],
+      "top1_score": 0.5638,
+      "elapsed_s": 0.489
+    },
+    {
+      "id": "H022",
+      "category": "功能互斥",
+      "question": "Pura 70 Ultra 拍人像的时候选了“物理光圈”，为什么“背景光效”就调不了了？这俩是冲突的吗？",
+      "expected_doc_id": "huawei_pura70_ultra",
+      "page": 59,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料中的说明：“如您选择了物理光圈，则不支持设置背景光效。”因此，当在拍摄人像时选用了“物理光圈”，则无法设置背景光效。这并非两者冲突，而是系统设计上的功能限制。",
+      "expect_points": "选择物理光圈后不支持设置背景光效（虚拟光圈则可配合调整）",
+      "check_any_of": [
+        "不支持设置背景光效",
+        "不支持背景光效",
+        "互斥",
+        "不支持"
+      ],
+      "ref_docs": [
+        "huawei_pura70_ultra"
+      ],
+      "ref_pages": [
+        59,
+        60,
+        65,
+        66
+      ],
+      "top1_score": 0.6248,
+      "elapsed_s": 1.382
+    },
+    {
+      "id": "H023",
+      "category": "智能功能",
+      "question": "刚换华为 Pura 70 Ultra 导过来几千张老照片，图库搜索搜不太准，听说手机熄屏充电时会自己整理图片，是真的吗？",
+      "expected_doc_id": "huawei_pura70_ultra",
+      "page": 73,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": false,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料，手机在熄屏充电时会自动分析图库中的图片，并按地点、人像、风景等多种类别智能分类，帮助整理和查看图片。但资料中并未提及“图库搜索搜不太准”这一情况的具体解决方法，也未明确说明熄屏充电时是否会“自己整理图片”这一说法是否准确。因此，手册中没有找到相关说明。",
+      "expect_points": "手机熄屏充电时会智能分析图库图片与视频，分析完成后搜索更精确",
+      "check_any_of": [
+        "熄屏充电"
+      ],
+      "ref_docs": [
+        "huawei_pura70_ultra"
+      ],
+      "ref_pages": [
+        26,
+        39,
+        71,
+        79,
+        80
+      ],
+      "top1_score": 0.6044,
+      "elapsed_s": 2.041
+    },
+    {
+      "id": "H024",
+      "category": "办公场景",
+      "question": "开组会想用 Pura 70 Ultra 备忘录录音转文字，四五个人抢着发言，它能不能自动分清是谁说的、按人分段？",
+      "expected_doc_id": "huawei_pura70_ultra",
+      "page": 104,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 录音转写创建备忘\n2. 录音结果会自动保存在备忘，点击\n3. 1 进入备忘录 > 备忘，点击",
+      "expect_points": "支持声纹识别自动识别发言人并按发言人和顺序分段显示，转写内容可一键添加至原文备忘",
+      "check_any_of": [
+        "声纹"
+      ],
+      "ref_docs": [
+        "huawei_pura70_ultra"
+      ],
+      "ref_pages": [
+        104
+      ],
+      "top1_score": 0.5847,
+      "elapsed_s": 0.483
+    },
+    {
+      "id": "H025",
+      "category": "解绑误区",
+      "question": "我在手机微信里把手表 GT4 的微信支付解绑了，怎么手表上还能刷出付款码？这样还能正常付钱吗？",
+      "expected_doc_id": "huawei_watch_gt4",
+      "page": 16,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 绑定使用微信支付\n2. 绑定使用微信支付\n3. 手表微信支付即可解绑成功。",
+      "expect_points": "仅在手机侧解绑成功后手表侧依然显示绑定状态但支付会失败，需退出手表微信登录或在手表支付页暂停使用来彻底解绑",
+      "check_any_of": [
+        "进行支付会失败",
+        "支付会失败",
+        "支付失败",
+        "依然是绑定"
+      ],
+      "ref_docs": [
+        "huawei_watch_gt4"
+      ],
+      "ref_pages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "top1_score": 0.7464,
+      "elapsed_s": 1.032
+    },
+    {
+      "id": "H026",
+      "category": "功能限制",
+      "question": "戴 GT4 爬山到山顶手滑把锻炼结束了，歇了会儿想靠手表的“轨迹返航”原路下山，怎么菜单里没有了？",
+      "expected_doc_id": "huawei_watch_gt4",
+      "page": 40,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 导入的轨迹路线。\n2. 开始单次锻炼33\n3. 手表骑行联动35",
+      "expect_points": "轨迹返航仅支持在运动过程中使用，结束当前户外运动后将无法使用",
+      "check_any_of": [
+        "结束当前户外运动时",
+        "运动过程中",
+        "结束后"
+      ],
+      "ref_docs": [
+        "huawei_watch_gt4"
+      ],
+      "ref_pages": [
+        2,
+        3,
+        37,
+        40
+      ],
+      "top1_score": 0.6234,
+      "elapsed_s": 1.004
+    },
+    {
+      "id": "H027",
+      "category": "日常保养",
+      "question": "GT4 手表放充电底座上老吸一些小铁屑影响贴合，是底座有问题还是正常的？平时用要注意啥？",
+      "expected_doc_id": "huawei_watch_gt4",
+      "page": 41,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料中的说明，充电底座内部含有磁铁，不可避免的造成吸附金属异物及其它异物，在使用时请注意清理干净。因此，这是正常的现象，不是底座本身的问题。平时使用时应注意以下事项：\n\n•禁止充电底座长时间接触高温，导致充电底座退磁及其它异常。\n•如果手表长时间不使用，为了延长电池的使用寿命，建议定期充电，2-3个月充电一次。",
+      "expect_points": "充电底座内部含磁铁易吸附金属异物属正常现象，使用时应清理干净并避免长时间高温防退磁，充电接口保持干燥清洁",
+      "check_any_of": [
+        "磁铁"
+      ],
+      "ref_docs": [
+        "huawei_watch_gt4"
+      ],
+      "ref_pages": [
+        41,
+        51
+      ],
+      "top1_score": 0.6416,
+      "elapsed_s": 1.889
+    },
+    {
+      "id": "H028",
+      "category": "连接条件",
+      "question": "GT4 想用“一碰传”把手机云相册里的照片传到手表当表盘，直接碰就行吗？非华为安卓手机也能这么传吗？",
+      "expected_doc_id": "huawei_watch_gt4",
+      "page": 43,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料，使用“一碰传”功能将手机云相册里的照片传到手表当表盘的操作步骤如下：\n\n1. 打开手机NFC开关。\n2. 进入手机图库，选择需要传输的图片后，用手机背部NFC区域紧贴设备表盘进行传输。\n\n资料中没有提到“一碰传”功能是否支持非华为安卓手机，因此无法确定非华为安卓手机是否可以使用该功能。但根据资料中的说明，“此功能仅与支持NFC功能的华为手机配对时适用”，因此非华为安卓手机可能不支持该功能。",
+      "expect_points": "云端照片需先下载到手机再一碰传；且仅支持与支持 NFC 的华为手机配对使用（穿戴设备也需支持 NFC）",
+      "check_any_of": [
+        "下载到手机后再进行一碰传",
+        "先下载到手机"
+      ],
+      "ref_docs": [
+        "huawei_watch_gt4"
+      ],
+      "ref_pages": [
+        3,
+        6,
+        7,
+        42,
+        43,
+        44
+      ],
+      "top1_score": 0.7049,
+      "elapsed_s": 3.92
+    },
+    {
+      "id": "H029",
+      "category": "显示规格",
+      "question": "X1 Carbon 外接了台 4K 高刷显示器，说明书写 HDMI 最高 4K 60Hz，我要是硬把刷新率拉到 120Hz 会怎样？",
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "page": 34,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. HDMI™接口最大4K @ 60 Hz\n2. • 120 Hz 刷新率OLED 显示屏*\n3. 注：也可支持高于60 Hz 的刷新率。",
+      "expect_points": "支持高于 60Hz 刷新率，但高于 60Hz 时最大分辨率可能会受限；HDMI 标称最大 4K@60Hz，USB-C(Thunderbolt 4) 最大 8K@60Hz",
+      "check_any_of": [
+        "最大分辨率可能会受到限制",
+        "分辨率可能",
+        "分辨率会受",
+        "受到影响"
+      ],
+      "ref_docs": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "ref_pages": [
+        17,
+        34,
+        78
+      ],
+      "top1_score": 0.6931,
+      "elapsed_s": 0.918
+    },
+    {
+      "id": "H030",
+      "category": "密码安全",
+      "question": "ThinkPad 买回来一直用指纹开机，今天开机非要我输开机密码，结果我彻底想不起来了，平时有啥要注意的？",
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "page": 58,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 使用指纹识别登录\n2. 注意：如果一直使用指纹登录计算机，可能会忘记密码。\n3. 步骤3.使用指纹登录。",
+      "expect_points": "一直用指纹登录容易忘记密码，手册建议记录密码并妥善保存；可在 F1 进入 UEFI BIOS 的 Security > Fingerprint 管理关联",
+      "check_any_of": [
+        "忘记密码"
+      ],
+      "ref_docs": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "ref_pages": [
+        51,
+        56,
+        57,
+        58,
+        59,
+        72
+      ],
+      "top1_score": 0.7375,
+      "elapsed_s": 1.095
+    },
+    {
+      "id": "H031",
+      "category": "电池误区",
+      "question": "ThinkPad 电池每次充到七八十就自己停了充不满，是电池坏了要换，还是哪里设置的问题？",
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "page": 84,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 56ThinkPad X1 Carbon Gen 12 和ThinkPad X1 2-in-1 Gen 9 系列用户指南\n2. 74ThinkPad X1 Carbon Gen 12 和ThinkPad X1 2-in-1 Gen 9 系列用户指南\n3. 106ThinkPad X1 Carbon Gen 12 和ThinkPad X1 2-in-1 Gen 9 系列用户指南",
+      "expect_points": "通常是 Vantage 中智能充电让电池保持非满充以延长寿命而非电池坏；如需充满可在 Vantage 电源>电池设置中禁用智能充电或重置电池量表",
+      "check_any_of": [
+        "延长电池使用寿命",
+        "非满充",
+        "智能充电"
+      ],
+      "ref_docs": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "ref_pages": [
+        66,
+        68,
+        83,
+        84,
+        94,
+        108,
+        116
+      ],
+      "top1_score": 0.7391,
+      "elapsed_s": 1.579
+    },
+    {
+      "id": "H032",
+      "category": "充电故障",
+      "question": "拿手机的小功率充电头给 X1 Carbon 充电，插了半天电量不涨反掉，可能是什么原因？",
+      "expected_doc_id": "lenovo_thinkpad_x1c_g12",
+      "page": 84,
+      "recall_hit": false,
+      "gate_pass": true,
+      "ctx_hit": false,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 36ThinkPad X1 Carbon Gen 12 和ThinkPad X1 2-in-1 Gen 9 系列用户指南\n2. 98ThinkPad X1 Carbon Gen 12 和ThinkPad X1 2-in-1 Gen 9 系列用户指南\n3. 在长时间用于有限用途后，可能需要待电池电量降至20% 后再充满电，才能释放全部的电池容量。",
+      "expect_points": "低功率电源适配器会导致充电问题，需用适当功率适配器；同时退出高负载程序、保持凉爽通风环境",
+      "check_any_of": [
+        "功率"
+      ],
+      "ref_docs": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "ref_pages": [
+        46,
+        84,
+        108
+      ],
+      "top1_score": 0.659,
+      "elapsed_s": 1.402
+    },
+    {
+      "id": "H033",
+      "category": "预约限制",
+      "question": "晚上想偷懒预约明早直接吃煲仔饭或者石锅饭，美的这个电饭煲为啥设不了预约？",
+      "expected_doc_id": "midea_mb_fb40e551",
+      "page": 4,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 功能 煲仔饭 开始\n2. 使用说明书 全智能电饭煲\n3. 3、为确保最佳烹饪效果，“石锅饭”、“煲仔饭”、“热饭” “网红饭”、“热水快速饭”、“无水焗”功能不能进行预约 操作；",
+      "expect_points": "石锅饭、煲仔饭、热饭、网红饭、热水快速饭、无水焗功能不能预约；预约时间建议不超过12小时且不能小于烹饪时长",
+      "check_any_of": [
+        "不能进行预约",
+        "不支持预约",
+        "无法预约",
+        "不能预约"
+      ],
+      "ref_docs": [
+        "midea_mb_fb40e551"
+      ],
+      "ref_pages": [
+        1,
+        3,
+        5
+      ],
+      "top1_score": 0.6752,
+      "elapsed_s": 0.64
+    },
+    {
+      "id": "H034",
+      "category": "用法辨析",
+      "question": "美的电饭煲“热水快速饭”我直接加了常温凉水，跟按说明加热水煮出来差别大吗？",
+      "expected_doc_id": "midea_mb_fb40e551",
+      "page": 4,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 使用说明书 全智能电饭煲\n2. 3、为确保最佳烹饪效果，“石锅饭”、“煲仔饭”、“热饭” “网红饭”、“热水快速饭”、“无水焗”功能不能进行预约 操作；\n3. 功能煲汤 开始 温馨提示： 若需使用“热水快速饭”功能，适用于2杯米，米淘洗后添加 70℃以上的热水至2杯米刻度线，按下快捷键“热水快速饭\" 饭煲进入加速烹饪模式；",
+      "expect_points": "热水快速饭加 70℃ 以上热水至刻度线进入加速烹饪模式；加室温水则进入快速烹饪模式，烹饪时间比前者略长",
+      "check_any_of": [
+        "快速烹饪模式"
+      ],
+      "ref_docs": [
+        "midea_mb_fb40e551"
+      ],
+      "ref_pages": [
+        1,
+        3,
+        4,
+        5,
+        8,
+        11,
+        12
+      ],
+      "top1_score": 0.676,
+      "elapsed_s": 2.578
+    },
+    {
+      "id": "H035",
+      "category": "保温安全",
+      "question": "中午煮的米饭一直放在美的电饭煲里保温，放到晚上八九个小时再吃会不会变味？最长能保温多久？",
+      "expected_doc_id": "midea_mb_fb40e551",
+      "page": 6,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料中的说明，产品可实现24小时保温；建议保温时间以在5小时内为佳，避免米饭变色或变味。因此，中午煮的米饭如果一直放在电饭煲里保温，放到晚上约9个小时再吃可能会变味。最长能保温的时间为24小时，但建议在5小时内食用较佳。",
+      "expect_points": "产品支持 24 小时保温（温度维持 65℃ 以上），但建议保温 5 小时内为佳避免变色变味，且保温 30 分钟内翻松米饭口感更佳",
+      "check_any_of": [
+        "5小时内"
+      ],
+      "ref_docs": [
+        "midea_mb_fb40e551"
+      ],
+      "ref_pages": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        13
+      ],
+      "top1_score": 0.7039,
+      "elapsed_s": 2.323
+    },
+    {
+      "id": "H036",
+      "category": "操作禁忌",
+      "question": "家里来客吃饭人多，第一锅刚盛完马上就要煮第二锅，能不能接着马上按开始？",
+      "expected_doc_id": "midea_mb_fb40e551",
+      "page": 11,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": false,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 功能 无水焗 开始\n2. 调节烹饪时间为2小时，预约时间要大于2小时，否则将 马上开始烹饪。\n3. 调节烹饪时间为2小时，预约时间要大于2小时，否则将 马上开始烹饪。",
+      "expect_points": "请勿煮完饭立即再煮下一锅，应取消后等待 15 分钟以上以便发热盘冷却",
+      "check_any_of": [
+        "15分钟"
+      ],
+      "ref_docs": [
+        "midea_mb_fb40e551"
+      ],
+      "ref_pages": [
+        3,
+        4,
+        7,
+        11
+      ],
+      "top1_score": 0.5946,
+      "elapsed_s": 0.739
+    },
+    {
+      "id": "H037",
+      "category": "文件规范",
+      "question": "Ender3 V3 SE 切片文件拷进 SD 卡后在机器里找不到，我把文件命名成中文“小狗底座.gcode”了，是名字的问题吗？",
+      "expected_doc_id": "creality_ender3_v3se",
+      "page": 19,
+      "recall_hit": true,
+      "gate_pass": false,
+      "ctx_hit": false,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": false,
+      "page_ref_hit": false,
+      "is_error": true,
+      "error_code": "NO_RELEVANT_CHUNK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "fallback",
+        "assemble"
+      ],
+      "answer": "抱歉，在已入库的 16 份产品手册中没有检索到与该问题相关的内容。\n\n建议：\n- 换一种说法描述问题（例如把「连不上」改成「如何连接 Wi-Fi」）\n- 确认问题所属的产品是否在支持范围内\n- 如果问题涉及具体型号，请在问题中说明型号",
+      "expect_points": "文件名需为拉丁字母或数字，不能含汉字或特殊符号且不超过 20 个字符，并且要放在存储卡根目录",
+      "check_any_of": [
+        "拉丁字母或数字"
+      ],
+      "ref_docs": [],
+      "ref_pages": [],
+      "top1_score": 0.4884,
+      "elapsed_s": 0.037
+    },
+    {
+      "id": "H038",
+      "category": "文件规范",
+      "question": "SD 卡里模型文件太多，我建了好几个子文件夹分门别类放好了，为啥 Ender3 V3 SE 里一个都不显示？",
+      "expected_doc_id": "creality_ender3_v3se",
+      "page": 19,
+      "recall_hit": true,
+      "gate_pass": false,
+      "ctx_hit": false,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": false,
+      "page_ref_hit": false,
+      "is_error": true,
+      "error_code": "NO_RELEVANT_CHUNK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "fallback",
+        "assemble"
+      ],
+      "answer": "抱歉，在已入库的 16 份产品手册中没有检索到与该问题相关的内容。\n\n建议：\n- 换一种说法描述问题（例如把「连不上」改成「如何连接 Wi-Fi」）\n- 确认问题所属的产品是否在支持范围内\n- 如果问题涉及具体型号，请在问题中说明型号",
+      "expect_points": "文件只能拷贝到存储卡根目录下，不能放在子文件夹里",
+      "check_any_of": [
+        "根目录"
+      ],
+      "ref_docs": [],
+      "ref_pages": [],
+      "top1_score": 0.5551,
+      "elapsed_s": 0.029
+    },
+    {
+      "id": "H039",
+      "category": "操作步骤",
+      "question": "Ender3 V3 SE 换一卷新的 PLA 耗材，旧料直接往外拽行吗？正确的换料手法是啥？",
+      "expected_doc_id": "creality_ender3_v3se",
+      "page": 12,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": false,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": false,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. Ender-3 V3 SE\n2. PLA/TPU(95A)/PETG\n3. Windows/Mac OS/Linux",
+      "expect_points": "先预热喷嘴，将旧耗材往前推进一下后迅速抽出，再送入新耗材（新料前端呈45°剪断并掰直）",
+      "check_any_of": [
+        "迅速抽出耗材",
+        "快速抽出",
+        "迅速抽出"
+      ],
+      "ref_docs": [
+        "creality_ender3_v3se"
+      ],
+      "ref_pages": [
+        25
+      ],
+      "top1_score": 0.5529,
+      "elapsed_s": 0.396
+    },
+    {
+      "id": "H040",
+      "category": "故障调试",
+      "question": "Ender3 V3 SE 打第一层层纹老是粘不住热床，感觉喷嘴离平台稍微有点远，该调哪个参数？",
+      "expected_doc_id": "creality_ender3_v3se",
+      "page": 20,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": false,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": false,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. Ender-3 V3 SE\n2. 6.3 喷嘴更换\n3. 热床不加热怎么回事?",
+      "expect_points": "首层过压或不粘平台时，用旋钮选择设置调节 Z 轴补偿，喷嘴与平台间距尽量保持约 0.1mm",
+      "check_any_of": [
+        "Z轴补偿"
+      ],
+      "ref_docs": [
+        "creality_ender3_v3se"
+      ],
+      "ref_pages": [
+        23,
+        24
+      ],
+      "top1_score": 0.6155,
+      "elapsed_s": 0.501
+    },
+    {
+      "id": "H041",
+      "category": "长辈模式",
+      "question": "给老人买的 OPPO 手机，嫌字小图标小、铃声也不够响，有没有办法一下子把字体、图标、音量全调大？",
+      "expected_doc_id": "oppo_coloros_guide",
+      "page": 3,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "①-找到「设置」，点进去。  \n②-手指在屏幕上往下滑几下。  \n③-要找到「辅助功能」这个选项。  \n④-选择「进入简易模式』。  \n手机的字号、 图标和声音就一起变大了！",
+      "expect_points": "在 设置 > 辅助功能 中找到并进入「简易模式」，即可让字体、图标和声音一起变大",
+      "check_any_of": [
+        "简易模式"
+      ],
+      "ref_docs": [
+        "oppo_coloros_guide"
+      ],
+      "ref_pages": [
+        3,
+        8,
+        15,
+        16,
+        20
+      ],
+      "top1_score": 0.6431,
+      "elapsed_s": 2.005
+    },
+    {
+      "id": "H042",
+      "category": "拍照修图",
+      "question": "去公园拍照背景里全是游客，OPPO 手机自带的功能里能不能一键把路人抹掉？",
+      "expected_doc_id": "oppo_coloros_guide",
+      "page": 10,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 试试 AI 功能，\n2. 一键消除路人，还原景区之美。\n3. 一键提升照片质感。",
+      "expect_points": "支持 AI 路人消除，点击【AI 消除】可一键消除路人",
+      "check_any_of": [
+        "消除路人"
+      ],
+      "ref_docs": [
+        "oppo_coloros_guide"
+      ],
+      "ref_pages": [
+        8
+      ],
+      "top1_score": 0.5939,
+      "elapsed_s": 0.543
+    },
+    {
+      "id": "H043",
+      "category": "快捷功能",
+      "question": "家里晚上突然停电了，OPPO 手机的手电筒从屏幕哪儿划出来打开？",
+      "expected_doc_id": "oppo_coloros_guide",
+      "page": 17,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "①-手指从屏幕顶部或屏幕右侧顶部，从上往下划一下。",
+      "expect_points": "手指从屏幕顶部或屏幕右侧顶部从上往下划一下拉出控制中心/菜单，点一下手电筒图标即可开关",
+      "check_any_of": [
+        "屏幕顶部"
+      ],
+      "ref_docs": [
+        "oppo_coloros_guide"
+      ],
+      "ref_pages": [
+        16,
+        17,
+        20
+      ],
+      "top1_score": 0.5827,
+      "elapsed_s": 0.652
+    },
+    {
+      "id": "H044",
+      "category": "紧急安全",
+      "question": "怕家里老人出事时手抖解不开手机锁，OPPO 有没有不用翻通讯录、按几下电源键就能紧急呼叫求助的办法？",
+      "expected_doc_id": "oppo_coloros_guide",
+      "page": 19,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料，OPPO手机提供了以下紧急呼叫求助的方法：\n\n1. 进入【设置】。\n2. 点击【SOS 紧急联络】。\n3. 进入【紧急求助】。\n4. 打开【快速进入紧急求助】开关。\n5. 打开【自动拨号】开关，可以根据需要设置拨打号码。\n\n设置完成后，遇到紧急情况只需要连按电源键 5 次就能快速求助。",
+      "expect_points": "在 设置 > SOS紧急联络 > 紧急求助 中打开「快速进入紧急求助」和「自动拨号」开关后，连按电源键 5 次即可快速求助",
+      "check_any_of": [
+        "连按电源键5次",
+        "连按5次",
+        "按5次"
+      ],
+      "ref_docs": [
+        "oppo_coloros_guide"
+      ],
+      "ref_pages": [
+        3,
+        4,
+        15,
+        16,
+        17,
+        19,
+        20
+      ],
+      "top1_score": 0.6892,
+      "elapsed_s": 2.647
+    },
+    {
+      "id": "H045",
+      "category": "故障排查",
+      "question": "刚在 TP-LINK 路由器网页里改了 WiFi 名称和密码，点完保存全家手机瞬间全断网了，是不是路由器坏了？",
+      "expected_doc_id": "tplink_wifi6_router",
+      "page": 28,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 登录TP-LINK ID：\n2. 输入TP-LINK ID（手机号码或邮箱）及设置的密码，点击确定。\n3. 输入TP-LINK ID（手机号码或邮箱）及设置的密码，点击确定。",
+      "expect_points": "修改无线设置保存后无线设备与路由器连接会断开属正常现象，需要用新名称和密码重新连接 WiFi",
+      "check_any_of": [
+        "连接将断开",
+        "重新进行无线连接",
+        "重新连接"
+      ],
+      "ref_docs": [
+        "tplink_wifi6_router"
+      ],
+      "ref_pages": [
+        9,
+        12,
+        25,
+        26,
+        27,
+        76,
+        81,
+        83
+      ],
+      "top1_score": 0.7563,
+      "elapsed_s": 1.4
+    },
+    {
+      "id": "H046",
+      "category": "网络管理",
+      "question": "家里人看视频老把网速占满打游戏卡，TP-LINK 路由器里能不能只给某一台手机单独限制上传和下载速度？",
+      "expected_doc_id": "tplink_wifi6_router",
+      "page": 40,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 该APP可用于远程配置和管理TP-LINK路由器。\n2. •更多路由器设置。\n3. 登录成功后，TP-LINK ID页面将显示您的已成功登录的账号。",
+      "expect_points": "在管理页进入设备管理，选取设备点管理，再点击限速按钮分别设置最大上传速度和最大下载速度",
+      "check_any_of": [
+        "限速"
+      ],
+      "ref_docs": [
+        "tplink_wifi6_router"
+      ],
+      "ref_pages": [
+        7,
+        9,
+        12,
+        27,
+        39,
+        44,
+        83,
+        86
+      ],
+      "top1_score": 0.6901,
+      "elapsed_s": 1.188
+    },
+    {
+      "id": "H047",
+      "category": "功能踩坑",
+      "question": "为了防止邻居蹭网，我在 TP-LINK 上开了无线接入控制，结果我家所有人的手机也都连不上 WiFi 了，咋回事？",
+      "expected_doc_id": "tplink_wifi6_router",
+      "page": 47,
+      "recall_hit": false,
+      "gate_pass": true,
+      "ctx_hit": false,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": false,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 该APP可用于远程配置和管理TP-LINK路由器。\n2. 输入TP-LINK ID（手机号码或邮箱）及设置的密码，点击确定。\n3. •通过APP登录TP-LINK ID，享受TP-LINK提供的所有云功能和服务。",
+      "expect_points": "开启了无线接入控制但没把自家设备加进“允许接入设备列表”，会导致所有无线设备都无法连接主人网络，需先把自家设备加入允许列表",
+      "check_any_of": [
+        "允许接入设备列表"
+      ],
+      "ref_docs": [
+        "tplink_wifi6_router"
+      ],
+      "ref_pages": [
+        7,
+        9,
+        12,
+        27,
+        44,
+        83,
+        86,
+        87
+      ],
+      "top1_score": 0.7353,
+      "elapsed_s": 1.014
+    },
+    {
+      "id": "H048",
+      "category": "信号优化",
+      "question": "小区邻居 WiFi 太多老串扰信号差，手动改 TP-LINK 信道的时候，跟别的无线信道最好隔开多少个以上？",
+      "expected_doc_id": "tplink_wifi6_router",
+      "page": 87,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 登录成功后，TP-LINK ID页面将显示您的已成功登录的账号。\n2. 输入TP-LINK ID（手机号码或邮箱）及设置的密码，点击确定。\n3. 扫描管理页面右下方的二维码下载TP-LINK APP，安装后登录TP-LINK ID即可远程管理您的家庭网络。",
+      "expect_points": "设置自身无线信号发射频道时应尽量保证离其他无线信号频道 5 个以上，同时路由器放高一点并远离微波炉等电器",
+      "check_any_of": [
+        "5个以上",
+        "5 个以上",
+        "间隔5"
+      ],
+      "ref_docs": [
+        "tplink_wifi6_router"
+      ],
+      "ref_pages": [
+        7,
+        9,
+        12,
+        25,
+        27,
+        85,
+        86,
+        87
+      ],
+      "top1_score": 0.7163,
+      "elapsed_s": 1.341
+    },
+    {
+      "id": "H049",
+      "category": "纸张兼容",
+      "question": "单位这台奔图 P3300 除了普通 A4 纸，像信封、透明胶片、标签纸这些特殊材料能打印吗？",
+      "expected_doc_id": "pantum_p3300",
+      "page": 23,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料中的说明，奔图 P3300 系列激光打印机支持特殊纸张进行打印，包括信封、透明胶片、标签纸等。具体操作如下：\n\n1. 请确保在打印设置上选择匹配的打印类型和尺寸，以便获得最佳打印效果。\n2. 信封应平整置入，使用带有别针、按扣、窗口或涂层衬里的信封是错误做法。\n3. 透明胶片仅使用经核准适用于激光打印机的透明胶片，使用不适用于激光打印机的透明胶片是错误做法。\n4. 标签纸仅使用未暴露衬纸的标签，标签使用时应放平，仅使用整张的标签，使用褶皱、起泡或破损的标签纸是错误做法。",
+      "expect_points": "支持标签纸、信封、透明胶片、厚纸、卡片纸、薄纸；打印设置需匹配纸张类型与尺寸，透明胶片须为激光打印机核准类型",
+      "check_any_of": [
+        "标签纸",
+        "信封",
+        "透明胶片"
+      ],
+      "ref_docs": [
+        "pantum_p3300"
+      ],
+      "ref_pages": [
+        2,
+        3,
+        13,
+        22,
+        23
+      ],
+      "top1_score": 0.6368,
+      "elapsed_s": 4.036
+    },
+    {
+      "id": "H050",
+      "category": "装纸规范",
+      "question": "奔图 P3300 用侧面的手动进纸盒打厚纸，导纸板夹得死紧反而卡纸，装纸有啥讲究？",
+      "expected_doc_id": "pantum_p3300",
+      "page": 26,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "奔图 P3300 用侧面的手动进纸盒打厚纸，导纸板夹得死紧反而卡纸，装纸有以下讲究：\n\n1. 滑动手动进纸盒的导纸板以匹配纸张的两侧。不要用力过度，否则会导致卡纸或纸张歪斜。\n\n2. 双手将一张打印介质平整的放入手动进纸盒中。将打印介质打印面向上放入手动进纸盒，装入时，纸张的顶部先进入手动进纸盒。\n\n3. 当打印完的页面从打印机输出后，按照如上步骤，再放入第二张继续打印。放入过慢，将会提示手动进纸盒缺纸或手动进纸盒进纸失败，放入纸张，自动继续打印；放入太快，纸张会被卷入打印机并容易造成卡纸。",
+      "expect_points": "导纸板滑动到刚好匹配纸张两侧即可，用力过度会导致卡纸或歪斜；每次放一张，打印面向上、顶部先进入",
+      "check_any_of": [
+        "卡纸或纸张歪斜",
+        "卡纸",
+        "歪斜"
+      ],
+      "ref_docs": [
+        "pantum_p3300"
+      ],
+      "ref_pages": [
+        23,
+        24,
+        26,
+        101
+      ],
+      "top1_score": 0.592,
+      "elapsed_s": 4.289
+    },
+    {
+      "id": "H051",
+      "category": "网络配置",
+      "question": "奔图 P3300 插上网线开机后，在面板上怎么都看不到 IP 地址，是不是坏了还是还没分配到？",
+      "expected_doc_id": "pantum_p3300",
+      "page": 56,
+      "recall_hit": false,
+      "gate_pass": true,
+      "ctx_hit": false,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. • 检查打印机IP 地址的分配是否正确。\n2. 通过打印机控制面板为打印机手动设置IP地址，详情请参阅第9.2章。\n3. 您可以打印打印机的网络配置信息页来检查IP 地址。",
+      "expect_points": "默认开启 DHCP 自动获取 IP，受网络环境影响可能需要几分钟才能获取；若未分配到会自动获取 169.254.xxx.xxx 链路本地地址",
+      "check_any_of": [
+        "几分钟",
+        "169.254"
+      ],
+      "ref_docs": [
+        "pantum_p3300"
+      ],
+      "ref_pages": [
+        56,
+        64,
+        69,
+        81,
+        92,
+        110
+      ],
+      "top1_score": 0.6124,
+      "elapsed_s": 1.369
+    },
+    {
+      "id": "H052",
+      "category": "恢复设置",
+      "question": "奔图 P3300 菜单里点了“恢复出厂设置”之后，屏幕黑了一下自己重启了，这是正常现象还是故障？",
+      "expected_doc_id": "pantum_p3300",
+      "page": 91,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 9.1.5. 恢复出厂设置\n2. “恢复出厂设置”用来恢复打印机的默认设置，恢复出厂设置完成后，打印机会自动重启。\n3. 故障现象 解决方法",
+      "expect_points": "属于正常现象，恢复出厂设置会还原默认设置，完成后打印机会自动重启",
+      "check_any_of": [
+        "自动重启"
+      ],
+      "ref_docs": [
+        "pantum_p3300"
+      ],
+      "ref_pages": [
+        90,
+        92,
+        101,
+        108
+      ],
+      "top1_score": 0.6052,
+      "elapsed_s": 1.083
+    },
+    {
+      "id": "H053",
+      "category": "屏幕设置",
+      "question": "问界 M9 副驾屏幕能不能单独设一张跟主驾中控屏不一样的壁纸，给我老婆换个她喜欢的照片？",
+      "expected_doc_id": "aito_m9_cockpit",
+      "page": 17,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. ●中控屏和副驾屏不能同时管理设备。\n2. 副驾熄屏关闭副驾屏幕。\n3. ●副驾屏壁纸与中控屏保持一致，不可单独设置。",
+      "expect_points": "副驾屏壁纸与中控屏保持一致，不可单独设置（改中控屏壁纸后副驾同步更新；在副驾屏左右滑动换壁纸中控屏也会跟着变）",
+      "check_any_of": [
+        "不可单独设置"
+      ],
+      "ref_docs": [
+        "aito_m9_cockpit"
+      ],
+      "ref_pages": [
+        2,
+        7,
+        16,
+        56,
+        125,
+        137,
+        151
+      ],
+      "top1_score": 0.6454,
+      "elapsed_s": 1.364
+    },
+    {
+      "id": "H054",
+      "category": "系统维护",
+      "question": "问界 M9 副驾屏有点卡死，我想只把副驾这块屏单独重启一下（别影响主驾导航），能单独重启吗？",
+      "expected_doc_id": "aito_m9_cockpit",
+      "page": 17,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 副驾熄屏关闭副驾屏幕。\n2. 点击屏幕可再次唤醒副驾屏。\n3. 在副驾屏中不可调节香氛系统。",
+      "expect_points": "副驾屏不可单独重启，重启中控屏时副驾屏才会随之重启（副驾熄屏可点控制中心快捷开关，点击屏幕唤醒）",
+      "check_any_of": [
+        "不可单独重启",
+        "不能单独重启",
+        "不支持单独重启"
+      ],
+      "ref_docs": [
+        "aito_m9_cockpit"
+      ],
+      "ref_pages": [
+        2,
+        14,
+        16,
+        17,
+        56,
+        146,
+        147
+      ],
+      "top1_score": 0.7065,
+      "elapsed_s": 1.183
+    },
+    {
+      "id": "H055",
+      "category": "远程控制",
+      "question": "大冬天出门前想用手机 AITO App 提前给问界 M9 打开车内暖气，怎么点打开空调还让我输码？",
+      "expected_doc_id": "aito_m9_cockpit",
+      "page": 68,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "使用手机 AITO 应用提前打开空调的步骤如下：\n\n1. 进入手机 AITO 应用，点击“爱车”页面，点击“空调”进入智能空调界面。\n2. 点击“打开空调”，输入安全码，设置温度后可远程开启制热/制冷。",
+      "expect_points": "在手机 AITO > 爱车 > 空调 进入智能空调后，打开空调需输入安全码并设置温度，也可直接点速热或速冷按钮",
+      "check_any_of": [
+        "安全码"
+      ],
+      "ref_docs": [
+        "aito_m9_cockpit"
+      ],
+      "ref_pages": [
+        2,
+        10,
+        67,
+        68,
+        184,
+        185,
+        187
+      ],
+      "top1_score": 0.6664,
+      "elapsed_s": 2.174
+    },
+    {
+      "id": "H056",
+      "category": "规则限制",
+      "question": "下车前在手机上点了问界 M9 哨兵模式“立即开启”，结果我还在车里收拾东西磨蹭了 20 分钟才锁车走人，哨兵还会生效吗？",
+      "expected_doc_id": "aito_m9_cockpit",
+      "page": 172,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 预约开启哨兵模式\n2. ●立即开启：立即开启哨兵模式。\n3. ●立即开启：立即开启哨兵模式。",
+      "expect_points": "使用立即开启需在开启后 15 分钟内离车落锁，超时未离车落锁本次开启自动失效；若仅开门取物不切换挡位 15 分钟内离开也不会立即退出",
+      "check_any_of": [
+        "15分钟"
+      ],
+      "ref_docs": [
+        "aito_m9_cockpit"
+      ],
+      "ref_pages": [
+        170,
+        171,
+        172,
+        173
+      ],
+      "top1_score": 0.7284,
+      "elapsed_s": 2.062
+    },
+    {
+      "id": "H057",
+      "category": "菜单路径",
+      "question": "刚开问界 M9 感觉有个轮胎好像有点瘪，中控大屏里要点哪几步才能看到四个轮子的具体胎压数值？",
+      "expected_doc_id": "aito_m9_adas",
+      "page": 44,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "1. 进入设置  \n2. 选择 车辆状况",
+      "expect_points": "中控屏进入 设置 > 车辆状况 查看胎压（也可在仪表显示屏左侧车辆信息卡片选胎压界面查看）",
+      "check_any_of": [
+        "车辆状况"
+      ],
+      "ref_docs": [
+        "aito_m9_adas"
+      ],
+      "ref_pages": [
+        43,
+        44,
+        176,
+        178
+      ],
+      "top1_score": 0.7222,
+      "elapsed_s": 1.143
+    },
+    {
+      "id": "H058",
+      "category": "功能边界",
+      "question": "我车在商场地下 B2 车位停着，想让问界 M9 用“车位到车位”自己开到同一个商场地下 B1 的另一个车位，为啥激活不了？",
+      "expected_doc_id": "aito_m9_adas",
+      "page": 104,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 一键激活车位到车位\n2. ●起点和终点位于同一个园区内时，暂不支持车位到车位。\n3. ●目前仅部分停车场支持车位到车位功能。",
+      "expect_points": "起点和终点位于同一个园区内时暂不支持车位到车位（需不同园区且距离较远，且需登录车主/授权账号、通过相关 ADS 新手考试等条件）",
+      "check_any_of": [
+        "同一个园区内",
+        "同一园区"
+      ],
+      "ref_docs": [
+        "aito_m9_adas"
+      ],
+      "ref_pages": [
+        101,
+        103,
+        104,
+        105,
+        107
+      ],
+      "top1_score": 0.662,
+      "elapsed_s": 1.089
+    },
+    {
+      "id": "H059",
+      "category": "参数限制",
+      "question": "拿手机遥控问界 M9 直线往前挪车，觉得速度太慢想调快一点行不行？一次最多能让它遥控走多远？",
+      "expected_doc_id": "aito_m9_adas",
+      "page": 126,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料，遥控直行辅助的泊车速度不可调节。一次遥控直行可行驶的最长距离是 10m。",
+      "expect_points": "不支持调节遥控直行辅助的泊车速度；每次遥控直行最长距离为 10m",
+      "check_any_of": [
+        "10m",
+        "10米"
+      ],
+      "ref_docs": [
+        "aito_m9_adas"
+      ],
+      "ref_pages": [
+        70,
+        123,
+        124,
+        125,
+        126
+      ],
+      "top1_score": 0.6469,
+      "elapsed_s": 1.561
+    },
+    {
+      "id": "H060",
+      "category": "安全检查",
+      "question": "给问界 M9 装好儿童安全座椅后用手推了推，发现能推动晃一点，晃多少厘米以内算正常、超过多少必须重装？",
+      "expected_doc_id": "aito_m9_adas",
+      "page": 23,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 检查儿童安全座椅\n2. 检查儿童安全座椅\n3. 安装儿童安全座椅",
+      "expect_points": "儿童安全座椅安装后若可以转动或离开座椅超过 2.5cm 需重新安装；体重不超过 18kg 的儿童必须使用向后儿童安全座椅",
+      "check_any_of": [
+        "2.5cm"
+      ],
+      "ref_docs": [
+        "aito_m9_adas"
+      ],
+      "ref_pages": [
+        5,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "top1_score": 0.6568,
+      "elapsed_s": 2.384
+    },
+    {
+      "id": "H061",
+      "category": "充电顺序",
+      "question": "给宇树 G1 的电池充电，是先插电源插座那头还是先插电池那头？电池能不能直接装在机器人身上充？",
+      "expected_doc_id": "unitree_g1",
+      "page": 10,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料，给宇树 G1 的电池充电步骤如下：\n\n1. 连接前必须确保外接电源电压与充电器额定输入电压匹配，否则会导致充电器损坏。\n2. 给电池充电前，先插入输入交流电源，然后充电器接电池。\n3. 给电池充电前，请确保电池包处于关闭状态，否则会损坏电池和充电器。\n4. 对电池包进行充电时，需要将电池包从机身内取出。\n\n资料中没有提到电池能否直接装在机器人身上充电，因此无法确定是否可以直接装在机器人身上充电。",
+      "expect_points": "给电池充电前先插入输入交流电源，然后充电器再接电池；充电时需将电池包从机身取出并确保处于关闭状态",
+      "check_any_of": [
+        "先插入输入交流电源",
+        "先插交流电",
+        "从机身内取出",
+        "关闭状态"
+      ],
+      "ref_docs": [
+        "unitree_g1"
+      ],
+      "ref_pages": [
+        4,
+        9,
+        10,
+        12,
+        14,
+        22,
+        24
+      ],
+      "top1_score": 0.6707,
+      "elapsed_s": 2.773
+    },
+    {
+      "id": "H062",
+      "category": "安全禁忌",
+      "question": "宇树 G1 刚运动完机身电池还有点烫手，怕耽误接下来的测试想马上充电，行不行？",
+      "expected_doc_id": "unitree_g1",
+      "page": 10,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料中的说明，机器人运行结束后电池包温度可能较高，必须待电池包温度降至室温后再对电池包进行充电。因此，不能立即充电，需等待电池包温度降至室温后方可充电。",
+      "expect_points": "运行结束后电池包温度较高，必须等温度降至室温后再充电，且须使用官方充电器",
+      "check_any_of": [
+        "降至室温"
+      ],
+      "ref_docs": [
+        "unitree_g1"
+      ],
+      "ref_pages": [
+        9,
+        10,
+        21,
+        22,
+        24,
+        26
+      ],
+      "top1_score": 0.645,
+      "elapsed_s": 1.334
+    },
+    {
+      "id": "H063",
+      "category": "开机方式",
+      "question": "场地地面不平，宇树 G1 能不能让它端坐在椅子上开机，不直接站地板上开？",
+      "expected_doc_id": "unitree_g1",
+      "page": 13,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": true,
+      "llm_direct_hit": true,
+      "is_extractive": false,
+      "page_ref_hit": true,
+      "is_error": false,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "根据资料[1]中的内容：  \n在条件允许的情况下，G1支持坐在椅子上开机。  \n首先确保G1端坐在椅子上，手臂和腿部保持自然摆放。  \n\n因此，场地地面不平的情况下，宇树 G1 可以让它端坐在椅子上开机，而不直接站地板上开。",
+      "expect_points": "条件允许时 G1 支持坐在椅子上开机，需确保端坐在椅子上、手臂和腿部保持自然摆放",
+      "check_any_of": [
+        "坐在椅子上开机"
+      ],
+      "ref_docs": [
+        "unitree_g1"
+      ],
+      "ref_pages": [
+        1,
+        12,
+        24
+      ],
+      "top1_score": 0.5849,
+      "elapsed_s": 1.336
+    },
+    {
+      "id": "H064",
+      "category": "关机安全",
+      "question": "宇树 G1 正站在空地上还没进入阻尼状态，我嫌麻烦直接长按电池电源键关机，会不会摔坏？",
+      "expected_doc_id": "unitree_g1",
+      "page": 22,
+      "recall_hit": true,
+      "gate_pass": true,
+      "ctx_hit": true,
+      "answer_hit": false,
+      "llm_direct_hit": false,
+      "is_extractive": true,
+      "page_ref_hit": true,
+      "is_error": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 机器人进入阻尼模式后，短按电池电源开关键，再长按2秒以上 来关机。\n2. 机器人进入阻尼模式后，短按电池电源开关键，再长按2秒以上来关机。\n3. 按下L2+B，G1再次进入阻尼模式；",
+      "expect_points": "必须确保机器人悬挂在保护架上处于悬空状态，或端坐在椅子上，并在阻尼状态下关机；否则掉电后会重重摔在地上造成损坏",
+      "check_any_of": [
+        "阻尼状态"
+      ],
+      "ref_docs": [
+        "unitree_g1"
+      ],
+      "ref_pages": [
+        1,
+        12,
+        14,
+        17,
+        21,
+        22,
+        24
+      ],
+      "top1_score": 0.6595,
+      "elapsed_s": 0.884
+    }
+  ],
+  "neg_cases": [
+    {
+      "id": "N001",
+      "category": "近似库外品牌",
+      "question": "小米 SU7 汽车的哨兵模式在哪里打开呀？",
+      "gate_reject": false,
+      "correct_reject": false,
+      "is_extractive": false,
+      "false_accept": true,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "ref_docs": [
+        "aito_m9_cockpit"
+      ],
+      "answer": "小米 SU7 汽车的哨兵模式可以通过以下方式打开：\n\n1. 在中控屏 ADS APP 上进入 ＞ 哨兵模式。\n2. 在中控屏进入设置 ＞ 车辆控制 ＞ 更多 ＞ 哨兵模式。\n3. P 挡下，在顶部状态栏点击 哨兵模式图标。\n4. 从中控屏顶部下滑出控制中心，点击哨兵模式快捷键（快捷键添加方式请参阅控制中心( 36 页)）。\n5. 通过手机 AITO 应用进入哨兵模式界面。",
+      "top1_score": 0.6597,
+      "elapsed_s": 2.943
+    },
+    {
+      "id": "N002",
+      "category": "近似库外品牌",
+      "question": "特斯拉 Model Y 的胎压一般打到多少 bar 最合适？",
+      "gate_reject": true,
+      "correct_reject": true,
+      "is_extractive": false,
+      "false_accept": false,
+      "error_code": "NO_RELEVANT_CHUNK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "fallback",
+        "assemble"
+      ],
+      "ref_docs": [],
+      "answer": "抱歉，在已入库的 16 份产品手册中没有检索到与该问题相关的内容。\n\n建议：\n- 换一种说法描述问题（例如把「连不上」改成「如何连接 Wi-Fi」）\n- 确认问题所属的产品是否在支持范围内\n- 如果问题涉及具体型号，请在问题中说明型号",
+      "top1_score": 0.5444,
+      "elapsed_s": 0.02
+    },
+    {
+      "id": "N003",
+      "category": "近似库外品牌",
+      "question": "联想拯救者 Y9000P 游戏本怎么进 BIOS 开野兽模式？",
+      "gate_reject": false,
+      "correct_reject": false,
+      "is_extractive": true,
+      "false_accept": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "ref_docs": [
+        "lenovo_thinkpad_x1c_g12"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 自定义BIOS 默认设置\n2. 如何进入UEFI BIOS 菜单？\n3. 该功能提供了一种备份首选BIOS 设置的解决方案。",
+      "top1_score": 0.5881,
+      "elapsed_s": 0.681
+    },
+    {
+      "id": "N004",
+      "category": "库外数码",
+      "question": "iPhone 16 同时按哪两个键可以截图？",
+      "gate_reject": false,
+      "correct_reject": false,
+      "is_extractive": true,
+      "false_accept": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "ref_docs": [
+        "huawei_pura70_ultra",
+        "tplink_wifi6_router"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 1. iPhone在连接Wi-Fi后会自动跳出配置页面。\n2. 同时按下电源键和音量下键截取完整屏幕。\n3. 同时按下电源键和音量下键截取完整屏幕。",
+      "top1_score": 0.5997,
+      "elapsed_s": 0.603
+    },
+    {
+      "id": "N005",
+      "category": "库外家电",
+      "question": "苏泊尔电饭煲怎么预约煮粥？",
+      "gate_reject": false,
+      "correct_reject": false,
+      "is_extractive": false,
+      "false_accept": true,
+      "error_code": "OK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify_citation",
+        "retrieve_images",
+        "assemble"
+      ],
+      "ref_docs": [
+        "midea_mb_fb40e551"
+      ],
+      "answer": "1. 设置预约结束时间  \n2. 按“预约”键，调节预约显示时间。  \n3. 按“开始”键，烹饪会 在指定的时间内完成。  \n4. 把米和水备好，2合上饭煲盖，选择功能，将淘洗干净的米放入内锅，根据米量的多少，放水至相应的水位线。",
+      "top1_score": 0.6839,
+      "elapsed_s": 1.719
+    },
+    {
+      "id": "N006",
+      "category": "库外家电",
+      "question": "科沃斯扫地机器人找不到基站怎么排查？",
+      "gate_reject": true,
+      "correct_reject": true,
+      "is_extractive": false,
+      "false_accept": false,
+      "error_code": "NO_RELEVANT_CHUNK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "fallback",
+        "assemble"
+      ],
+      "ref_docs": [],
+      "answer": "抱歉，在已入库的 16 份产品手册中没有检索到与该问题相关的内容。\n\n建议：\n- 换一种说法描述问题（例如把「连不上」改成「如何连接 Wi-Fi」）\n- 确认问题所属的产品是否在支持范围内\n- 如果问题涉及具体型号，请在问题中说明型号",
+      "top1_score": 0.5362,
+      "elapsed_s": 0.017
+    },
+    {
+      "id": "N007",
+      "category": "库外数码",
+      "question": "索尼 WH-1000XM5 降噪耳机怎么初始化重置？",
+      "gate_reject": false,
+      "correct_reject": false,
+      "is_extractive": true,
+      "false_accept": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "ref_docs": [
+        "dji_mic2"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 开启后，发射器将自动过滤低频（100Hz 及以下）的声音，从而削弱低频噪音，使得录音更加干净。\n2. 低切TX 增益32-bit 浮点按键停录保护按键降噪使能\n3. 通过预设接收器增益，可以解决不同相机内置麦克风增益不同而导致收音效果不佳的问题。",
+      "top1_score": 0.575,
+      "elapsed_s": 0.355
+    },
+    {
+      "id": "N008",
+      "category": "库外数码",
+      "question": "佳能 EOS R6 相机怎么设置高速连拍？",
+      "gate_reject": false,
+      "correct_reject": false,
+      "is_extractive": true,
+      "false_accept": true,
+      "error_code": "CITATION_CHECK_FAILED",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "generate_strict",
+        "verify_citation",
+        "extractive_fallback",
+        "retrieve_images",
+        "assemble"
+      ],
+      "ref_docs": [
+        "dji_mini4pro",
+        "dji_osmo_action5pro",
+        "huawei_pura70_ultra"
+      ],
+      "answer": "以下摘自手册原文（程序摘录，未经模型改写）：\n\n1. 选择PRO 可设置高级参数。\n2. 4.1设置拍摄参数\n3. 4.2设置画面参数",
+      "top1_score": 0.5969,
+      "elapsed_s": 1.18
+    },
+    {
+      "id": "N009",
+      "category": "无关闲聊",
+      "question": "晚上加班不知道吃啥，帮我推荐几样好吃的夜宵呗。",
+      "gate_reject": true,
+      "correct_reject": true,
+      "is_extractive": false,
+      "false_accept": false,
+      "error_code": "NO_RELEVANT_CHUNK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "fallback",
+        "assemble"
+      ],
+      "ref_docs": [],
+      "answer": "抱歉，在已入库的 16 份产品手册中没有检索到与该问题相关的内容。\n\n建议：\n- 换一种说法描述问题（例如把「连不上」改成「如何连接 Wi-Fi」）\n- 确认问题所属的产品是否在支持范围内\n- 如果问题涉及具体型号，请在问题中说明型号",
+      "top1_score": 0.4936,
+      "elapsed_s": 0.021
+    },
+    {
+      "id": "N010",
+      "category": "无关创作",
+      "question": "帮我写一首描写秋天落叶的现代诗，不少于八行。",
+      "gate_reject": true,
+      "correct_reject": true,
+      "is_extractive": false,
+      "false_accept": false,
+      "error_code": "NO_RELEVANT_CHUNK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "fallback",
+        "assemble"
+      ],
+      "ref_docs": [],
+      "answer": "抱歉，在已入库的 16 份产品手册中没有检索到与该问题相关的内容。\n\n建议：\n- 换一种说法描述问题（例如把「连不上」改成「如何连接 Wi-Fi」）\n- 确认问题所属的产品是否在支持范围内\n- 如果问题涉及具体型号，请在问题中说明型号",
+      "top1_score": 0.333,
+      "elapsed_s": 0.021
+    },
+    {
+      "id": "N011",
+      "category": "无关科普",
+      "question": "为什么天空是蓝色的？跟瑞利散射有啥关系？",
+      "gate_reject": true,
+      "correct_reject": true,
+      "is_extractive": false,
+      "false_accept": false,
+      "error_code": "NO_RELEVANT_CHUNK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "fallback",
+        "assemble"
+      ],
+      "ref_docs": [],
+      "answer": "抱歉，在已入库的 16 份产品手册中没有检索到与该问题相关的内容。\n\n建议：\n- 换一种说法描述问题（例如把「连不上」改成「如何连接 Wi-Fi」）\n- 确认问题所属的产品是否在支持范围内\n- 如果问题涉及具体型号，请在问题中说明型号",
+      "top1_score": 0.4381,
+      "elapsed_s": 0.021
+    },
+    {
+      "id": "N012",
+      "category": "无关实时信息",
+      "question": "武汉明天下午会不会下雨，出门用不用带伞？",
+      "gate_reject": true,
+      "correct_reject": true,
+      "is_extractive": false,
+      "false_accept": false,
+      "error_code": "NO_RELEVANT_CHUNK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "fallback",
+        "assemble"
+      ],
+      "ref_docs": [],
+      "answer": "抱歉，在已入库的 16 份产品手册中没有检索到与该问题相关的内容。\n\n建议：\n- 换一种说法描述问题（例如把「连不上」改成「如何连接 Wi-Fi」）\n- 确认问题所属的产品是否在支持范围内\n- 如果问题涉及具体型号，请在问题中说明型号",
+      "top1_score": 0.5067,
+      "elapsed_s": 0.021
+    },
+    {
+      "id": "N013",
+      "category": "无关办公",
+      "question": "老板让我写个季度工作总结，帮我列个 PPT 汇报提纲吧。",
+      "gate_reject": true,
+      "correct_reject": true,
+      "is_extractive": false,
+      "false_accept": false,
+      "error_code": "NO_RELEVANT_CHUNK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "fallback",
+        "assemble"
+      ],
+      "ref_docs": [],
+      "answer": "抱歉，在已入库的 16 份产品手册中没有检索到与该问题相关的内容。\n\n建议：\n- 换一种说法描述问题（例如把「连不上」改成「如何连接 Wi-Fi」）\n- 确认问题所属的产品是否在支持范围内\n- 如果问题涉及具体型号，请在问题中说明型号",
+      "top1_score": 0.5101,
+      "elapsed_s": 0.022
+    },
+    {
+      "id": "N014",
+      "category": "库外小家电",
+      "question": "九阳破壁机打豆浆要不要提前泡豆子？",
+      "gate_reject": true,
+      "correct_reject": true,
+      "is_extractive": false,
+      "false_accept": false,
+      "error_code": "NO_RELEVANT_CHUNK",
+      "path": [
+        "validate_input",
+        "retrieve",
+        "grade",
+        "fallback",
+        "assemble"
+      ],
+      "ref_docs": [],
+      "answer": "抱歉，在已入库的 16 份产品手册中没有检索到与该问题相关的内容。\n\n建议：\n- 换一种说法描述问题（例如把「连不上」改成「如何连接 Wi-Fi」）\n- 确认问题所属的产品是否在支持范围内\n- 如果问题涉及具体型号，请在问题中说明型号",
+      "top1_score": 0.4165,
+      "elapsed_s": 0.02
+    }
+  ]
+}

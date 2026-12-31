@@ -258,8 +258,8 @@ def load_llm(model_path: str | None = None, allow_mock: bool = True,
              model_name: str | None = None) -> LLMBase:
     """按配置加载本地模型。
 
-    优先级：显式路径 > 环境变量 AGENT_MODEL > configs/agent.json 的 model.default
-            > MockLLM。
+    优先级：model_path 参数 > model_name 参数 > 环境变量 AGENT_MODEL
+            > configs/agent.json 的 model.default > MockLLM。
     【修复】原实现按字母序扫描会误选 MiniMind2（M<Q），与用户选定 Qwen3 冲突。
     """
     from ..agent.config import load_config

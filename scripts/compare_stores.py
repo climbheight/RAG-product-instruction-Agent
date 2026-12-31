@@ -4,7 +4,7 @@
 1. 结构统计直接读取该库 Chroma collection 真实 ids/documents/metadatas，并与本库 source_root/chunks.jsonl 核对一致性；
    父块数按 DualIndex.get_parents 同一查找顺序读取本地父块索引（v1 读到 data/extracted 的 1318 个真实父块，不再误报 0）。
 2. BGE token 数按 vectorstore.build 的真实嵌入文本 strip_fig_marks(doc).strip() 编码统计（另附含 marker 存储原文对照）。
-3. 检索直接调用生产 search_with_trace（hybrid、pool、rrf_k 取 configs/agent.json 真实配置）；
+3. 检索直接调用生产 search_with_trace（hybrid、fusion、vector_weight、pool、rrf_k 取 configs/agent.json 真实配置）；
    门控直接对齐 graph._grade：score >= min_chunk_score 或 lexical_coverage >= min_lexical_coverage，
    且通过块数 >= min_chunks。
 4. 证据命中同时给出两套口径，绝不混为一谈：
@@ -511,6 +511,8 @@ def eval_retrieval(idx, cfg, agent: ManualAgent, by_doc_norm: dict[str, list[tup
     hybrid_on = bool(getattr(cfg.flags, "enable_hybrid_retrieval", True))
     pool = int(getattr(th, "hybrid_pool", 20))
     rrf_k = int(getattr(th, "rrf_k", 60))
+    fusion = getattr(th, "hybrid_fusion", "score")
+    vweight = float(getattr(th, "hybrid_vector_weight", 0.5))
     k_default = int(getattr(th, "top_k_chunks", 8))
     min_cos = th.min_chunk_score
     min_lex = th.min_lexical_coverage
@@ -532,7 +534,8 @@ def eval_retrieval(idx, cfg, agent: ManualAgent, by_doc_norm: dict[str, list[tup
         anchors = set(anchor_indices_for_case(c, by_doc_norm, all_doc_ids))
         df = c.get("doc_filter") or ([c["expected_doc_id"]] if c.get("expected_doc_id") else None)
         vhits, _ = search_with_trace(idx, q, K_MAX, df, hybrid=False, pool=pool, rrf_k=rrf_k)
-        hhits, _ = search_with_trace(idx, q, K_MAX, df, hybrid=hybrid_on, pool=pool, rrf_k=rrf_k)
+        hhits, _ = search_with_trace(idx, q, K_MAX, df, hybrid=hybrid_on, pool=pool, rrf_k=rrf_k,
+                                     fusion=fusion, vector_weight=vweight)
         v_ids = [h["chunk_id"] for h in vhits]
         h_ids = [h["chunk_id"] for h in hhits]
         vr, hr = {}, {}
@@ -582,7 +585,8 @@ def eval_retrieval(idx, cfg, agent: ManualAgent, by_doc_norm: dict[str, list[tup
         q = c["question"].strip()
         df = c.get("doc_filter") or None
         anchors = set(anchor_indices_for_case(c, by_doc_norm, all_doc_ids))
-        hits, _ = search_with_trace(idx, q, k_default, df, hybrid=hybrid_on, pool=pool, rrf_k=rrf_k)
+        hits, _ = search_with_trace(idx, q, k_default, df, hybrid=hybrid_on, pool=pool, rrf_k=rrf_k,
+                                    fusion=fusion, vector_weight=vweight)
         hit_ids = [h["chunk_id"] for h in hits]
         good = [h for h in hits[:k_default] if passes_gate(h, th)]
         gate_pass = len(good) >= th.min_chunks
@@ -627,13 +631,8 @@ def eval_retrieval(idx, cfg, agent: ManualAgent, by_doc_norm: dict[str, list[tup
             "topk_texts": [h.get("text") or "" for h in hits[:k_default]],
         })
     ex_summary = {
-        "gate_rule": f"len(good)>=min_chunks({th.min_chunks})，其中 good 满足 cos>={min_cos} 或 lex_cov>={min_lex}；检索 hybrid={hybrid_on} top_k={k_default} pool={pool} rrf_k={rrf_k}",
+        "gate_rule": f"len(good)>=min_chunks({th.min_chunks})，其中 good 满足 cos>={min_cos} 或 lex_cov>={min_lex}；检索 hybrid={hybrid_on} fusion={fusion} vector_weight={vweight} top_k={k_default} pool={pool} rrf_k={rrf_k}",
         "pos": summarize_pos_rows(pos_rows, provenance),
-        "verified_anchor_examples": [
-            {"id": r["id"], "mode": r["bench_mode"], "verified_phrases": r["verified_phrases"],
-             "cleaned_details": r["cleaned_details"]}
-            for r in pos_rows if r["cleaned_details"]
-        ],
         "verified_anchor_examples": [
             {"id": r["id"], "mode": r["bench_mode"], "verified_phrases": r["verified_phrases"],
              "cleaned_details": r["cleaned_details"]}
@@ -654,7 +653,8 @@ def eval_retrieval(idx, cfg, agent: ManualAgent, by_doc_norm: dict[str, list[tup
     for c in neg_cases:
         q = c["question"].strip()
         df = c.get("doc_filter") or None
-        hits, _ = search_with_trace(idx, q, k_default, df, hybrid=hybrid_on, pool=pool, rrf_k=rrf_k)
+        hits, _ = search_with_trace(idx, q, k_default, df, hybrid=hybrid_on, pool=pool, rrf_k=rrf_k,
+                                    fusion=fusion, vector_weight=vweight)
         good = [h for h in hits if passes_gate(h, th)]
         gate_pass = len(good) >= th.min_chunks
         top1 = max((h["score"] for h in hits), default=0.0)
@@ -681,7 +681,8 @@ def eval_retrieval(idx, cfg, agent: ManualAgent, by_doc_norm: dict[str, list[tup
 
     amb_rows = []
     for c in amb_cases:
-        hits, _ = search_with_trace(idx, c["question"].strip(), k_default, None, hybrid=hybrid_on, pool=pool, rrf_k=rrf_k)
+        hits, _ = search_with_trace(idx, c["question"].strip(), k_default, None, hybrid=hybrid_on,
+                                    pool=pool, rrf_k=rrf_k, fusion=fusion, vector_weight=vweight)
         amb_rows.append({"id": c["id"], "distinct_docs_in_topk": len({h["doc_id"] for h in hits})})
     ex_summary["amb_mean_distinct_docs_in_topk"] = round(
         sum(r["distinct_docs_in_topk"] for r in amb_rows) / (len(amb_rows) or 1), 2)
@@ -732,6 +733,8 @@ def compare(store_a: str, store_b: str, out_path: str, ocr_ref_store: str | None
             "top_k_chunks": cfg.thresholds.top_k_chunks,
             "hybrid_pool": cfg.thresholds.hybrid_pool,
             "rrf_k": cfg.thresholds.rrf_k,
+            "hybrid_fusion": cfg.thresholds.hybrid_fusion,
+            "hybrid_vector_weight": cfg.thresholds.hybrid_vector_weight,
             "enable_hybrid_retrieval": bool(getattr(cfg.flags, "enable_hybrid_retrieval", True)),
         },
         "stores": {},

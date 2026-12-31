@@ -22,6 +22,8 @@ import numpy as np
 def minmax_normalize(values: np.ndarray) -> np.ndarray:
     """按候选范围内的最小/最大值归一到 0~1；全相同（无区分度）时返回全 0。"""
     values = np.asarray(values, dtype=np.float32)
+    if values.size == 0:
+        return values.copy()
     lo, hi = float(values.min()), float(values.max())
     if hi - lo <= 1e-12:
         return np.zeros_like(values)
@@ -36,6 +38,11 @@ def fused_scores(cos: np.ndarray, lex: np.ndarray, mask: np.ndarray,
     归一化只在 mask 内做，所以 doc_filter 改变会改变归一刻度——这是有意的：
     融合只回答「在当前产品范围内谁更相关」。
     """
+    vector_weight = float(vector_weight)
+    if not 0.0 <= vector_weight <= 1.0:
+        raise ValueError("vector_weight 必须在 [0, 1] 内")
+    if len(cos) != len(lex) or len(cos) != len(mask):
+        raise ValueError("cos / lex / mask 长度必须一致")
     fused = np.zeros(len(cos), dtype=np.float32)
     idx_pool = np.where(mask)[0]
     if not len(idx_pool):
@@ -56,6 +63,11 @@ def top_k(fused: np.ndarray, mask: np.ndarray, k: int) -> list[int]:
 def rrf_fuse(vec_order: list[int], lex_order: list[int], n: int,
              vector_weight: float = 0.5, rrf_k: int = 60) -> np.ndarray:
     """名次倒数融合（保留作对照 / 回退）：每路按名次累加 w / (rrf_k + rank)，返回等长分数。"""
+    vector_weight = float(vector_weight)
+    if not 0.0 <= vector_weight <= 1.0:
+        raise ValueError("vector_weight 必须在 [0, 1] 内")
+    if rrf_k <= 0:
+        raise ValueError("rrf_k 必须为正整数")
     fused = np.zeros(n, dtype=np.float32)
     for r, i in enumerate(vec_order):
         fused[int(i)] += vector_weight / (rrf_k + r + 1)

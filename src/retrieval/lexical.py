@@ -3,12 +3,14 @@
 1) coverage(query)  二值 IDF 加权覆盖：查询的每个二元组「在不在」块里，按 IDF 占比求和。
    保留它作门控第二判据（cos >= 0.56 or coverage >= 0.25），阈值标定见
    scripts/calib_threshold.py / docs/chunking-strategy.md §七。
-   实测无关题全库最大覆盖 0.156 / 0.163（Q17/Q18），远低于 0.25，不会放水。
+   20 题集 2 道无关题的全库最大覆盖为 0.156 / 0.163（Q17/Q18），低于 0.25；
+   但扩充 30 负例（含库外品牌）最大覆盖可达 0.418，不能单靠词面门控拦库外题（§七）。
 
 2) bm25(query)      二元组 BM25：在 coverage 的 IDF 之上加入 TF 饱和（k1）与块长归一（b）。
    用于混合检索的词面候选排序。coverage 是二值的（出现 1 次与 20 次同分，长块短块同分），
    排序时大量并列只能按 chunk_id 破平；BM25 把「该块围绕这个词讲了很多」与「短块精准命中」
-   都体现出来，2026-12-31 实测把锚点平均名次从 mrr 0.79 提到 0.85
+   都体现出来。2026-12-31 在 207 正例/46 负例实测：bm25_rrf 的 MRR 为 0.8239，
+   BM25 配合分数融合（a=0.5）把 MRR 从 coverage+RRF 的 0.7895 提到 0.8480
    （scripts/eval_retrieval_ab.py → docs/retrieval-ab.json）。
 
 算法依据： Robertson & Spärck Jones, 1976；k1=1.5 / b=0.75 为常用默认值。

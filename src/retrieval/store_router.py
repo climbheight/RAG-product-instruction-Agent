@@ -387,6 +387,30 @@ def _warm_index(idx) -> None:
         pass
 
 
+def invalidate_index_cache(store_id: str | None = None,
+                           persist_dir: str | None = None) -> None:
+    """重建或覆写 Chroma 后清理进程内缓存的 DualIndex，避免下次 get_index 返回旧索引缓存。
+
+    只从缓存移除引用，不置空 cached.client，避免打断正在使用旧实例的在途请求。
+    不带参数时清空全部缓存。
+    """
+    keys: set[str] = set()
+    if persist_dir:
+        keys.add(os.path.normcase(os.path.abspath(persist_dir)))
+    if store_id:
+        try:
+            spec = get_store_spec(store_id)
+            keys.add(os.path.normcase(os.path.abspath(spec.persist_dir)))
+        except KeyError:
+            pass
+    with _LOCK:
+        if not keys:
+            _INDEX_CACHE.clear()
+        else:
+            for k in keys:
+                _INDEX_CACHE.pop(k, None)
+
+
 def get_index(store_id: str | None = None, warmup: bool = True):
     """按 store_id 获取 DualIndex（进程内按 persist_dir 缓存，切换库无需重新加载嵌入模型）。"""
     from .vectorstore import DualIndex
@@ -507,6 +531,11 @@ def register_store(
     if extra:
         entry.update(extra)
 
+    old_entry = existing
+    if old_entry.get("persist_dir"):
+        old_pdir = _abs(old_entry["persist_dir"])
+        with _LOCK:
+            _INDEX_CACHE.pop(os.path.normcase(old_pdir), None)
     reg["stores"][store_id] = entry
     if set_default:
         spec_tmp = _spec_from_entry(store_id, entry)
@@ -514,6 +543,7 @@ def register_store(
             raise FileNotFoundError(f"向量库 '{store_id}' 尚未建成，不能设为默认库。")
         reg["default"] = store_id
     _save_registry(reg)
+    invalidate_index_cache(store_id=store_id)
     return _spec_from_entry(store_id, entry)
 
 

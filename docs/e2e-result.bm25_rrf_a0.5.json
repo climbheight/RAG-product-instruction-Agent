@@ -1,0 +1,225 @@
+{
+  "date": "2026-12-31 13:07:47",
+  "python": "3.13.14",
+  "model": "ollama:qwen3-4b-rag",
+  "store_id": "v1-legacy",
+  "retrieval_config": {
+    "enable_hybrid_retrieval": true,
+    "hybrid_fusion": "rrf",
+    "hybrid_vector_weight": 0.5,
+    "top_k_chunks": 8,
+    "hybrid_pool": 20,
+    "rrf_k": 60
+  },
+  "cases": 20,
+  "retrieval_hit_rate": 0.8,
+  "retrieval_with_chunks": 17,
+  "fallback_count": 3,
+  "hallucination_blocked": 2,
+  "model_generated_count": 15,
+  "p50_ms": 1597.4,
+  "p95_ms": 5013.4,
+  "max_ms": 8868.2,
+  "details": [
+    {
+      "id": "Q01",
+      "category": "操作步骤",
+      "ms": 1539.3,
+      "path": "validate_input → retrieve → grade → generate_strict → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "oppo_coloros_guide",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q02",
+      "category": "操作步骤",
+      "ms": 3474.0,
+      "path": "validate_input → retrieve → grade → generate_strict → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "tplink_wifi6_router",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q03",
+      "category": "操作步骤",
+      "ms": 1548.4,
+      "path": "validate_input → retrieve → grade → generate_strict → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "creality_ender3_v3se",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q04",
+      "category": "操作步骤",
+      "ms": 3136.8,
+      "path": "validate_input → retrieve → grade → generate → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "huawei_pura70_ultra",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q05",
+      "category": "操作步骤",
+      "ms": 5013.4,
+      "path": "validate_input → retrieve → grade → generate_strict → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "huawei_watch_gt4",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q06",
+      "category": "操作步骤",
+      "ms": 4192.9,
+      "path": "validate_input → retrieve → grade → generate_strict → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "dji_mic2",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q07",
+      "category": "操作步骤",
+      "ms": 773.3,
+      "path": "validate_input → retrieve → grade → generate_strict → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "dji_mini4pro",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q08",
+      "category": "操作步骤",
+      "ms": 574.9,
+      "path": "validate_input → retrieve → grade → generate_strict → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "dji_osmo_action5pro",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q09",
+      "category": "操作步骤",
+      "ms": 1576.7,
+      "path": "validate_input → retrieve → grade → generate_strict → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "dji_osmo_pocket3",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q10",
+      "category": "操作步骤",
+      "ms": 8868.2,
+      "path": "validate_input → retrieve → grade → generate → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "pantum_p3300",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q11",
+      "category": "操作步骤",
+      "ms": 3924.0,
+      "path": "validate_input → retrieve → grade → generate → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "unitree_g1",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q12",
+      "category": "操作步骤",
+      "ms": 916.7,
+      "path": "validate_input → retrieve → grade → generate_strict → verify_citation → extractive_fallback → retrieve_images → assemble",
+      "error": "CITATION_CHECK_FAILED",
+      "top_doc": "roborock_g10s_pro",
+      "figures": 2,
+      "self_check": "extractive"
+    },
+    {
+      "id": "Q13",
+      "category": "操作步骤",
+      "ms": 1618.1,
+      "path": "validate_input → retrieve → grade → generate_strict → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "midea_mb_fb40e551",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q14",
+      "category": "操作步骤",
+      "ms": 1659.6,
+      "path": "validate_input → retrieve → grade → generate → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "lenovo_thinkpad_x1c_g12",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q15",
+      "category": "操作步骤",
+      "ms": 4997.0,
+      "path": "validate_input → retrieve → grade → generate_strict → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "aito_m9_cockpit",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q16",
+      "category": "操作步骤",
+      "ms": 2425.1,
+      "path": "validate_input → retrieve → grade → generate → verify_citation → retrieve_images → assemble",
+      "error": "OK",
+      "top_doc": "aito_m9_adas",
+      "figures": 2,
+      "self_check": "pass"
+    },
+    {
+      "id": "Q17",
+      "category": "无关问题",
+      "ms": 19.6,
+      "path": "validate_input → retrieve → grade → fallback → assemble",
+      "error": "NO_RELEVANT_CHUNK",
+      "top_doc": "",
+      "figures": 0,
+      "self_check": ""
+    },
+    {
+      "id": "Q18",
+      "category": "无关问题",
+      "ms": 17.5,
+      "path": "validate_input → retrieve → grade → fallback → assemble",
+      "error": "NO_RELEVANT_CHUNK",
+      "top_doc": "",
+      "figures": 0,
+      "self_check": ""
+    },
+    {
+      "id": "Q19",
+      "category": "空输入",
+      "ms": 1.6,
+      "path": "validate_input → fallback → assemble",
+      "error": "EMPTY_QUESTION",
+      "top_doc": "",
+      "figures": 0,
+      "self_check": ""
+    },
+    {
+      "id": "Q20",
+      "category": "跨产品歧义",
+      "ms": 877.6,
+      "path": "validate_input → retrieve → grade → generate_strict → verify_citation → extractive_fallback → retrieve_images → assemble",
+      "error": "CITATION_CHECK_FAILED",
+      "top_doc": "roborock_g10s_pro",
+      "figures": 4,
+      "self_check": "extractive"
+    }
+  ]
+}

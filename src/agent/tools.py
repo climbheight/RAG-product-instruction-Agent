@@ -58,18 +58,25 @@ search_manual_chunks = _make_tool()
 def search_with_trace(index: DualIndex, query: str, k: int,
                       doc_filter: list[str] | None,
                       hybrid: bool = False, pool: int = 20,
-                      rrf_k: int = 60) -> tuple[list[dict], dict]:
+                      rrf_k: int = 60, fusion: str = "score",
+                      vector_weight: float = 0.5) -> tuple[list[dict], dict]:
     """调用检索工具并返回 (结果, trace_detail)。
 
-    hybrid=True 且索引实现了 search_chunks_hybrid 时走 RRF 混合检索
-    （向量 + 词面覆盖）；否则回退纯向量（测试假索引/旧库无该方法时不报错）。
+    hybrid=True 且索引实现了 search_chunks_hybrid 时走混合检索（向量余弦 + 二元组 BM25，
+    默认 score 分数融合，可用 fusion="rrf" 回退名次融合）；否则回退纯向量
+    （测试假索引/旧库无该方法时不报错）。
     """
     t0 = time.perf_counter()
     mode = "vector"
+    args: dict = {"k": k, "doc_filter": doc_filter}
     if hybrid and hasattr(index, "search_chunks_hybrid"):
         hits = index.search_chunks_hybrid(query, k=k, doc_filter=doc_filter,
-                                          pool=pool, rrf_k=rrf_k)
+                                          pool=pool, rrf_k=rrf_k,
+                                          fusion=fusion, vector_weight=vector_weight)
         mode = "hybrid"
+        args.update({"fusion": fusion, "vector_weight": vector_weight})
+        if fusion == "rrf":
+            args.update({"pool": pool, "rrf_k": rrf_k})
     else:
         hits = search_manual_chunks.func(query, doc_filter=doc_filter, k=k, index=index) \
             if hasattr(search_manual_chunks, "func") else \
@@ -77,7 +84,7 @@ def search_with_trace(index: DualIndex, query: str, k: int,
     return hits, {
         "tool": "search_manual_chunks",
         "mode": mode,
-        "args": {"k": k, "doc_filter": doc_filter},
+        "args": args,
         "latency_ms": int((time.perf_counter() - t0) * 1000),
         "hits": len(hits),
     }

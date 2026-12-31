@@ -13,7 +13,7 @@
 | PDF 解析 | **PyMuPDF** | 文本 + 图片提取，保留章节 / 型号 / 版本关联 |
 | 切分 | 自实现（多策略可路由） | 基线库 `v1-legacy`：句子原子单元打包 300~480 字符 / 重叠 80；新库 `v2-section`：语义小节切分 240~400 软目标 + 430 字硬护栏 + 标题路径头（见「多向量库路由与 v2 切分策略」） |
 | 嵌入 | **BGE** `bge-small-zh-v1.5` | 文档与查询必须用同一模型 |
-| 向量库 / 检索 | **Chroma**（多库注册路由，非写死单库） | 基线 `v1-legacy`：1833 子块 + 849 图（永久保留只读）；新库 `v2-section`：3042 子块 + 791 图；第 3 库 `v3-compact`：2881 子块 + 791 图。**混合检索** RRF（top_k=8），双条件门控 cos≥0.56 或词面覆盖≥0.25（真实来源与局限见下文） |
+| 向量库 / 检索 | **Chroma**（多库注册路由，非写死单库） | 基线 `v1-legacy`：1833 子块 + 849 图（永久保留只读）；新库 `v2-section`：3042 子块 + 791 图；第 3 库 `v3-compact`：2881 子块 + 791 图。**混合检索**：向量余弦 + 二元组 BM25 分数融合（2026-12-31 升级，可切 RRF），top_k=8，双条件门控 cos≥0.56 或词面覆盖≥0.25（真实来源与局限见下文） |
 | Agent 编排 | **LangGraph** | 节点 / 状态 / 条件边 |
 | 本地推理 | **ollama + Qwen3-4B**（`qwen3-4b-rag`，GPU） | 备选 HF Qwen3-0.6B / MiniMind2（CPU） |
 | 界面 | **FastAPI + React**（演示主界面） | Gradio 保留为兜底界面；输入框、产品选择、会话、等待态、图片放大 |
@@ -31,7 +31,7 @@
 RAG-product-instruction-Agent/
 ├── src/
 │   ├── ingestion/        # PDF 解析（parser.py / parser_v2.py）、切分（chunker.py / chunker_v2.py）、build_store.py 多库构建
-│   ├── retrieval/        # BGE 嵌入、Chroma 双索引、混合检索、store_router.py 多向量库路由注册中心
+│   ├── retrieval/        # BGE 嵌入、Chroma 双索引、lexical.py（BM25/覆盖）、fusion.py（分数/RRF 融合）、vectorstore.py、store_router.py 多库路由
 │   ├── agent/            # LangGraph 图：状态、12 节点、4 组条件边、阈值配置、防幻觉校验
 │   └── llm/              # 本地推理封装：LLMBase / OllamaLLM / HFLocalLLM / MockLLM
 ├── api/                  # 服务层（项目根目录下，不在 src/ 内）：FastAPI server.py / pages.py / memory.py
@@ -40,14 +40,14 @@ RAG-product-instruction-Agent/
 ├── web/                  # React 演示前端（Vite + shadcn/ui + Lucide）
 ├── configs/
 │   ├── manuals.json      # 16 份手册的 doc_id / 品牌 / 型号映射
-│   ├── agent.json        # 阈值 / 话术 / 提示词 / 开关，单点配置
+│   ├── agent.json        # 阈值 / 开关 / 模型参数覆盖（话术与提示词默认值在 src/agent/config.py）
 │   ├── vectorstores.json # 多向量库路由注册表（stores dict + default），由 store_router 维护
 │   ├── eval_questions.json  # 20 题评测集（v2，人工定题 + 逐字片段断言）
 │   └── eval_expanded.json   # 扩充评测集（127 正例 + 30 负例 + 10 歧义）
 ├── data/
 │   ├── raw_pdfs/         # 16 份课程手册（.gitignore，本地保留）
 │   └── extracted/        # v1-legacy 专属解析产物（只读保护，严禁覆盖）
-├── vectorstores/         # 新建向量库独立目录（如 v2_section/、v3-compact/，各自含 extracted/、manifest.json）
+├── vectorstores/         # 新建向量库本地目录（.gitignore 不入库；建库时各自生成 extracted/、manifest.json）
 ├── docs/
 │   ├── course/           # 课程 PPT、任务书、指导书（.gitignore）
 │   ├── annotation-requirements.md   # 图片标注规范（VLM 图注三段式要求）
@@ -55,12 +55,12 @@ RAG-product-instruction-Agent/
 │   ├── vector-store-router.md       # 多向量库路由专篇（N 库注册/建库/挂载/切换、隔离保护、Junction 原理）
 │   ├── web-frontend.md              # FastAPI+React 前端与界面层实测记录
 │   ├── agent-framework-comparison.md # 框架选型对比（保留 LangGraph 的依据）
-│   └── e2e-record.md                # 端到端实测记录（2026-12-28 现行，含 A/B 与负面结果）
+│   └── e2e-record.md                # 端到端实测记录（§1~§8 为 12-28 快照，§9 为 12-31 混合检索升级复测）
 ├── audits/               # 验收审查（PROGRESS.md 索引 + 各轮审计报告）
-├── models/               # 本地模型权重（.gitignore）
+├── models/               # 本地模型权重（权重忽略；Modelfile.qwen3-rag 等配置模板入库）
 ├── scripts/              # 一键 ps1（建库/切库/挂载/注销/对比）+ run-human-eval.ps1 人味评测 + web_ui_e2e.py 前端实测
-├── tests/                # 82 项单元测试（2026-12-28 全量实跑 OK：含路由注册表、换库总变量解耦、parser_v2 正文保护、人味样例原文核验、链路、标定完整性）
-├── vectorstore/          # v1-legacy Chroma 持久化目录（永久只读保留）
+├── tests/                # 91 项单元测试（2026-12-31 全量 unittest 实跑 OK：含 BM25/融合/缓存/透传、路由、parser_v2、人味原文核验、标定完整性）
+├── vectorstore/          # v1-legacy Chroma 目录（本地构建/保留，.gitignore 不入库）
 └── README.md
 ```
 
@@ -78,67 +78,105 @@ RAG-product-instruction-Agent/
 | 汽车 | 问界 M9 智能座舱与车辆操作、辅助驾驶与泊车（章节摘录） |
 | 机器人 / 3D 打印 | 宇树 G1 官方手册、创想三维 Ender3 V3 SE |
 
-> `data/raw_pdfs/` 与 `docs/course/` 已加入 `.gitignore`，仅本地保留，不提交到仓库。
+> **入库边界（看 GitHub 仓库时必读）**：原始 PDF（`data/raw_pdfs/`）、抽出的图片文件（`data/extracted/*/images/`）、Chroma 向量库二进制（`vectorstore/`、`vectorstores/`）、模型权重与 GGUF、前端 `node_modules` 与 `web/dist`、运行时 `var/` 均已加入 `.gitignore`，**不在 Git 仓库里**。Git 仓库保留的是源码、`data/extracted` 的 JSONL 切分与人工/VLM 图注产物、父块索引、评测集、Ollama Modelfile 与实测报告 JSON。因此从 GitHub 克隆后需要本地构建一次向量库（见下），不能直接“裸启”。
 
-## 快速开始
+## 快速开始（适用于从 GitHub 新克隆 / 本地全新部署）
+
+以下命令默认在 Windows PowerShell 或 Git Bash 中于项目根目录执行；Windows 终端直接用 `python` 打印中文若遇编码报错，可加 `-X utf8` 或改用 `.venv/Scripts/python.exe -X utf8`。
+
+### 1. Python 环境
 
 ```bash
-# 1. 环境（uv 管理，依赖与缓存全部落在项目目录内，不写 C 盘）
-#    uv.toml 已配好：清华源 + cache-dir=.deps/uv-cache
+# 方式 A：uv（推荐，uv.toml 已配好清华源与本地缓存目录 .deps/）
 uv venv .venv --python 3.13
-uv pip install -r requirements.lock.txt     # 精确复现（推荐）
-# 或按版本区间装最新兼容版：
-# uv pip install -r requirements.txt
+uv pip install -r requirements.lock.txt      # 精确复现（也可改用 requirements.txt）
+# 若要用 pytest 跑测试（可选，unittest 不需要）：uv pip install -r requirements-dev.txt
 
-# 跑脚本直接用 venv 里的解释器，不必激活：
-#   .venv/Scripts/python.exe -m src.ingestion.build_index
-# 要激活：source .venv/Scripts/activate   （Windows Git Bash）
-
-# 2. 嵌入模型权重（bge-small-zh-v1.5，约 96MB）
-#    放到 models/bge-small-zh-v1.5/，需含：
-#    config.json  model.safetensors  tokenizer.json  vocab.txt
-#    1_Pooling/config.json（必须含 "embedding_dimension": 512）
-#    也可不下载，代码会回落到 HF 仓库名自动拉取
-
-# 3. 向量库说明与多库建库
-#    仓库已自带原基线库 v1-legacy（vectorstore/ + data/extracted/）以及新库 v2-section、v3-compact，
-#    默认直接启动即可，不必重新建库！v1 两个目录受只读保护，旧脚本默认拒绝覆盖（直接运行退出码 2）。
-#    新建自己的向量库（绝不覆盖 v1，自动注册进路由表）：
-powershell -ExecutionPolicy Bypass -File scripts\build-store.ps1 my-store -Reparse -ChunkMin 240 -ChunkMax 400 -Overlap 60
-#    若只改切分参数想离线秒级复用已解析元素（零 OCR 重跑）：
-powershell -ExecutionPolicy Bypass -File scripts\build-store.ps1 my-store2 -ReuseElements vectorstores\v2_section\extracted -ChunkMin 200 -ChunkMax 340 -Overlap 50
-
-# 4. 切换当前使用的向量库（三库随时互切，原库不删）
-powershell -ExecutionPolicy Bypass -File scripts\switch-store.ps1 v2-section            # 持久化切换 + 同步热切本地 8000 API
-powershell -ExecutionPolicy Bypass -File scripts\switch-store.ps1 v1-legacy -NoPersist  # 只热切 API，不改重启默认
-
-# 5. 启动推理服务（主模型走 ollama）
-ollama serve                                  # 需已 ollama create qwen3-4b-rag
-
-# 6. 启动界面（二选一）
-python -m api.server                          # FastAPI 后端 http://127.0.0.1:8000
-cd web && npm install && npm run dev          # React 前端（演示主界面）
-python -m app.app                             # 或 Gradio 兜底 http://127.0.0.1:7860
+# 方式 B：标准库 venv
+# python -m venv .venv
+# .venv/Scripts/python.exe -m pip install -r requirements.txt
 ```
+下文统一用 `.venv/Scripts/python.exe` 调用（Windows 路径写法；Linux/macOS 对应 `.venv/bin/python`）。
 
-### 接入本地推理模型（必做，否则只有占位输出）
+### 2. 嵌入模型 BGE（必装）
 
-**主模型已切到 ollama 的 `qwen3-4b-rag`**（`configs/agent.json` `model.default=qwen3-4b`，
-GPU 推理，20 题 p50 约 1.1s）。HF 小模型保留为备选（CPU 演示/离线兜底）：
+- 将 `bge-small-zh-v1.5` 放到 `models/bge-small-zh-v1.5/`，需含 `config.json`、`model.safetensors`、`tokenizer.json`、`vocab.txt`、`1_Pooling/config.json`。
+- 不放置本地目录时，`src/retrieval/embed.py` 会回退到 HuggingFace 仓库名 `BAAI/bge-small-zh-v1.5` 联网下载（首次较慢）。
+
+### 3. 本地推理 LLM（主模型走 Ollama `qwen3-4b-rag`）
+
+`configs/agent.json` 默认 `model.default="qwen3-4b"`，对应调用本机 Ollama 的 `qwen3-4b-rag`（非官方同名模型，需用本仓库 Modelfile 创建）：
+
+1. 下载 **Qwen3-4B（hybrid 版，非 Thinking-2507）Q4_K_M GGUF**（ModelScope `Qwen/Qwen3-4B-GGUF` 或同级来源），例如存为 `Qwen3-4B-Q4_K_M.gguf`。
+2. 编辑 `models/Modelfile.qwen3-rag` 第一行 `FROM ...`，改成你机器上该 GGUF 的真实路径（仓库模板默认写的是本机 `E:\ollama\gguf\...`，换机必须改）。
+3. 创建模型并启动 Ollama：
 
 ```bash
-# 方案 A：MiniMind2（课程首选，权重 208MB）
-# 下载 jingyaogong/MiniMind2 的全部非 images/ 文件到 models/MiniMind2/
-
-# 方案 B：Qwen3-0.6B（课程允许的备选）
-# 下载 Qwen/Qwen3-0.6B 到 models/Qwen3-0.6B/
+ollama create qwen3-4b-rag -f models/Modelfile.qwen3-rag
+# Windows 也可用 scripts\start-ollama.ps1（注意脚本内 $ModelsRoot 写死为 E:\ollama\serve-models，换盘请按本机情况改脚本）
+ollama serve
 ```
 
-放好后 `load_llm()` 会自动扫描 `models/` 下第一个含 `config.json` 的非 bge 目录并加载；
-也可显式指定：`load_llm("models/MiniMind2")`。
+`load_llm()` 的真实优先级（`src/llm/base.py`）：`model_path` 参数 > `model_name` 参数 > 环境变量 `AGENT_MODEL` > `configs/agent.json` 的 `model.default` > `MockLLM`；**不会**自动扫描 `models/` 目录。备选 HF 本地模型（CPU 较慢）：
+- 下载 `jingyaogong/MiniMind2` 到 `models/MiniMind2/`，将 `configs/agent.json` 的 `model.default` 改为 `"minimind2"`（或设环境变量 `AGENT_MODEL=minimind2`）；
+- 下载 `Qwen/Qwen3-0.6B` 到 `models/Qwen3-0.6B/`，改 `model.default` 为 `"qwen3-0.6b"`；
+- 或在代码里显式 `load_llm(model_path="models/MiniMind2")`。真实模型不可用时会回退 `MockLLM`（仅验证流程，不代表回答质量）；不想允许回退可传 `load_llm(allow_mock=False)`。
 
-> 扫描页 OCR 需要 `rapidocr-onnxruntime`，首次运行会下载约 15MB 的模型。
-> 切分重建后评测锚点会重编号：`python scripts/reanchor_eval.py` 重锚 `_source_chunk`。
+### 4. 构建本地 Chroma 向量库（GitHub 克隆后必做）
+
+注册表 `configs/vectorstores.json` 默认激活 `v1-legacy`。`v2-section`、`v3-compact` 在未建库前 `store-list` 显示 `built=false` 属正常，不影响默认库启动。
+
+**方式 A：不放 PDF，先用仓库自带的 JSONL 切分与图注产物建库（最快，文本问答可跑）**
+```powershell
+.venv\Scripts\python.exe -X utf8 -m src.retrieval.build --persist vectorstore --allow-overwrite-legacy
+```
+- 该命令从 `data/extracted/*/chunks.jsonl` 与 `figures.jsonl` 嵌入生成 `vectorstore/` 的 `manual_chunks` / `manual_figures`，无需重新解析 PDF。
+- `--allow-overwrite-legacy` 用于显式确认写入默认指向 `vectorstore/` 的受保护目标；若该目录已有不想丢的本地数据请先备份。
+- 注意：抽图图片文件未入库，所以未重解析 PDF 前回答配图会因本地缺图文件被自动跳过（不报错），**文字问答与引用文本正常**。
+
+**方式 B：有 16 份原始 PDF，重建完整图文库（含插图文件）**
+1. 将 16 份 PDF 放入 `data/raw_pdfs/`，文件名须与 `configs/manuals.json` 的键完全一致。
+2. 重新解析抽图与切分并建向量库（会重写本地 `data/extracted`）：
+```powershell
+.venv\Scripts\python.exe -X utf8 -m src.ingestion.build_index --allow-overwrite-legacy
+.venv\Scripts\python.exe -X utf8 -m src.retrieval.build --persist vectorstore --allow-overwrite-legacy
+```
+3. 需要额外的语义小节库或紧凑库时，再用一键脚本新建（自动注册，不覆盖 `vectorstore/`）：
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build-store.ps1 my-v2 -Reparse -ChunkMin 240 -ChunkMax 400 -Overlap 60
+powershell -ExecutionPolicy Bypass -File scripts\store-list.ps1
+```
+> 扫描页 OCR 依赖 `rapidocr-onnxruntime`（首次运行会下载约 15MB 模型）；如改动了切分重建导致锚点编号变化，可用 `python scripts/reanchor_eval.py` 重锚评测集。
+
+### 5. 启动问答界面
+
+FastAPI 只在本地存在 `web/dist` 时才挂载前端静态页，因此 GitHub 克隆后需先构建一次前端：
+
+```powershell
+# 1) 构建 React 前端（生成被 gitignore 的 web/dist）
+cd web
+npm install
+npm run build
+cd ..
+
+# 2) 启动 FastAPI（先确保 Ollama 服务在跑；启动时会加载向量库与预热混合检索）
+powershell -ExecutionPolicy Bypass -File scripts\start-api.ps1
+# 或直接：.venv\Scripts\python.exe -m uvicorn api.server:app --host 127.0.0.1 --port 8000
+# 浏览器打开 http://127.0.0.1:8000 （注意：api/server.py 没有 __main__ 入口，python -m api.server 不会启动服务）
+```
+
+其他方式：
+- 前端开发热更新：`cd web; npm run dev`（Vite 在 `http://127.0.0.1:5173`，已代理 `/api` 到 8000；仍需后端在 8000 运行）。
+- 切换向量库：`powershell -ExecutionPolicy Bypass -File scripts\switch-store.ps1 v1-legacy`（或在 Web 界面下拉框切换，仅切已建成的库）。
+- Gradio 兜底界面：`.venv\Scripts\python.exe -m app.app`（`http://127.0.0.1:7860`，同样需先建好激活向量库）。
+
+### 6. 运行测试
+
+```powershell
+# 标准库 unittest（当前 91 项，无需安装 pytest；含需真实向量库/BGE 的检索测试）
+.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests
+```
+纯逻辑测试不依赖向量库；`tests/test_retrieval_eval.py` 等真实检索测试需先按第 4 步建好对应本地库与 BGE 模型。
 
 ## 当前进度
 
@@ -150,7 +188,7 @@ GPU 推理，20 题 p50 约 1.1s）。HF 小模型保留为备选（CPU 演示/�
 | 图片去重 | 分析完成（当前库未应用） | 46 组 / 67 张可只读复现；⚠ 12-23 重建后 `duplicate_of=0`，849 张入库仍含 67 张重复（见 docs/chunking-strategy.md §2.3） |
 | VLM 图片标注 | **完成** | 829 / 874 有描述；其余 45 = 25 张「无效图块」+ 20 张未标注（靠邻近文本入库） |
 | BGE 嵌入 + 双索引 | 完成 | `manual_chunks` **1833** + `manual_figures` **849**（含 parent_id/parent_ids 元数据） |
-| 混合检索（向量+词面 RRF） | **完成（2026-12-28）** | `src/retrieval/lexical.py` + `search_chunks_hybrid` + 双条件门控 + `top_k=8`；hit_rate 0.70→0.80 |
+| 混合检索（向量 + 词面融合） | **完成并升级（2026-12-31）** | `lexical.py`（BM25 + coverage）+ `fusion.py` + `search_chunks_hybrid`：默认候选范围 min-max 分数融合 `a=0.5`（`rrf` 可回退）+ 双条件门控 + `top_k=8`；207 正例 recall@8 0.9662→**0.9807**、MRR 0.7895→**0.8480**（12-28 RRF 的 20 题 LLM hit_rate 0.70→0.80 见下文历史记录） |
 | LangGraph 链路 | 完成 | **12 节点 + 4 组条件边**（含 subtasks 复合问题节点） |
 | 界面 | 完成 | **FastAPI+React 主界面**（会话记忆/产品选择/检索详情）+ Gradio 兜底 |
 | 本地推理模型 | 已就位 | **ollama qwen3-4b-rag（GPU）**；HF Qwen3-0.6B/MiniMind2 备选 |
@@ -199,7 +237,7 @@ flowchart TD
 
 | 环节 | 归属 | 说明 |
 | --- | --- | --- |
-| 输入校验 / 检索 / 召回分档 | 程序 | validate_input + @tool 检索（混合 RRF）+ grade 双条件门控（cos≥0.56 或词面覆盖≥0.25）再分档（top1 余弦 ≥0.65 high / 否则 medium） |
+| 输入校验 / 检索 / 召回分档 | 程序 | validate_input + @tool 检索（默认 BM25 + 分数融合混合检索，可切 RRF）+ grade 双条件门控（cos≥0.56 或词面覆盖≥0.25）再分档（top1 余弦 ≥0.65 high / 否则 medium） |
 | 引用校验 | 程序 | 3-gram 覆盖 + **数值守卫**（手册外参数直接拦截） |
 | 摘录兜底 | 程序 | 校验失败时照抄原文，不经过模型 |
 | 候选池限定 / 图片精排 | 程序 | 按文档分池防串图（top-1 文档锁池）；余弦 ≥ 0.42，单文档最多 2 张（跨产品复合问题按文档各取，Q20 实测 2 文档 4 张） |
@@ -335,12 +373,83 @@ Error loading hnsw index: Error constructing hnsw segment reader
 `src/retrieval/lexical.py`）够高也放行：`cosine >= 0.56 or lexical_coverage >= 0.25`。
 20 题里无关题全库最大词面覆盖 0.156 / 0.163；Q07 正确块 cos 0.469 但覆盖 0.343 → 放行。**扩充标定集复核（127 正例/30 负例/10 歧义，`scripts/calib_expanded.py`）**：现行阈值正例命中 120/127（94.5%），但库外品牌题被误放 17/30、歧义题 10/10；余弦/词面两条分布严重重叠，全局阈值无法做到零误放——需“全部产品”模式加产品/品牌校验（§七，本轮未改生产阈值）。
 
-### 5. 已落地：混合检索 RRF + 双条件门控（2026-12-28）
+### 5. 混合检索落地与二次升级 + 双条件门控
+
+#### 5.1 现行默认：向量余弦 + 二元组 BM25 分数融合（2026-12-31 升级）
+
+**改动范围与接线（生产、配置、脚本同一套代码）**：
+- `src/retrieval/lexical.py`：`LexicalIndex` 同时提供 `coverage(query)`（二值 IDF 覆盖，只用于门控第二判据）
+  与 `bm25(query)`（二元组 BM25，`k1=1.5`、`b=0.75`，用于词面候选排序；同样剥离 `[[FIG:...]]` 占位符）。
+- `src/retrieval/fusion.py`：纯函数 `fused_scores`（mask 内各自 min-max 归一后凸组合）、`top_k`
+  （分数降序、块下标升序破平，可复现）与 `rrf_fuse`（回退用）。
+- `src/retrieval/vectorstore.py`：`DualIndex.search_chunks_hybrid` 在首次混合检索时一次性原子构建并缓存
+  `(LexicalIndex, L2 归一化向量矩阵 E, doc_id 数组, 原文与元数据)`。score 模式直接算精确 `E @ qv` 与 BM25，
+  在 `doc_filter` 范围内融合取 top-k（**精确矩阵余弦，不走 ANN 近似，也不再每次查询从 Chroma 补取全候选向量**）。
+- **参数透传闭环**：`configs/agent.json` 的 `thresholds.hybrid_fusion`（`"score"` 默认 / `"rrf"`）与
+  `hybrid_vector_weight`（默认 `0.5`）经 `ManualAgent._retrieve`、复合子任务 `_run_subtasks`、`search_with_trace`
+  透传到 `search_chunks_hybrid`，并写入 `trace` 的 `detail.args`（含 `mode="hybrid"`、`fusion`、`vector_weight`）。
+  `hybrid_pool` 与 `rrf_k` 只在 `fusion="rrf"` 时生效。
+- **门控不变**：每条 hit 的 `score` 仍是余弦相似度，`_grade` 与 `_run_subtasks` 继续用
+  `score >= 0.56 or lexical_coverage >= 0.25`，`quality` 分档仍看余弦最大值；hit 另附
+  `lexical_coverage`、`lexical_bm25`、`hybrid_score` 便于观测。
+- **缓存失效**：`DualIndex.build()` 自动失效本实例混合缓存；`store_router.register_store()` 与
+  `src/retrieval/build.py` 会调用新增的 `store_router.invalidate_index_cache()` 清理进程内缓存的 `DualIndex`
+  （只移除缓存引用，不置空 `client`，不打断在途请求）。
+- **脚本与生产同口径**：`eval_retrieval_ab.py`、`calib_expanded.py`、`compare_stores.py`、`run_human_eval.py`、
+  `eval_topk_sweep.py`、`probe_hybrid_full.py` 均改为调用生产融合/词面函数或 `search_with_trace` 并传全参数。
+  历史 v1 基线文件（`docs/calib-expanded.json`、`docs/e2e-result.json`、`docs/human-eval*.json`）不会被新脚本静默覆盖
+  （默认改写带模式后缀的新文件，或需显式 `--overwrite` / 显式默认参数）。
+
+**离线 A/B 实测**（`scripts/eval_retrieval_ab.py`，`docs/retrieval-ab.json`，`v1-legacy` 1833 chunks，
+207 正例带各自 `doc_filter` + 46 全库负例，`k=8`，门控 `0.56 / 0.25`；score/rrf 直接调用生产 `fusion.py`）：
+
+| 变体 | recall@8 | MRR | 正例过门控率 | 负例误放（门控代理） |
+| --- | ---: | ---: | ---: | ---: |
+| 旧基线：二值覆盖 + 等权 RRF（pool=20） | 0.9662 | 0.7895 | 0.9662 | 0.5217 |
+| 等权 RRF + BM25（`fusion="rrf"`, pool=20） | 0.9710 | 0.8239 | 0.9662 | 0.5217 |
+| **分数融合 + BM25，a=0.5（现行默认）** | **0.9807** | **0.8480** | 0.9662 | 0.5000 |
+| 分数融合 + BM25，a=0.4（仅高 1 题，防过拟合未选） | 0.9855 | 0.8515 | 0.9662 | 0.4783 |
+| 分数融合 + BM25，a=0.3 / 0.6 / 0.7 | 0.9807 / 0.9807 / 0.9614 | 0.8432 / 0.8383 / 0.8200 | 0.9662 / 0.9662 / 0.9614 | 0.4783 / 0.5217 / 0.5217 |
+
+- 选 `score, a=0.5` 而非 `a=0.4`：`a` 在 `0.3~0.5` recall@8 都 ≥0.9807，`0.4` 只在 207 题里多中 1 题，避免过拟合取等权。
+- **跨库复测（同 207 正例/46 负例，`score a=0.5` vs 旧 `cov_rrf/pool20`，非全面碾压如实记录）**：
+
+  | 向量库 | cov_rrf recall@8 / MRR | score a=0.5 recall@8 / MRR | 负例误放代理（旧 → 新） | 说明 |
+  | --- | --- | --- | --- | --- |
+  | `v1-legacy` | 0.9662 / 0.7895 | **0.9807 / 0.8480** | 0.5217 → **0.5000** | recall/MRR 双升 |
+  | `v2-section` | 0.9082 / 0.7750 | **0.9130 / 0.7868** | 0.5435 → **0.5217** | recall/MRR 双升（64 人味 recall 0.953→0.969） |
+  | `v3-compact` | **0.9227** / 0.7565 | 0.9179 / **0.7806** | 0.5435 → **0.5217** | recall 少中 1 题（207 题中；20 题集 16/16→15/16），但 MRR 与误放代理改善 |
+
+  报告文件：`docs/retrieval-ab.json`、`docs/retrieval-ab.v2-section.json`、`docs/retrieval-ab.v3-compact.json`（按库隔离）。
+- **生产 vs 离线一致性实测**：对三个库（`v1-legacy`/`v2-section`/`v3-compact`）各测 15 组查询（5 个问句 × score a=0.5 / score a=0.4 / rrf a=0.5，三库共 45 组），
+  生产 `search_chunks_hybrid` 返回顺序与离线融合公式 **0 不一致**；热态单次混合检索均值 **11.8~13.7ms**（原半成品实现每次查询补取全候选向量需 80~130ms，12-28 词面 RRF 约 18ms）。
+  （注：BM25 在 64 人味题集上 `score a=0.5` recall@8 为 0.9375，`bm25_rrf` / 部分变体为 0.9375~0.9531，非所有子集都单调提升，完整分数据集指标见 JSON `by_dataset`。）
+- **16 题专项（`eval_topk_sweep.py`）**：k=8 锚点过门控仍为 16/16，MRR 0.854（12-28 RRF 为 16/16、MRR 0.875——16 题小样本 MRR 略低，大样本 207 题 MRR 由 0.7895 升至 0.8480）；k≥3 全部 16/16。纯向量基线复测与原表完全一致（k=6 14/16，MRR 0.812）。
+- **扩充标定集（`scripts/calib_expanded.py`，v1，`docs/calib-expanded.score_a0.5.json`）**：
+  源 chunk 进入融合 top-8 从 **123/127 → 127/127（100%）**，过门控正例从 **120/127 → 124/127（97.64%）**；
+  剩余 3 题（P017/P071/P077）均为源块已进 top-8 但 `cos<0.56 且 cov<0.25` 被门控拦下。
+  因为门控阈值未动，30 负例误放仍是 **17/30**、歧义 **10/10**，网格仍无「零负例误放」配置——全库品牌外误放是门控/产品校验问题，不能靠换融合方式宣称解决。
+
+**20 题真实 LLM 端到端对比**（`scripts/run_benchmark.py qwen3-4b`，`v1-legacy`，`qwen3-4b-rag`，`k=8`，LangGraph 完整链路）：
+
+| 检索配置 | `retrieval_hit_rate` | 固定兜底节点 | 引用校验后摘录兜底 | 直接模型生成且过校验 | p50 / p95 / max |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 12-28 历史基线（coverage RRF，首题含 50.9s 冷加载） | 0.800 | 3（Q17/Q18/Q19） | 0 | 17 | 2415 / 9202 / 50944ms（`docs/e2e-result.json`，未覆盖） |
+| **12-31 现行 score a=0.5** | **0.800** | **3（Q17/Q18/Q19）** | **0** | **17** | 2060 / 5711 / 8175ms（`docs/e2e-result.score_a0.5.json`） |
+| 12-31 回退对照 BM25+RRF（`fusion="rrf"`, a=0.5） | 0.800 | 3（Q17/Q18/Q19） | 2（Q12/Q20） | 15 | 1597 / 5013 / 8868ms（`docs/e2e-result.bm25_rrf_a0.5.json`） |
+
+- 12-31 两轮模型已热加载（max 均在 8.8s 内，12-28 的 max 含首题模型冷加载），p50/p95 还受模型当轮输出长度与 KV cache 影响，**不能单凭 20 题宣称延迟大幅下降**；确定结论是 score a=0.5 在新融合下保持了 17 题生成、0 摘录、0 额外兜底，而 BM25+RRF 多触发 2 道引用校验摘录（Q12、Q20）。
+
+**回退与调参**（改 `configs/agent.json` 后重启 API/Gradio 生效）：
+- `thresholds.hybrid_fusion: "rrf"` → 回退 BM25 + 加权 RRF（`hybrid_pool`、`rrf_k` 生效）。
+- `flags.enable_hybrid_retrieval: false` → 回退纯向量检索 + 余弦单门控。
+
+#### 5.2 历史基线：混合检索 RRF + 双条件门控（2026-12-28 实测留档）
 
 问题：一块 450~470 字里常塞十来个互不相关的要点，单个事实被稀释，Q07 就是典型
 （正确片段 cos 0.469、向量 rank 9）。
 
-改法：`doc_filter` 内 **RRF(向量 top-20, 词面覆盖 top-20)** 融合取 top-k，门控改双条件；
+改法（12-28 版）：`doc_filter` 内 **RRF(向量 top-20, 词面覆盖 top-20)** 融合取 top-k，门控改双条件；
 **不需要重建向量库**（切分、嵌入、HNSW 一个字节不动），词面索引首次构建约 1.1s、每查询约 18ms、
 无需 jieba。实测（`scripts/eval_topk_sweep.py`）：
 
@@ -492,6 +601,28 @@ flowchart LR
 - 改完 `web/src` 必须重新 `cd web; npm run build`（FastAPI 托管的是 `web/dist`）。前端端到端测试：`& .\.venv\Scripts\python.exe -X utf8 scripts\web_ui_e2e.py`（Playwright + 系统 Chrome），当前实测 **10/10 通过**（`docs/web-ui-e2e.json`），详见 `docs/web-frontend.md` §八。
 <!-- README-HUMAN-UI-SEC:END -->
 
+### 3. 混合检索二次升级后的人味集复测（2026-12-31，独立于上方 12-28 RRF 快照）
+
+上方表格与失败案例仍是 `docs/human-eval-summary.json`（2026-12-28 混合 RRF）的留档。12-31 用生产 `run_human_eval.py`（`v1-legacy`，`qwen3-4b-rag`，默认 `agent.ask` 完整 LLM 链路）对三种配置复测；**受保护历史文件均未覆盖**，新结果分别存于 `docs/human-eval.score_a0.5-summary.json` 与 `docs/human-eval.rrf-summary.json`（及对应逐库 `.score_a0.5.json` / `.rrf.json`）：
+
+| 指标（64 正例 + 14 全库负例，`v1-legacy`） | 12-28 历史 RRF（coverage+RRF） | 12-31 score a=0.5（现行默认） | 12-31 BM25+RRF（`fusion="rrf"`, a=0.5） |
+| --- | ---: | ---: | ---: |
+| Recall@K（raw top-8 含 `must_contain`） | 0.9219（59/64） | 0.9219（59/64） | **0.9375（60/64）** |
+| 门控放行率 | 0.9531 | 0.9531 | 0.9531 |
+| 过门控引用块含 `must_contain` | 0.8125 | 0.7969 | **0.8281** |
+| **最终回复要点命中率** | **0.5781（37/64）** | **0.5781（37/64）** | 0.5625（36/64） |
+| 模型直接答对率（不经摘录兜底） | 0.3594（23/64） | 0.3438（22/64） | **0.3906（25/64）** |
+| 降级摘录率 | 0.5469 | 0.5938 | **0.5469** |
+| 页码引用命中率 | **0.8906** | 0.8594 | **0.8906** |
+| 负例门控硬拒答 / 综合误放率 | 0.5714 / 0.4286 | 0.5714 / 0.4286 | 0.5714 / 0.4286 |
+| 正例平均耗时（含模型生成） | 3.169s | 1.573s | 1.586s |
+
+**怎么解读（不挑好看的写）**：
+1. **检索排序层选 `score` 的依据充分**：纯检索 `eval_retrieval_ab.py` 中，`score a=0.5` 在 `v1/v2/v3` 三个库的 recall@8 与 MRR **全部高于 `bm25_rrf`**（v1 0.9807/0.8480 vs 0.9710/0.8239；v2 0.9130/0.7868 vs 0.9034/0.7599；v3 0.9179/0.7806 vs 0.9130/0.7488）。127 扩充集源块入 top-8 也从 123/127 升到 127/127。
+2. **LLM 端人味集上 `score` 与 `bm25_rrf` 互有胜负、幅度在几题之内**：`score` 的最终用户要点命中与 12-28 持平（37/64），模型直接答对少 1 题、降级摘录多 3 题；`bm25_rrf` 模型直接答对多 3 题，但最终要点命中少 1 题。逐题对比 `score` vs 12-28 有 14 题状态变化（模型直接答对 +4/-5，要点命中 +4/-4），14 道负例 0 题变化——波动主要来自上下文内容/顺序变化后模型生成与 `verify_citation` 启发式拦截（见 §8.2 已知瓶颈），不是门控误放变差。
+3. **保留 `score` 为默认，同时开放 `rrf` 回退**：若后续更看重人味集模型直接生成率，可在 `configs/agent.json` 设 `thresholds.hybrid_fusion="rrf"` 一行切换（已实测全链路透传生效）；两者平均检索本身仅十几毫秒，表中 1.57s vs 3.17s 的平均耗时差主要来自 12-28 与 12-31 运行时模型热度/生成长度差异，**不当作融合方式带来的确定性提速**。
+4. `--no-llm` 检索专项也跑过三库（结果在 `docs/human-eval.no-llm-summary.json`，其中「答案要点」字段在该模式是上下文文本匹配、不代表 LLM 作答，故不在此引用为作答指标）；它与 `agent.ask` 的差异在于不经过 NFKC 查询归一化与复合问题 `subtasks` 拆分路径，不能与上表混作同一口径。
+
 ## 开发计划
 
 **任务一 · 离线建库**
@@ -506,6 +637,7 @@ flowchart LR
 - [x] VLM 图片标注 829 / 874（25 张无效图块剔除后入库 849；其余 20 张未标注靠邻近文本入库）
 - [x] 图文二次检索（单产品候选池 + 阈值触发）
 - [x] 混合检索（向量 + 词面覆盖 RRF）+ 双条件门控 + top_k=8（2026-12-28，hit_rate 0.70→0.80）
+- [x] 混合检索升级：二元组 BM25 + min-max 分数融合（默认 a=0.5，可切 RRF），全链路/配置/评测脚本同口径与缓存失效（2026-12-31，207 正例 recall@8 0.9807、MRR 0.8480）
 
 **任务二 · Agent 链路**
 - [x] LangGraph 图：retrieve → grade → generate → retrieve_images，含 fallback
@@ -534,12 +666,12 @@ flowchart LR
 
 | 项 | 状态 | 说明 |
 | --- | --- | --- |
-| 检索召回正确性 | ✅ 已验证 | 20 题 `retrieval_hit_rate = 0.800`（16/20，2026-12-28 混合检索 + top_k=8）；纯向量基线 0.700。口径：16 道操作题 top-1 文档正确且过门控（文档级命中，不验答案内容） |
+| 检索召回正确性 | ✅ 已验证 | 2026-12-31 现行 score+BM25：20 题 LLM 链路 `retrieval_hit_rate=0.800`（与 12-28 RRF 相同），离线 207 正例 recall@8 `0.9807`、MRR `0.8480`（v1）；三库生产与离线融合顺序 0 不一致。纯向量 20 题基线 0.700。口径：top-1 块文档正确且过门控（文档级命中，不验答案内容） |
 | 无关问题不硬答 | 🔶 小样本通过 | 原 20 题里 2 个无关题全部走 fallback；**扩充 30 负例（含库外品牌）17/30 被现行门控误放**，见 docs/chunking-strategy.md §七 |
 | 跨产品配图 | 🔶 部分实现 | 候选池按文档分池（top-1 锁池）；但最终选图允许 ≤3 文档×2，Q20 实测 4 张来自 2 文档，检索详情文案仍写"锁定 X" |
-| 链路节点流转 | ✅ 已验证 | 20 题执行路径符合预期，**82 项测试全绿**（2026-12-28 全量 `unittest discover -s tests` 实跑 OK，含多库路由、换库总变量解耦、parser_v2 正文保护、人味样例原文核验等） |
+| 链路节点流转 | ✅ 已验证 | **91 项测试全绿**（2026-12-31 全量 `.venv/Scripts/python.exe -m unittest discover -s tests` 实跑 OK；环境未装 pytest。含 BM25/融合/缓存/透传、多库路由、换库总变量解耦、parser_v2 正文保护、人味样例原文核验等） |
 | 界面构建 | ✅ 已验证 | 17 个产品选项（全部产品 + 16 手册），Blocks 构建成功，启动预热 16.8~20.6 秒（12-23 前测） |
-| **回答质量** | 🔶 部分验证 | qwen3-4b（2026-12-28）：模型生成 17 题 / 兜底 3 题 / 摘录兜底 0 题；人工抽查 4 条：Q08/Q13 正确、Q07 漏答（只答束桨器，漏云台保护锁扣）、Q20 语义偏题却过校验；17 条未逐条评分 |
+| **回答质量** | 🔶 部分验证 | qwen3-4b：现行 score a=0.5（2026-12-31）20 题模型生成 17 / 兜底 3 / 摘录 0（同 12-28）；64 人味集最终要点命中 57.81%（同 12-28）、模型直接答对 34.38%（12-28 为 35.94%，BM25+RRF 为 39.06%）。历史人工抽查 Q07 漏答、Q20 语义偏题等已知问题见 `docs/e2e-record.md` |
 | 图文配合准确度 | 🔶 部分验证 | 16 道操作题均配 2 张 + Q20 配 4 张（2 文档）；"配得对不对"未逐条评 |
 | 图片点击放大 | 🔶 部分验证 | Web 前端引用面板图片点击/原图加载已在 Playwright 冒烟中验证（`web_smoke.py`）；Gradio 画廊真点未重测 |
 | 多向量库切换（第3库任意路由） | ✅ 已验证 | API / `switch-store.ps1` / `register-store.ps1` / `unregister-store.ps1` / Gradio / Playwright 前端下拉全链路 **24/24 检查通过**（`docs/router-api-e2e.json`），跨库插图 `?store=` 404 防串实测通过 |

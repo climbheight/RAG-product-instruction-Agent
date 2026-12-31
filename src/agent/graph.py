@@ -175,7 +175,9 @@ class ManualAgent:
                     doc_filter=state.get("doc_filter"),
                     hybrid=self.cfg.flags.enable_hybrid_retrieval,
                     pool=self.cfg.thresholds.hybrid_pool,
-                    rrf_k=self.cfg.thresholds.rrf_k)
+                    rrf_k=self.cfg.thresholds.rrf_k,
+                    fusion=self.cfg.thresholds.hybrid_fusion,
+                    vector_weight=self.cfg.thresholds.hybrid_vector_weight)
             except Exception as exc:
                 return {"error": make_error("RETRIEVE_ERROR", "subtasks", exc),
                         "path": ["subtasks"], "trace": sub_trace + [
@@ -270,7 +272,9 @@ class ManualAgent:
                 self.index, q,
                 k=th.top_k_chunks, doc_filter=state.get("doc_filter"),
                 hybrid=self.cfg.flags.enable_hybrid_retrieval,
-                pool=th.hybrid_pool, rrf_k=th.rrf_k)
+                pool=th.hybrid_pool, rrf_k=th.rrf_k,
+                fusion=th.hybrid_fusion,
+                vector_weight=th.hybrid_vector_weight)
             return {
                 "raw_chunks": hits, "path": ["retrieve"],
                 "trace": [_event("retrieve", "program",
@@ -293,7 +297,7 @@ class ManualAgent:
         raw = state.get("raw_chunks") or []
         # top1 取全部 raw 的最大值（不能用已过滤列表）
         top1 = max((h.get("score", 0.0) for h in raw), default=0.0)
-        # 双条件门控：余弦够 或 词面覆盖够（RRF 融合后单事实不再被长块稀释）
+        # 双条件门控：余弦够 或 词面覆盖够（混合排序后的门控判据与融合方式解耦）
         good = [h for h in raw
                 if h.get("score", 0.0) >= th.min_chunk_score
                 or h.get("lexical_coverage", 0.0) >= th.min_lexical_coverage]

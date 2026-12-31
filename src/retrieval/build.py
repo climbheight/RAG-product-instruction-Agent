@@ -106,6 +106,7 @@ def main(argv: list[str] | None = None) -> int:
             }, mf, ensure_ascii=False, indent=2)
         idx.source_root = store_router.LEGACY_SOURCE_ROOT
     stat = idx.build(chunks, figures, reset=not args.no_reset)
+    store_router.invalidate_index_cache(persist_dir=persist_abs)
     print("入库完成:", stat)
     print("库内统计:", idx.stats())
     return 0

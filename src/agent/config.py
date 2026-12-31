@@ -79,15 +79,15 @@ class Thresholds:
     # 单一全局阈值无法拦住库外品牌题（17/30 误放），详见 docs/chunking-strategy.md §七。
     min_chunk_score: float = 0.56
     medium_chunk_score: float = 0.65   # 0.56~0.65 走严格 prompt
-    # 双条件门控：向量分数不够时，词面覆盖够高也放行（RRF 融合后的第二判据）。
+    # 双条件门控：向量分数不够时，词面覆盖够高也放行（独立于融合排序的第二判据）。
     # 20 题里无关题最大覆盖 0.156/0.163；但扩充 30 负例里库外品牌题最高 0.418，词面门控单独拦不住，
     # 需配合产品限定/品牌校验（docs/chunking-strategy.md §七）。
     min_lexical_coverage: float = 0.25
-    # 混合检索：向量余弦 + 二元组 BM25。hybrid_pool 只用于向量路首批查询与 rrf 回退模式；
-    # rrf_k 只在 hybrid_fusion="rrf" 时生效。
+    # 混合检索：向量余弦 + 二元组 BM25。hybrid_pool 与 rrf_k 仅在 hybrid_fusion="rrf" 回退模式生效；
+    # score 模式对 doc_filter 内全部候选做精确余弦与 BM25 归一融合。
     hybrid_pool: int = 20
     rrf_k: int = 60
-    # 融合方式：score=候选范围内 min-max 归一后凸组合（默认）；rrf=名次倒数融合（旧实现对照）。
+    # 融合方式：score=候选范围内 min-max 归一后凸组合（默认）；rrf=BM25+名次倒数融合（回退对照）。
     # hybrid_vector_weight 给向量路，0.5 即等权；2026-12-31 扫描 0.3~0.5 recall@8 均 ≥0.98，
     # 0.4 略高 1 题（207 题里），为避免过拟合取等权。依据 docs/retrieval-ab.json。
     hybrid_fusion: str = "score"
@@ -113,7 +113,7 @@ class Thresholds:
 class Flags:
     enable_query_rewrite: bool = False
     enable_verify: bool = True
-    # 混合检索（向量 + 词面覆盖 RRF）+ 双条件门控；关掉回退纯向量 0.56 单阈值
+    # 混合检索（向量 + 二元组 BM25 分数融合）+ 双条件门控；关掉回退纯向量 0.56 单阈值
     enable_hybrid_retrieval: bool = True
     enable_interrupt: bool = False
     # 命中子块后用章节父块扩展给模型的依据（small-to-big）；关掉即回退子块上下文

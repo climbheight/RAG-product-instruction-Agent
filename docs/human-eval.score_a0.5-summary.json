@@ -1,0 +1,29 @@
+{
+  "run_at": "2026-12-31 13:09:54",
+  "use_llm": true,
+  "limit": 0,
+  "hybrid_fusion": "score",
+  "hybrid_vector_weight": 0.5,
+  "stores": {
+    "v1-legacy": {
+      "store_id": "v1-legacy",
+      "use_llm": true,
+      "hybrid": true,
+      "hybrid_fusion": "score",
+      "hybrid_vector_weight": 0.5,
+      "n_positive": 64,
+      "n_negative": 14,
+      "pos_recall_at_k": 0.9219,
+      "pos_gate_pass_rate": 0.9531,
+      "pos_ctx_evidence_rate": 0.7969,
+      "pos_final_answer_points_hit_rate": 0.5781,
+      "pos_llm_direct_success_rate": 0.3438,
+      "pos_extractive_fallback_rate": 0.5938,
+      "pos_page_ref_rate": 0.8594,
+      "neg_correct_reject_rate": 0.5714,
+      "neg_false_accept_rate": 0.4286,
+      "neg_gate_reject_rate": 0.5714,
+      "avg_pos_elapsed_s": 1.573
+    }
+  }
+}

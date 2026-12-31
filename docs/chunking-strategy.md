@@ -1,15 +1,17 @@
-# 产品手册切分与检索策略（2026-12-23 切分升级；2026-12-28 混合检索升级）
+# 产品手册切分与检索策略（2026-12-23 切分升级；2026-12-28 混合检索落地；2026-12-31 BM25+分数融合升级）
 
-> **版本导航（2026-12-28 多向量库路由落地后）**：
+> **版本导航（2026-12-31 混合检索二次升级后）**：
 > - **§一~§七 描述的是原始基线库 `v1-legacy`**（`vectorstore/` + `data/extracted/`，1833 子块 / 849 图）的切分、混合检索与标定过程，所有原始文件完整保留。
-> - **§八~§十 记录新库 `v2-section`（语义小节切分 + 解析器正文防误删修复）、第 3 库 `v3-compact` 以及两库同标尺对比实测**（原始结果 `docs/store-comparison.v2-section.json`、切库端到端记录 `docs/router-api-e2e.json`）。
-> - `src/agent/config.py` 注释引用的 **`§六`、`§七` 节号保持不变**。`scripts/calib_expanded.py` 与 `docs/calib-expanded.json` 仅适用于 `v1-legacy`（硬索引 v1 `source_chunk` ID）；跨库对比统一用 `scripts/compare_stores.py`（或 `scripts/compare-stores.ps1`）。
+> - **§八~§十 记录新库 `v2-section`（语义小节切分 + 解析器正文防误删修复）、第 3 库 `v3-compact` 以及两库同标尺对比实测**（原始结果 `docs/store-comparison.v2-section.json`、切库端到端记录 `docs/router-api-e2e.json`，检索配置为 2026-12-28 混合 RRF 历史快照）。
+> - `src/agent/config.py` 注释引用的 **`§六`、`§七` 节号保持不变**。`scripts/calib_expanded.py` 与 `docs/calib-expanded*.json` 仅适用于 `v1-legacy`（硬索引 v1 `source_chunk` ID）；跨库对比统一用 `scripts/compare_stores.py`（或 `scripts/compare-stores.ps1`）。
 
 > 配套代码：`src/ingestion/frontmatter.py`（前置页过滤）、`chunker.py`（父子索引+尺寸兜底）、
 > `build_index.py`（父块产物）、`retrieval/vectorstore.py`（parent 元数据、父块加载、`search_chunks_hybrid`）、
-> `retrieval/lexical.py`（词面覆盖索引）、`agent/graph.py::_context_for_hit`（small-to-big 扩展）与 `_grade`（双条件门控）。
-> 回滚开关：`configs/agent.json` 的 `flags.enable_parent_expansion`、`flags.enable_hybrid_retrieval`；
-> 检索实测脚本：`scripts/eval_topk_sweep.py`、`scripts/probe_hybrid_full.py`、`scripts/calib_threshold.py`。
+> `retrieval/lexical.py`（二元组 coverage + BM25 词面索引）、`retrieval/fusion.py`（min-max 分数融合与 RRF 纯函数）、
+> `agent/graph.py::_context_for_hit`（small-to-big 扩展）与 `_grade`（双条件门控）。
+> 回滚/调参开关：`configs/agent.json` 的 `flags.enable_parent_expansion`、`flags.enable_hybrid_retrieval`、
+> `thresholds.hybrid_fusion`（`"score"` 默认 / `"rrf"`）、`thresholds.hybrid_vector_weight`（默认 0.5）。
+> 检索实测脚本：`scripts/eval_topk_sweep.py`、`scripts/probe_hybrid_full.py`、`scripts/eval_retrieval_ab.py`、`scripts/calib_threshold.py`。
 
 ---
 
@@ -38,7 +40,7 @@ PDF ─ parser（阅读顺序/分栏/OCR）
               └─ chunk_units：子块 300~480 字、overlap 80（跨父块打包保尺寸）
                     → 每块带 parent_id（多数）+ parent_ids（触碰的全部）
                         → BGE 嵌入 → Chroma manual_chunks（元数据含 parent 键）
-检索：混合检索（向量 top20 + 词面覆盖 top20 → RRF）→ 双条件门控（cos≥0.56 or 覆盖≥0.25）
+检索：混合检索（doc_filter 内 向量余弦 + 二元组 BM25 → min-max 分数融合，默认 a=0.5）→ 双条件门控（cos≥0.56 or 覆盖≥0.25）
       → 命中子块按 parent_ids 并集扩展父块（≤1000 字）→ 给模型
 ```
 
@@ -116,12 +118,25 @@ Python lookbehind 必须定宽，点线用捕获组切后回填）→ 硬截兜�
 - chunk 元数据含 `parent_id`、`parent_ids`；`DualIndex.get_parents` 从
   `data/extracted/parent_index.jsonl` 懒加载父块。
 - `build_index --only` 部分重跑按 doc_id **合并**全局索引（figure_index / parent_index / index_summary）。
-- **混合检索（2026-12-28 落地）**：`src/retrieval/lexical.py` 建字符二元组 + IDF 加权词面覆盖索引
-  （全库 1833 chunk、81150 个 term，首次构建 1.1s，进程内常驻；每查询全流程 ~18ms）。
-  `DualIndex.search_chunks_hybrid` 在 `doc_filter` 内把「向量 top20」与「词面 top20」做 RRF（k=60）
-  融合取 top-k，每条 hit 保留余弦 `score` 并附 `lexical_coverage`、`hybrid_score`。
-  门控在 `grade` 改为双条件：`score ≥ 0.56 or lexical_coverage ≥ 0.25`（`quality` 分档仍看余弦 top1）。
-  `flags.enable_hybrid_retrieval=false` 一键回退纯向量；API/Gradio 启动预热会一并建好词面索引。
+- **混合检索（2026-12-31 现行默认：BM25 + 分数融合）**：
+  - `src/retrieval/lexical.py` 建字符二元组词面索引（全库 1833 chunk、81150 个 term，无需 jieba），
+    提供两套打分：`bm25(query)`（k1=1.5、b=0.75，TF 饱和 + 长度归一，用于词面候选排序）与
+    `coverage(query)`（二值 IDF 覆盖，仅用于门控第二判据）。
+  - `DualIndex.search_chunks_hybrid` 懒加载时一次性原子构建并常驻内存：
+    `LexicalIndex`、L2 归一化向量矩阵 `E`（1833×512 float32 ≈ 3.6MB；v2 3042 块 ≈ 6MB）、`doc_id` 数组、原文与元数据。
+  - 默认 `hybrid_fusion="score"`：在 `doc_filter` 候选范围内算精确 `cos = E @ qv` 与 BM25，各自 min-max 归一后按
+    `a*cos_norm + (1-a)*bm25_norm`（`a=hybrid_vector_weight=0.5`）凸组合取 top-k。精确矩阵余弦与离线评测 `E @ qv`
+    完全一致，且热态不再访问 Chroma（也不补取全候选向量）。score 模式对范围内全部候选精确融合，`hybrid_pool` 不参与。
+  - 回退模式 `hybrid_fusion="rrf"`：向量 top-`hybrid_pool` 与 BM25 top-`hybrid_pool` 做加权 RRF（`rrf_k=60`）。
+  - 每条 hit 的 `score` 仍为余弦相似度，另附 `lexical_coverage`、`lexical_bm25`、`hybrid_score`；
+    门控仍是 `_grade` 的 `score ≥ 0.56 or lexical_coverage ≥ 0.25`（`quality` 分档看余弦最大值）。
+  - 生产链路 `ManualAgent._retrieve` / `_run_subtasks` → `tools.search_with_trace` → `search_chunks_hybrid`
+    全链路透传 `fusion` 与 `vector_weight`，trace `detail.args` 记录 `fusion`/`vector_weight`（rrf 模式另记 `pool`/`rrf_k`）。
+  - 缓存失效与预热：`DualIndex.build()` 自动清本实例缓存；`store_router.register_store()` 与 `src/retrieval/build.py`
+    调用 `store_router.invalidate_index_cache()` 清理 `_INDEX_CACHE`；API/Gradio/切库预热调 `search_chunks_hybrid("预热")`
+    一并建好词面与向量矩阵缓存。热态单次混合检索实测均值 11.8~13.7ms（三库）。
+- **历史（2026-12-28 落地版，留档）**：原实现把「向量 top20」与「词面 coverage top20」做等权 RRF（k=60）取 top-k，
+  同样无需重建向量库，每查询约 18ms；`flags.enable_hybrid_retrieval=false` 始终可一键回退纯向量检索。
 
 ## 四、实测结果（切分 2026-12-23 重建 + 检索 2026-12-28 混合升级）
 
@@ -165,7 +180,7 @@ Python lookbehind 必须定宽，点线用捕获组切后回填）→ 硬截兜�
 
 结论：**只调大 top_k 不能提升命中率**——k=10 能把 Q07 锚点（rank 9，cos 0.469）纳入候选，但它仍被 0.56 余弦门控拦下；k 变大只增加上下文块数与 prompt 噪声。k=4 与 k=6 的命中率相同但上下文少 27%，说明原 k=6 在纯向量下也不是最优。
 
-### 6.2 混合检索 RRF + 双条件门控（16 题，doc_filter 内）
+### 6.2 混合检索 RRF + 双条件门控（2026-12-28 历史基线，16 题，doc_filter 内）
 
 | k | 锚点入前 k | 锚点过门控 | 锚点 MRR | 平均通过块数 | 平均正文块字符 |
 |---:|---:|---:|---:|---:|---:|
@@ -185,7 +200,7 @@ Q07 正确块：向量 rank 9 / cos 0.469 / cov 0.343 → 融合 rank 1；Q08 �
 - 代价：平均上下文块 5.06→6.25、p50 约 2.4s（仍远低于纯向量 0.6B 时代的 9.6s）。
 - 若后续换更强模型/长上下文，可回到 k=4 降低噪声；开关化：改 `configs/agent.json` 的 `top_k_chunks` 即可。
 
-### 6.4 风险与边界（全库/库外，`scripts/probe_hybrid_full.py`）
+### 6.4 风险与边界（全库/库外；下述历史数字为 2026-12-28 RRF 快照，`scripts/probe_hybrid_full.py`）
 
 - **无关题（20 题口径）**：Q17 词面最大覆盖 0.156、Q18 0.163；余弦最高 0.286 / 0.389。扩充 30 负例后此结论不成立，见 §七。
 - **库外问题**：量子计算机（cos 0.453/cov 0.171）、红烧肉（0.490/0.101）、天气（0.433/0.216）、换机油（0.459/0.168）均被拦；
@@ -194,6 +209,42 @@ Q07 正确块：向量 rank 9 / cos 0.469 / cov 0.343 → 融合 rank 1；Q08 �
   Q01 手机跨品牌歧义两版都未解决，Q16 两文档 0.683 并列。
 - **Q20 跨产品歧义**：混合 top-8 中 roborock 与 unitree 同时出现；模型照抄了第 5 块（基座组装）却通过词面校验（cov 0.9167），
   说明词面校验不等于语义正确，见 `docs/e2e-record.md` §6。
+
+### 6.5 混合检索二次升级实测（2026-12-31：BM25 + 分数融合，现行默认）
+
+完整变体表与分数据集明细见 `docs/retrieval-ab.json`（由 `scripts/eval_retrieval_ab.py` 生成；score/rrf 直接调用生产
+`src/retrieval/fusion.py`，BM25/coverage 直接用生产 `LexicalIndex`；数据集为 207 正例带 `doc_filter` + 46 全库负例）：
+
+| 变体 | recall@8 | MRR | 正例过门控率 | 负例误放（门控代理） |
+|---|---:|---:|---:|---:|
+| 旧基线：coverage + 等权 RRF（pool=20） | 0.9662 | 0.7895 | 0.9662 | 0.5217 |
+| 等权 RRF + BM25（pool=20） | 0.9710 | 0.8239 | 0.9662 | 0.5217 |
+| **分数融合 + BM25，a=0.5（现行默认）** | **0.9807** | **0.8480** | 0.9662 | 0.5000 |
+| 分数融合 + BM25，a=0.4 | 0.9855 | 0.8515 | 0.9662 | 0.4783 |
+
+分数据集 `recall@8`（现行默认 `score a=0.5`）：20 题集 16 正例 `1.000`、64 人味 `0.938`（旧 RRF 为 `0.922`）、127 扩充 `1.000`（旧 RRF 为 `0.984`）。
+`a=0.4` 仅比 `a=0.5` 多中 1 题（207 题里），取等权 `0.5` 避免过拟合。旧 `cov_rrf` 负例误放代理为 `0.5217`，新默认 `0.5000`——有下降但库外误放问题远未根治。
+
+跨库同标尺复测（207 正例/46 负例，新报告按 `out_path_for_store` 隔离为 `docs/retrieval-ab.<store_id>.json`，不覆盖 v1 文件）：
+
+| 向量库 | cov_rrf recall@8 / MRR | score a=0.5 recall@8 / MRR | 负例误放代理（旧 → 新） | 备注 |
+|---|---|---|---|---|
+| `v1-legacy` | 0.9662 / 0.7895 | **0.9807 / 0.8480** | 0.5217 → **0.5000** | recall/MRR 双升 |
+| `v2-section` | 0.9082 / 0.7750 | **0.9130 / 0.7868** | 0.5435 → **0.5217** | recall/MRR 双升（64 人味 recall 0.953→0.969） |
+| `v3-compact` | **0.9227** / 0.7565 | 0.9179 / **0.7806** | 0.5435 → **0.5217** | recall 少中 1 题（20 题集 16/16→15/16），MRR 与误放代理改善 |
+
+结论：`score a=0.5` 在 v1、v2 上召回与排序质量同时提升，在 v3 上召回率轻微回退 1 题而 MRR 提升——**不宣称所有库所有指标全面碾压**；`bm25_rrf` 单独替代 `cov_rrf` 在 v2/v3 反而降低 recall@8（0.9082→0.9034、0.9227→0.9130），提升主要来自「分数融合」而非单纯把 coverage 换成 BM25。
+
+其他复核：
+- **16 题 top-k 扫描（`eval_topk_sweep.py`，v1）**：纯向量段精确复现 12-28 表（k=6 14/16、MRR 0.812、平均通过块 4.06）；
+  新 score+BM25 在 k=3/4/6/8 均 **16/16** 锚点过门控，k=8 锚点 MRR **0.854**、平均通过块 6.06、平均块字符 2795（旧 RRF 为 MRR 0.875、块 6.25/2879 字）。
+- **全库无 filter 探查（`probe_hybrid_full.py`，v1）**：16 题 top-1 文档正确率纯向量 **13/16 → 混合 15/16**；锚点进 top-4 **13/16 → 14/16**
+  （Q07、Q08 在全库无 filter 下均被新混合救回；Q01 两版都未命中）。库外题里量子计算机、红烧肉、天气、换机油及 20 题 2 道无关题仍全被门控拦住，
+  `iPhone 15 怎么截屏？` 仍因 cos_max=0.682、cov_max=0.409 被放行（既有门控/品牌外缺陷，非本次升级引入）。
+- **生产/离线一致性与缓存**：三个库各 15 组（5 问句 × score a=0.5 / score a=0.4 / rrf a=0.5，共 45 组）查询核对 `search_chunks_hybrid` 返回 `chunk_id` 顺序与离线融合 `top_k` 结果 **0 不一致**；
+  热态查询均值 11.8~13.7ms（三库），单次混合检索不再调用 Chroma `query`/`get`。
+- **真实 LLM 端到端复测（详见 `docs/e2e-record.md` §9）**：20 题 `score a=0.5` 保持 `hit_rate=0.800`、17 题模型生成、0 摘录（BM25+RRF 为 0.800、15 生成、2 摘录）；64 人味集 `score` 最终要点命中 57.81%（与 12-28 RRF 持平，BM25+RRF 为 56.25%）、模型直接答对 34.38%（12-28 RRF 35.94%，BM25+RRF 39.06%），三者负例误放均 42.86%。纯检索层 `score` 在三个库 recall@8/MRR 均高于 `bm25_rrf`，故保留 `score` 默认并公开 `rrf` 一键回退；LLM 端差异主要受 `verify_citation`/`extractive_answer` 启发式链路制约。
+
 ## 七、扩充标定集复核（2026-12-28：127 正例 + 30 负例 + 10 歧义）
 
 **背景**：原 20 题回归集只有 16 正例 + 2 无关负例，0.56 / 0.25 只能算小样本人工选点。
@@ -206,10 +257,25 @@ Q07 正确块：向量 rank 9 / cos 0.469 / cov 0.343 → 融合 rank 1；Q08 �
 - 负例 30 条：无关问题 15 + 库外品牌产品 15（格力/小米/iPhone/海尔/松下/苏泊尔/戴森/佳能/惠普/荣耀/小天鹅/云鲸/索尼 等）；
   歧义 10 条（“怎么开机？”等无产品限定）。
 - 数据：`configs/eval_expanded.json`（原始缓存 `data/calibration/gen_raw.jsonl`）；
-  评测：`scripts/calib_expanded.py` → `docs/calib-expanded.json`（全部可复现）。
+  评测：`scripts/calib_expanded.py` → 12-28 基线报告 `docs/calib-expanded.json`（受保护原样保留）；
+  **12-31 现行 score 融合复测报告**：`docs/calib-expanded.score_a0.5.json`。脚本现在按 `configs/agent.json` 的
+  `hybrid_fusion` / `hybrid_vector_weight` 排序（可用 `--fusion` / `--vector-weight` 覆盖），目标文件已存在且未传 `--overwrite` 时自动改写带 `.score_a0.5` 等后缀的新文件。
 - 完整性测试：`tests/test_calib_expanded.py`（依据逐字在源 chunk、chunk 存在、无重复）。
 
-### 分布实测（doc_filter 内，生产口径 pool=20 / rrf=60 / top_k=8）
+> **2026-12-31 现行分数融合复测（`calib-expanded.score_a0.5.json`）对比 12-28 RRF 基线（`calib-expanded.json`）**：
+>
+> | 口径（T=0.56 / L=0.25，top_k=8） | 12-28 RRF 基线 | 12-31 score+BM25（a=0.5） |
+> |---|---:|---:|
+> | 源 chunk 进入融合 top-8 | 123/127 | **127/127（100%）** |
+> | 正例过门控命中 | 120/127（94.49%） | **124/127（97.64%）** |
+> | 30 负例误放 / 10 歧义误放 | 17/30、10/10 | **17/30、10/10（不变）** |
+> | 网格中负例误放=0 的最优配置 | 无 | 无 |
+>
+> 剩余未过的 3 个正例 P017（cos 0.552/cov 0.225）、P071（0.386/0.189）、P077（0.472/0.215）**源块均已进 top-8**，
+> 只是被双条件门控阈值拦下；检索层漏召回已清零，剩余损失在门控阈值，门控误放也未因排序升级而恶化或根治。
+> 以下「分布实测」表格与结论仍为 12-28 RRF 基线留档。
+
+### 分布实测（12-28 RRF 基线，doc_filter 内，pool=20 / rrf_k=60 / top_k=8）
 
 | 指标 | min | p10 | p25 | p50 | p75 | max |
 |---|---:|---:|---:|---:|---:|---:|
@@ -313,7 +379,7 @@ Q07 正确块：向量 rank 9 / cos 0.469 / cov 0.343 → 融合 rank 1；Q08 �
 
 ### 9.3 两库同标尺实测结果（全部来自 `docs/store-comparison.v2-section.json`，2026-12-28）
 
-检索配置与生产完全一致：混合检索 RRF（`top_k_chunks=8`、`pool=20`、`rrf_k=60`）、`doc_filter` 按题面限定产品、门控 `cos≥0.56 or lexical_coverage≥0.25`（与 `graph._grade` 字段一致）、`enable_parent_expansion=True`（上下文展开直接调用生产 `ManualAgent._context_for_hit`）。
+该 2026-12-28 历史快照的检索配置与当时生产一致：混合检索 RRF（`top_k_chunks=8`、`pool=20`、`rrf_k=60`）、`doc_filter` 按题面限定产品、门控 `cos≥0.56 or lexical_coverage≥0.25`（与 `graph._grade` 字段一致）、`enable_parent_expansion=True`（上下文展开直接调用生产 `ManualAgent._context_for_hit`）。**注意：2026-12-31 起生产默认已升级为 `score` 分数融合 + BM25，重跑 `compare_stores.py` 得到的是新配置结果，不会与该历史 JSON 逐项相同。**
 
 | 层级 / 指标（127 正例 + 30 负例，同分母） | `v1-legacy` | `v2-section` | 解读 |
 | --- | ---: | ---: | --- |
@@ -354,7 +420,7 @@ Q07 正确块：向量 rank 9 / cos 0.469 / cov 0.343 → 融合 rank 1；Q08 �
   - 来源：同样来自 **20 题小样本人工选点**。20 题里 2 道无关题的**全库最大词面覆盖**只有 **`0.156`（Q17）和 `0.163`（Q18）**，人工在其上方留余量选了 `0.25` 作为第二放行条件（`score ≥ 0.56 or lexical_coverage ≥ 0.25`），用来救回「向量分低但关键词命中准」的操作块（典型如 Q07 正确锚点 cos `0.469` 但词面覆盖 `0.343` → 靠词面 `≥0.25` 放行）。
 - **扩大样例实测后这两个数准不准？——不准外推到「全部产品/库外」场景，老板之前质疑得对**：
   - 样例扩到 **127 正例 + 30 负例 + 10 歧义** 后（§七），正例源 chunk 余弦最低 `0.286`、负例全库最大余弦达 `0.698`，**两条分布严重重叠，不存在能把正负例干净分开的余弦阈值**；词面覆盖同理（库外品牌题如「苏泊尔电饭煲怎么预约煮饭」词面覆盖高达 `0.418`、cos `0.698`，比大量正例分数还高）。
-  - 在当前生产 `v1` 上 30 负例误放 **17/30（56.7%，`calib-expanded.json`）**；本次 `compare_stores.py` 同口径独立复测 30 负例误放为 v1 **18/30（60.0%）**、v2 **17/30（56.7%）**（30 题样本差 1 题即波动 3.3 个百分点，两者统计上属于同一水平，**不能宣称 v2 门控更好**）。两者差异的精确原因：词面放行数完全相同（均为 4 题），差别全在 cos 放行数（`calib_expanded.py` 离线用全量矩阵乘积 `E @ qv` 精确余弦自行融合排序，cos 放行 13 题；`compare_stores.py` 直接调生产 `src/agent/tools.py::search_with_trace`（与 `graph.py` 同一入口）走 `index.search_chunks_hybrid` 的 Chroma 向量候选池融合，cos 放行 14 题）——候选池获取与并列排序实现不同导致 1 道擦边题是否进入 top8 不同。无论 17/30 还是 18/30，都指向同一结论：**约 6 成负例被误放，0.56/0.25 只能当「已选定产品 `doc_filter`」前提下的召回工作点，不能当库外防幻觉保险丝。**
+  - 在当前生产 `v1` 上 30 负例误放 **17/30（56.7%，`calib-expanded.json`）**；本次 `compare_stores.py` 同口径独立复测 30 负例误放为 v1 **18/30（60.0%）**、v2 **17/30（56.7%）**（30 题样本差 1 题即波动 3.3 个百分点，两者统计上属于同一水平，**不能宣称 v2 门控更好**）。两者差异的精确原因（12-28 历史实现）：词面放行数完全相同（均为 4 题），差别全在 cos 放行数（当时 `calib_expanded.py` 离线用全量矩阵乘积 `E @ qv` 精确余弦自行融合排序，cos 放行 13 题；`compare_stores.py` 直接调生产 `search_with_trace` 走当时 `index.search_chunks_hybrid` 的 Chroma ANN 向量候选池融合，cos 放行 14 题）——候选池获取与并列排序实现不同导致 1 道擦边题是否进入 top8 不同。**2026-12-31 起生产 `score` 模式同样改用常驻 L2 归一化矩阵精确计算 `E @ qv` 并调用同一个 `fusion.fused_scores`/`top_k`，该 ANN/离线口径差已在代码层消除（离线脚本亦改为调用生产 `fusion.py`）。** 无论 17/30 还是 18/30，都指向同一结论：**约 6 成负例被误放，0.56/0.25 只能当「已选定产品 `doc_filter`」前提下的召回工作点，不能当库外防幻觉保险丝。**
   - 未在本次擅自改动生产阈值（改阈值会牵动 20 题基线且单靠阈值扫描无解，§七已证明任何网格点都做不到零误放）；真正治本方向是「全部产品」模式下增加**产品/品牌一致性校验与歧义澄清**。
 
 ### 10.2 第 3 个向量库 `v3-compact`：证明路由不写死两个库 + 切分参数非单调性实证
